@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roua Salem</title>
+<meta name="description" content="Portfolio of Roua Salem, MIS student in Istanbul. Draw one line on a blank page and watch it become a radio, a robot, a playable game and more.">
+<meta property="og:title" content="Roua Salem">
+<meta property="og:description" content="Portfolio of Roua Salem, MIS student in Istanbul. Draw one line on a blank page and watch it become a radio, a robot, a playable game and more.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C2F3D'/%3E%3Cpath d='M4 20c5 0 5-9 9-9s3 10 7 10 4-5 8-5' fill='none' stroke='%238FD3CF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* One line, never lifted. The canvas draws the grounds and the line; the HTML holds every word. */
+:root{color-scheme:light;--night:#0C2F3D;--deep:#0E5561;--mint:#8FD3CF;--paper:#F3F8F7;--gold:#F2B84B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--night);font:17px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+section{position:relative;height:190svh}
+.in{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4vw;padding:96px max(5vw,20px) 0;max-width:1440px;margin:auto}
+.tx{align-self:center;padding-bottom:15svh}
+.st{height:calc(84svh - 96px);position:relative}
+.night{background:var(--night);color:#fff}.deep{background:var(--deep);color:#fff}.mint{background:var(--mint)}.paper{background:var(--paper)}
+.js section{background:none}
+h1,h2{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,92px)}h2{font-size:clamp(34px,4.6vw,68px)}
+p{margin:18px 0 0;max-width:34em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,.btn{font:600 16px/1 Poppins,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--night);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.night button,.deep button{background:#fff;color:var(--night)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:26px;padding:16px max(5vw,20px);color:var(--hc,var(--night));font-weight:600;font-size:15px}
+header a{text-decoration:none;min-height:44px;display:flex;align-items:center}header a:first-child{margin-right:auto;font-weight:700;font-size:18px}
+[aria-pressed=false] .w,[aria-pressed=true] .x{display:none}header button span{margin-left:6px}header button{background:none;color:inherit;padding:0 4px;font-size:15px;min-height:44px}
+@media(max-width:820px){
+ body{font-size:16px}
+ .in{grid-template-columns:minmax(0,1fr);grid-template-rows:40svh auto;gap:0;padding-top:64px;align-content:start}
+ .st{height:40svh;grid-row:1}.tx{align-self:start;padding:34px 0 28px}
+ p{margin-top:12px}.row{margin-top:16px}
+ header{gap:0;justify-content:space-between;padding-block:8px;font-size:14px}header a:first-child{margin:0;font-size:16px}header a span,header button span{display:none}
+}
+@media(min-width:821px){.tx{align-self:start;padding:0;min-height:0;max-height:none;margin-block:auto}.in{grid-template-rows:calc(84svh - 96px)}}
+@media(min-width:821px) and (max-height:780px){#lead h2{font-size:clamp(26px,2.5vw,38px)}.in{grid-template-rows:calc(91svh - 64px)}body{font-size:clamp(14.5px,2.2vh,17px);line-height:1.5}.in{padding-top:64px}.st{height:calc(91svh - 64px)}h2{font-size:clamp(28px,min(4.4vw,7.4vh),60px)}h1{font-size:clamp(36px,min(6.4vw,11vh),84px)}p{margin-top:1.6vh}.row{margin-top:2vh}dl{gap:1.3vh;margin-top:2vh}dt{font-size:1.06em}dd{font-size:.94em;line-height:1.4}#radio output{margin-top:1.6vh;min-height:2.7em;font-size:1.3em}blockquote{margin-top:2vh;font-size:1.5em}#chips{margin-top:1.8vh}#cm{font-size:min(4.4vw,8vh)}}
+@media(max-width:820px) and (max-height:790px){.in{grid-template-rows:33svh auto}.st{height:33svh}h2{font-size:30px}.tx{padding-top:26px}p{line-height:1.5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header>
+ <a href="#top">Roua<span>&nbsp;Salem</span></a>
+ <a href="#hello">About</a><a href="#radio">Build</a><a href="#tell">Tell</a><a href="#lead">Lead</a><a href="#hello-you">Contact</a>
+ <button data-snd aria-pressed="false" aria-label="Sound off"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span>Sound off</span></button>
+</header>
+<main>
+
+<style>
+#top{height:130svh}#top .in{display:block;padding:0;max-width:none}
+#pad{position:absolute;inset:72px 0 0;cursor:crosshair;touch-action:none}
+#top .tx{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:7svh;padding:0;pointer-events:none}
+#top button{pointer-events:auto}
+#top h1{max-width:11em}
+#say{font-size:clamp(17px,1.6vw,22px)}
+@media(max-width:820px){#pad{bottom:300px}#top .tx{bottom:4svh}}
+</style>
+<section id="top" class="paper" data-s="user"><div class="in">
+ <div id="pad" class="st"></div>
+ <div class="tx">
+  <h1>What do you see in a blank page?</h1>
+  <p id="say" aria-live="polite">Draw one line, anywhere. I&rsquo;ll take it from there.</p>
+  <div class="row"><button id="auto">Draw it for me</button></div>
+ </div>
+</div></section>
+
+<style>.big{font-weight:600;font-size:clamp(20px,1.9vw,27px);line-height:1.35;margin-top:4px}</style>
+<section id="hello" class="night" data-s="name"><div class="in">
+ <div class="tx">
+  <h2>I&rsquo;m Roua.</h2>
+  <p>Management Information Systems student in Istanbul, working where technology, storytelling and leadership meet. Everything here starts the way this page did: with a blank space and one line.</p>
+ </div><div class="st"></div>
+</div></section>
+
+<style>
+#radio output{display:block;margin-top:22px;font-weight:600;font-size:clamp(19px,1.8vw,25px);line-height:1.35;min-height:2.8em}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;max-width:440px;height:48px;margin:8px 0 0;background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 5%) 0 50%/100% 18px no-repeat;cursor:grab;display:block}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:48px;border-radius:6px;background:var(--gold)}
+input[type=range]::-moz-range-thumb{width:12px;height:48px;border:0;border-radius:6px;background:var(--gold)}
+</style>
+<section id="radio" class="deep" data-s="radio"><div class="in">
+ <div class="tx">
+  <h2>The first time I heard it work</h2>
+  <p>In 2018 I started with Snap Circuits: lights, switches, resistors. Then I assembled an AM radio, and it caught a real signal.</p>
+  <output id="stn" for="dial">&ldquo;I heard the news through a device I had built myself.&rdquo;</output>
+  <label for="dial">Turn the dial</label>
+  <input id="dial" type="range" min="0" max="100" value="78">
+  <div class="row"><button data-snd aria-pressed="false">Hear it</button></div>
+ </div><div class="st"></div>
+</div></section>
+
+<style>#cm{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1;display:block;color:var(--mint)}</style>
+<section id="build" class="night" data-s="robot"><div class="in">
+ <div class="tx">
+  <h2>Sixteen robots later</h2>
+  <p>From 2021 to 2024 I assembled 16 JIMU robots, piece by piece: a wolf, a giraffe, a mantis, a rhino, a crab and eleven more.</p>
+  <p><span id="cm">40 cm</span>That is how far you are from this one. Distance sensing is also one of my Arduino projects, built with a real ultrasonic sensor.</p>
+ </div><div class="st"></div>
+</div></section>
+
+<style>
+#chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+#chips li{padding:5px 14px;border-radius:18px;border:2px solid var(--night);font-weight:500;font-size:15px}
+#chips li.on{background:var(--night);color:#fff}
+@media(max-width:820px){#chips{gap:6px;margin-top:12px}#chips li{padding:2px 10px;font-size:14px}#snake .row{flex-wrap:nowrap}#snake .row span{font-size:14px;line-height:1.35}}
+#snake .st{touch-action:pan-y}#snake .st.play{touch-action:none}
+</style>
+<section id="snake" class="mint" data-s="snake"><div class="in">
+ <div class="tx">
+  <h2>The line is now a snake</h2>
+  <p>Ping-Pong was the first game I wrote in Python, in 2022. Snake came in 2023. This one is remade for this page: eat what I practised in my 2026 technical training.</p>
+  <ul id="chips"></ul>
+  <div class="row"><button id="play">Play</button><span id="gs" aria-live="polite">Arrow keys, or swipe on the board</span></div>
+ </div><div class="st" id="board"></div>
+</div></section>
+
+<style>blockquote{margin:24px 0 0;font-weight:600;font-size:clamp(21px,2.1vw,30px);line-height:1.3;max-width:20em}</style>
+<section id="tell" class="paper" data-s="mic"><div class="in">
+ <div class="tx">
+  <h2>A post that became a page in a book</h2>
+  <p>I never submitted &ldquo;Sürgünde Bir Vatan&rdquo; (Homeland in Exile). A teacher read something personal I had posted and asked to print it. It now sits in the opening section of Celali, our school&rsquo;s first published book.</p>
+  <blockquote>&ldquo;Prayer without action is like an arrow without a bow.&rdquo;</blockquote>
+  <div class="row"><a class="btn" href="https://drive.google.com/file/d/1aBB1LlRLACUKFcESc86B2Vou6u4A_oV7/view?usp=drivesdk">Read the essay</a></div>
+ </div><div class="st"></div>
+</div></section>
+
+<style>.deep .btn{background:#fff;color:var(--night)}</style>
+<section id="key" class="deep" data-s="key"><div class="in">
+ <div class="tx">
+  <h2>Four languages in, one out</h2>
+  <p>&ldquo;Yafa Anahtarı&rdquo;, the Jaffa Key, began as a 2013 report by journalist Puk Damsgård for DR, the Danish broadcaster. It follows a Palestinian family from the refugee camps of Lebanon looking for its home in Jaffa, in Arabic, English, Danish and Hebrew.</p>
+  <p class="big" style="margin-top:20px">The Turkish subtitles are mine.</p>
+  <p>Transcribed by hand, translated with precision so that each language kept its exact meaning, then verified all over again.</p>
+  <div class="row"><a class="btn" href="https://youtu.be/BEWKSxMeokM">Watch it in Turkish</a></div>
+ </div><div class="st"></div>
+</div></section>
+
+<style>
+dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-height:1.35}dd{margin:2px 0 0;font-size:16px;line-height:1.5;color:#d5e9ea}
+@media(max-width:820px){dl{gap:10px;margin-top:14px}dt{font-size:17px}dd{font-size:15px;line-height:1.4}}
+</style>
+<section id="lead" class="night" data-s="scarf"><div class="in">
+ <div class="tx">
+  <h2>Leading starts with a knot</h2>
+  <dl>
+   <div><dt>Jerusalem Scout Leader, 2026 to now</dt><dd>Global Scout Coalition for Quds and Palestine. At the 2026 Konya camp we taught its Palestine curriculum to about 2,000 scouts, and I interpreted from Arabic into Turkish.</dd></div>
+   <div><dt>Assistant Scout Leader, 2025 to 2026</dt><dd>AlQuds scouts group. Worked with cub scouts and led the duty patrol at summer camp.</dd></div>
+   <div><dt>Backstage Coordinator, 2024 to 2026</dt><dd>Sound, microphones and screens for school events, one of them with 14 schools.</dd></div>
+   <div><dt>Youth Volunteer, 2026 to now</dt><dd>Genç Kızılay: blood drives, public events and children&rsquo;s activities.</dd></div>
+  </dl>
+ </div><div class="st"></div>
+</div></section>
+
+<style>#hello-you{height:100svh}#hello-you .in{display:flex;align-items:flex-end;padding-bottom:8svh;max-width:none}#hello-you .tx{padding:0;align-self:flex-end}#hello-you .st{position:absolute;inset:72px 0 auto;height:60svh}#hello-you .tx{position:relative;z-index:1}</style>
+<section id="hello-you" class="paper" data-s="user"><div class="in">
+ <div class="st"></div>
+ <div class="tx">
+  <h2 id="endh">This was the line all along.</h2>
+  <p id="endp">It never lifted once. Give me a blank page and I&rsquo;ll find something in it.</p>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/roua-salem/">Connect on LinkedIn</a><button id="again" style="background:none;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)">Draw another line</button></div>
+ </div>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),N=700,LD=50;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.classList.add('js');
+const INK={paper:'#0C2F3D',night:'#8FD3CF',deep:'#F3F8F7',mint:'#0C2F3D'},BG={paper:'#F3F8F7',night:'#0C2F3D',deep:'#0E5561',mint:'#8FD3CF'},GOLD='#F2B84B';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+
+/* Every drawing is a single stroke in a 400-unit box that stands on y=400. */
+const D={
+ name:'M-10 400C20 400 36 385 42 345L62 185C92 145 152 160 144 212C136 258 96 268 66 268C94 270 102 325 114 368C120 394 134 402 148 388C158 375 164 358 172 340C184 305 219 305 226 340C234 380 209 403 189 401C164 400 159 360 176 332C194 310 219 332 242 324C252 320 257 315 260 308C254 344 247 394 272 401C297 405 310 360 316 308C310 350 304 395 324 400C337 402 347 380 354 360C364 315 402 300 420 320C397 302 354 320 354 365C354 400 387 415 407 380C417 360 422 340 426 310C420 350 414 396 432 400C446 403 455 400 470 400',
+ radio:'M40 400H60V300H88A52 52 0 1 1 192 300A52 52 0 1 1 88 300H60V205Q60 180 85 180H296L356 40L296 180H320Q345 180 345 205V315H322A30 30 0 1 1 262 315A30 30 0 1 1 322 315H345V400H60H345H370',
+ robot:'M60 400H132V352H108V232L58 268V312V268L108 232V216H168V194H98Q78 194 78 174V96Q78 74 100 74H200V34V74H300Q322 74 322 96V174Q322 194 302 194H232V216H292V232L342 268V312V268L292 232V352H108H268V400H340',
+ mic:'M100 400H200V338C150 334 112 300 112 236C112 300 150 334 200 338C250 334 288 300 288 236C288 300 250 334 200 338V300C170 300 146 280 146 246V94C146 60 170 36 200 36C230 36 254 60 254 94V246C254 280 230 300 200 300V400H300',
+ key:'M100 400H200V388H262V358H232V342H262V312H200V214H174H226H200V194C150 194 88 186 88 132C88 84 148 78 172 116C136 66 164 18 200 18C236 18 264 66 228 116C252 78 312 84 312 132C312 186 250 194 200 194V400H300',
+ scarf:'M40 400C92 400 122 386 142 348L186 262C124 222 84 150 62 60Q92 38 120 60C138 136 166 196 200 230C234 196 262 136 280 60Q308 38 338 60C316 150 276 222 214 262L258 348C278 386 308 400 360 400'
+};
+const P={},el=document.createElementNS('http://www.w3.org/2000/svg','path');
+for(const k in D){el.setAttribute('d',D[k]);const L=el.getTotalLength(),M=N-2*LD;P[k]=Array.from({length:M},(_,i)=>{const q=el.getPointAtLength(L*i/(M-1));return[q.x,q.y]})}
+const PD={};for(const k in D)PD[k]=new Path2D(D[k]);
+
+let W=0,H=0,dpr=1,secs=[],user=null,raw=[],drawing=false,drawn=false,sound=null;
+const X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N),A=new Float32Array(N*2),B=new Float32Array(N*2);
+let E=[];const ptr={x:-999,y:-999,px:0,py:0,on:false};
+const els=[...document.querySelectorAll('section')].map(s=>({s,k:s.dataset.s,c:s.classList[0],box:s.querySelector('.st'),inn:s.querySelector('.in')}));
+
+function size(){
+ dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+ const n=W<820?9:18;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
+ for(const e of els){const p=e.s.querySelector('.tx');p.style.zoom='';if(W>820&&e.k!=='user'){const room=e.box.offsetHeight-34,need=p.scrollHeight;if(need>room)p.style.zoom=Math.max(.7,room/need)}const h=e.inn.offsetHeight;e.inn.style.top=Math.min(0,H-h)+'px'}
+ if(snake.on)stop('Paused. Play again?');
+}
+
+/* Where a drawing sits: on the floor of its stage, with the line running off both edges. */
+function place(e){const r=e.box.getBoundingClientRect(),w=e.k==='name'?490:400,s=Math.min(r.width/w,(r.height-20)/(e.k==='name'?290:400));return{r,s,cx:r.left+r.width/2-(e.k==='name'?230:200)*s,by:r.bottom-400*s}}
+function shape(e,out,now){
+ if(e.k==='user'){
+  const r=e.inn.getBoundingClientRect(),src=user;
+  for(let i=0;i<N;i++){if(src){out[2*i]=src[2*i]*W;out[2*i+1]=r.top+src[2*i+1]*H}else{const a=i/N*6.28;out[2*i]=W/2+Math.cos(a)*5;out[2*i+1]=r.top+H*.33+Math.sin(a)*5}}
+  return}
+ if(e.k==='snake'){if(snake.on)return snakeShape(e,out);return snakeIdle(e,out,now)}
+ const q=place(e),pts=P[e.k],M=pts.length;let tie=1;
+ if(e.k==='scarf'){const b=e.s.getBoundingClientRect();tie=ease(clamp((H*.35-b.top)/(H*.75)))}
+ let jump=e.k==='robot'?bot.hop:0;
+ for(let i=0;i<M;i++){let[x,y]=pts[i];
+  if(tie<1){const f=1-tie;x=mix(x,200+(x-200)*1.35,f);y=mix(y,400-(400-y)*.38+Math.sin(x*.03)*16*(1-Math.abs(y-230)/240),f)}
+  if(jump&&y<360)y-=jump*(400-y)*.12;
+  out[2*(i+LD)]=q.cx+x*q.s;out[2*(i+LD)+1]=q.by+y*q.s}
+ const a=2*LD,z=2*(LD+M-1);
+ for(let i=0;i<LD;i++){const t=i/LD;
+  out[2*i]=mix(-40,out[a],t);out[2*i+1]=out[a+1];
+  const j=N-LD+i;out[2*j]=mix(out[z],W+40,(i+1)/LD);out[2*j+1]=out[z+1]}
+ if(e.k==='radio'){const n=tune();for(let i=0;i<N;i++){const lead=i<LD||i>=N-LD;if(!lead)continue;const d=i<LD?(LD-i)/LD:(i-N+LD)/LD;
+  out[2*i+1]+=Math.min(1,d*3)*(calm?Math.sin(i*1.1)*8:(n*(Math.random()-.5)*64+(1-n)*Math.sin(i*.75-now*.006)*13))}}
+}
+
+/* Radio */
+const ST=[[18,'“The light came on.”'],[47,'“Then a fan, with its own switch.”'],[78,'“I heard the news through a device I had built myself.”']],dial=$('#dial');
+const near=()=>ST.reduce((a,b)=>Math.abs(b[0]-dial.value)<Math.abs(a[0]-dial.value)?b:a);
+const tune=()=>clamp((Math.abs(near()[0]-dial.value)-2)/9);
+dial.oninput=()=>{const n=tune();$('#stn').textContent=n<.35?near()[1]:'kssshhh … keep turning';air()};
+
+/* Robot */
+const bot={hop:0,cm:40};
+function robot(e,al){const q=place(e),to=(x,y)=>[q.cx+x*q.s,q.by+(y-bot.hop*(400-y)*.12)*q.s];
+ const[hx,hy]=to(200,130),dx=ptr.on?ptr.x-hx:-200,dy=ptr.on?ptr.y-hy:60,d=Math.hypot(dx,dy)||1;bot.cm+=((d/37.8)-bot.cm)*.15;
+ const want=d<150*q.s&&ptr.on?1:0;bot.hop+=(want-bot.hop)*.16;
+ if(al>.5)$('#cm').textContent=Math.round(bot.cm)+' cm';
+ g.globalAlpha=al;g.fillStyle=GOLD;
+ const m=Math.min(1,d/200)*13;
+ for(const ex of[150,250]){const[a,b]=to(ex+dx/d*m,124+dy/d*m*.7);dot(a,b,11*q.s)}
+ const[a,b]=to(200,34);dot(a,b,11*q.s);
+ g.strokeStyle='#8FD3CF';g.lineWidth=Math.max(3,5*q.s);g.beginPath();const[l,y0]=to(165,164),[r]=to(235,164);g.moveTo(l,y0);g.quadraticCurveTo((l+r)/2,y0+bot.hop*26*q.s,r,y0);g.stroke();
+ const t=performance.now()/900%1;if(!calm&&ptr.on){g.strokeStyle=GOLD;g.lineWidth=2;const an=Math.atan2(dy,dx);for(let k=0;k<3;k++){const u=(t+k/3)%1;g.globalAlpha=al*(1-u)*.7;g.beginPath();g.arc(hx,hy,(90*q.s)+u*Math.max(0,d-90*q.s),an-.22,an+.22);g.stroke()}}
+}
+const dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+
+/* Snake: the portfolio line is the body. */
+const SK=['Electronics','Arduino','Soldering','Linux','Web','Data analysis'],board=$('#board'),chips=$('#chips');
+chips.innerHTML=SK.map(s=>`<li>${s}</li>`).join('');
+const snake={on:false,b:[],d:[1,0],q:[],food:null,n:0,t:0,cols:0,rows:0,last:0};
+function cell(){const r=board.getBoundingClientRect(),z=W<820?24:34;return{r,z,cols:Math.floor(r.width/z),rows:Math.floor(r.height/z)}}
+function feed(){const s=snake;do s.food=[1+Math.floor(Math.random()*(s.cols-2)),1+Math.floor(Math.random()*(s.rows-2))];while(s.b.some(c=>c[0]===s.food[0]&&c[1]===s.food[1]))}
+function start(){const o=els.find(e=>e.k==='snake');if(o.inn.offsetHeight>H)scrollTo({top:scrollY+o.s.getBoundingClientRect().top,behavior:'instant'});const c=cell(),s=snake;s.cols=c.cols;s.rows=c.rows;const y=c.rows>>1;s.b=Array.from({length:6},(_,i)=>[6-i,y]);s.d=[1,0];s.q=[];s.n=0;s.t=0;s.on=true;[...chips.children].forEach(l=>l.className='');feed();board.classList.add('play');$('#play').textContent='Stop';$('#gs').textContent='Next: '+SK[0];$('#play').blur()}
+function stop(m){snake.on=false;board.classList.remove('play');$('#play').textContent='Play again';$('#gs').textContent=m}
+function turn(x,y){const s=snake,l=s.q.length?s.q[s.q.length-1]:s.d;if(s.on&&s.q.length<2&&(l[0]!==-x||l[1]!==-y)&&(l[0]!==x||l[1]!==y))s.q.push([x,y])}
+function step(){const s=snake;if(s.q.length)s.d=s.q.shift();const h=[s.b[0][0]+s.d[0],s.b[0][1]+s.d[1]];
+ if(h[0]<0||h[1]<0||h[0]>=s.cols||h[1]>=s.rows||s.b.slice(0,-1).some(c=>c[0]===h[0]&&c[1]===h[1])){pluck(90);return stop(s.n?`You read ${s.n} of ${SK.length}. Again?`:'That was quick. Again?')}
+ s.b.unshift(h);
+ if(h[0]===s.food[0]&&h[1]===s.food[1]){chips.children[s.n].className='on';s.n++;pluck(300+s.n*45);if(s.n===SK.length)return stop('All six. That took me three months.');$('#gs').textContent='Next: '+SK[s.n];feed()}else s.b.pop()}
+function along(p,out){let L=[0];for(let i=1;i<p.length;i++)L[i]=L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);const T=L[L.length-1]||1;let k=0;for(let i=0;i<N;i++){const t=T*i/(N-1);while(k<p.length-2&&L[k+1]<t)k++;const f=clamp((t-L[k])/((L[k+1]-L[k])||1));out[2*i]=mix(p[k][0],p[k+1][0],f);out[2*i+1]=mix(p[k][1],p[k+1][1],f)}}
+function snakeShape(e,out){const c=cell(),s=snake,f=s.t,ox=c.r.left+(c.r.width-s.cols*c.z)/2,oy=c.r.top+(c.r.height-s.rows*c.z)/2,at=q=>[ox+(q[0]+.5)*c.z,oy+(q[1]+.5)*c.z];
+ const p=s.b.map(at),h=p[0],t=p.length-1;const hx=[h[0]+s.d[0]*c.z*(f-1)*0,h[1]];p[0]=hx;const tl=[mix(p[t][0],p[t-1][0],f),mix(p[t][1],p[t-1][1],f)];p[t]=tl;along(p,out)}
+function snakeIdle(e,out,now){const r=e.box.getBoundingClientRect(),k=[[-40,r.bottom]],w=r.width,h=r.height;
+ for(let a=0;a<=170;a++){const u=a/170*5.15,c=Math.sin(u*Math.PI-1.57),q=Math.sign(c)*Math.pow(Math.abs(c),.75);k.push([r.left+w*(.5+.42*q*Math.min(1,.2+u*1.5))+(calm?0:Math.sin(u*5+now*.002)*4),r.bottom-h*(.0+u*.165)+(calm?0:Math.sin(u*9-now*.004)*h*.014)])}
+ along(k,out)}
+$('#play').onclick=()=>snake.on?stop('Stopped'):start();
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m&&snake.on){e.preventDefault();turn(...m)}});
+let sw=null;board.addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY];if(snake.on)board.setPointerCapture(e.pointerId)});
+board.addEventListener('pointermove',e=>{if(!sw||!snake.on)return;const x=e.clientX-sw[0],y=e.clientY-sw[1];if(Math.max(Math.abs(x),Math.abs(y))>22){Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y));sw=[e.clientX,e.clientY]}});
+board.addEventListener('pointerup',()=>sw=null);
+
+/* The visitor's line */
+const pad=$('#pad');
+function keep(p){const o=new Float32Array(N*2),t=new Float32Array(N*2);along(p,t);for(let i=0;i<N;i++){o[2*i]=t[2*i]/W;o[2*i+1]=t[2*i+1]/H}user=o}
+pad.addEventListener('pointerdown',e=>{if(e.button)return;drawing=true;raw=[[e.clientX,e.clientY],[e.clientX+.1,e.clientY]];pad.setPointerCapture(e.pointerId);$('#say').textContent='Keep going.'});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const l=raw[raw.length-1];if(Math.hypot(e.clientX-l[0],e.clientY-l[1])>3)raw.push([e.clientX,e.clientY]);fixTop()});
+const fixTop=()=>{const t=els[0].inn.getBoundingClientRect().top;keep(raw.map(q=>[q[0],q[1]-t]))};
+const done=()=>{if(!drawing)return;drawing=false;let L=0;for(let i=1;i<raw.length;i++)L+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
+ if(L<60){user=null;$('#say').textContent='A little longer. Press and drag.';return}finish(true)};
+pad.addEventListener('pointerup',done);pad.addEventListener('pointercancel',done);
+function finish(mine){drawn=mine;$('#say').textContent=mine?'Good. Now watch what I see.':'Now watch what I see.';$('#endh').textContent=mine?'You drew this. It was your line all along.':'This was the line all along.';
+ setTimeout(()=>{if(!drawing&&scrollY<H*.4)$('#hello').scrollIntoView({behavior:calm?'auto':'smooth'})},1500)}
+$('#auto').onclick=()=>{const p=[],w=Math.min(W*.8,900),x0=(W-w)/2,y=H*.33,h=H*.16;for(let i=0;i<=160;i++){const t=i/160;p.push([x0+w*t-Math.sin(t*25)*w*.045,y+Math.sin(t*25+1.4)*h*(1-.6*t)*.8])}raw=p;keep(p);finish(false)};
+$('#again').onclick=()=>{user=null;drawn=false;$('#say').textContent='Draw one line, anywhere. I’ll take it from there.';scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+
+/* Sound, only after a press */
+function air(){if(!sound)return;const n=tune(),a=act.k==='radio'&&act.t<.4?1:0,t=sound.c.currentTime;sound.n.gain.setTargetAtTime(a*n*.07,t,.06);sound.o.gain.setTargetAtTime(a*(1-n)*.035,t,.08)}
+function pluck(f){if(!sound)return;const c=sound.c,o=c.createOscillator(),v=c.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.11,c.currentTime);v.gain.exponentialRampToValueAtTime(.0008,c.currentTime+.8);o.connect(v).connect(c.destination);o.start();o.stop(c.currentTime+.85)}
+const sb=[...document.querySelectorAll('[data-snd]')];for(const z of sb)z.onclick=()=>{if(sound){sound.c.close();sound=null}else try{
+ const c=new(window.AudioContext||webkitAudioContext)(),u=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=u.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=c.createBufferSource(),f=c.createBiquadFilter(),n=c.createGain(),o=c.createGain();s.buffer=u;s.loop=true;f.type='bandpass';f.frequency.value=1700;f.Q.value=.6;n.gain.value=o.gain.value=0;s.connect(f).connect(n).connect(c.destination);s.start();
+ for(const h of[220,277.2,329.6]){const k=c.createOscillator();k.frequency.value=h;k.connect(o);k.start()}o.connect(c.destination);c.resume();sound={c,n,o};air();pluck(440)}catch(_){sound=null}
+ sb.forEach((b,i)=>{b.setAttribute('aria-pressed',!!sound);const w=i?(sound?'Mute it':'Hear it'):(sound?'Sound on':'Sound off');if(i)b.textContent=w;else{b.querySelector('span').textContent=w;b.setAttribute('aria-label',w)}})};
+
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},{passive:true});
+addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},{passive:true});
+document.addEventListener('pointerleave',()=>ptr.on=false);
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>ptr.on=false,1200)});
+
+/* Loop */
+let act={k:'user',t:0},lastS=0,bend=0,prev=0,acc=0,first=true,lastPl=0,slow=16;
+function frame(now){
+ const dt=Math.min(50,now-prev||16);prev=now;acc+=dt;
+ const R=els.map(e=>e.s.getBoundingClientRect());let i=0;while(i<R.length-1&&R[i+1].top<H*.92)i++;
+ /* i = section entering or pinned; morph while its top edge crosses the screen */
+ let t=i?clamp(1-(R[i].top-H*.12)/(H*.7)):1;const a=els[Math.max(0,i-1)],b=els[i];
+ const cur=t>.5?b:a;act={k:cur.k,e:cur,t:t>.5?1-t:t};
+ if(snake.on){if(cur.k!=='snake')stop('Paused. Play again?');else{snake.t+=dt/(W<820?150:120);if(snake.t>=1){snake.t=0;step()}}}
+ for(const e of els){const p=e.s.querySelector('.tx'),y=p.getBoundingClientRect(),cut=y.bottom>0&&y.top<62&&e.k!=='user'?62-y.top:0;if(e.cut!==cut){e.cut=cut;p.style.maskImage=p.style.webkitMaskImage=cut?`linear-gradient(transparent ${cut+4}px,#000 ${cut+44}px)`:''}}
+ slow=slow*.95+dt*.05;if(slow>30&&E.length>4&&now>4000){E.length-=2;slow=16}
+ shape(b,B,now);if(t<1)shape(a,A,now);
+ const steps=Math.min(3,Math.floor(acc/16.6));acc-=steps*16.6;if(acc>50)acc=0;
+ const hard=calm||first||(drawing&&b===els[0]);let hit=0;
+ for(let n=0;n<(hard?1:steps);n++)for(let j=0;j<N;j++){
+  let tx=B[2*j],ty=B[2*j+1];if(t<1){const s=ease(clamp(t*1.7-.7*j/N));tx=mix(A[2*j],tx,s);ty=mix(A[2*j+1],ty,s)}
+  if(hard){X[j]=tx;Y[j]=ty;VX[j]=VY[j]=0;continue}
+  const stiff=snake.on?.5:.1;VX[j]=(VX[j]+(tx-X[j])*stiff)*(snake.on?.5:.74);VY[j]=(VY[j]+(ty-Y[j])*stiff)*(snake.on?.5:.74);
+  if(ptr.on&&!snake.on&&!drawing){const dx=X[j]-ptr.x,dy=Y[j]-ptr.y,q=dx*dx+dy*dy;if(q<6400){const d=Math.sqrt(q)||1,f=(1-d/80)*5;VX[j]+=dx/d*f;VY[j]+=dy/d*f;if(q<500)hit=1}}
+  X[j]+=VX[j];Y[j]+=VY[j]}
+ if(hit&&now-lastPl>170&&Math.hypot(ptr.x-ptr.px,ptr.y-ptr.py)>6){lastPl=now;pluck([220,246.9,293.7,329.6,392,440,493.9,587.3][Math.floor(clamp(ptr.x/W,0,.999)*8)])}
+ ptr.px=ptr.x;ptr.py=ptr.y;first=false;
+ E.forEach((e,m)=>{const f=calm?1:1-Math.pow(1-.3/(1+m*.55),dt/16.6);for(let j=0;j<N;j++){const ld=j<LD?1-j/LD:j>=N-LD?(j-N+LD)/LD:0,k=calm||snake.on||cur.k==='user'&&!user?0:b.k==='user'||b.k==='snake'?.5:.16+2.6*Math.sin(Math.min(1,ld*1.25)*1.57);
+  const strand=b.k==='key'&&j<LD+6?(m%4)*9*(1-j/(LD+6))*t:0;
+  const gx=X[j]+Math.cos(j*.021+now*.0006+m*.5)*(m+1)*1.1*k,sn=Math.sin(j*.034+now*.0008+m*.42),gy=Y[j]+strand*(m<4?1:.4)+(j<LD&&b.k!=='user'?(sn+1)*.6:sn)*(m+1)*1.9*k;
+  e.x[j]+=(gx-e.x[j])*f;e.y[j]+=(gy-e.y[j])*f}});
+
+ g.setTransform(dpr,0,0,dpr,0,0);const v=scrollY-lastS;lastS=scrollY;bend+=((calm?0:clamp(v*2.4,-110,110))-bend)*.14;
+ const path=(x,y)=>{const p=new Path2D();p.moveTo(x[0],y[0]);for(let j=1;j<N-1;j++)p.quadraticCurveTo(x[j],y[j],(x[j]+x[j+1])/2,(y[j]+y[j+1])/2);p.lineTo(x[N-1],y[N-1]);return p};
+ const ep=E.map(e=>path(e.x,e.y)),mp=path(X,Y),q=b.k!=='user'&&b.k!=='snake'?place(b).s:1,lw=clamp(5.4*q,4,9);let hc=BG.paper;
+ g.lineCap=g.lineJoin='round';
+ R.forEach((r,n)=>{if(r.bottom<-120||r.top>H+120)return;const c=els[n].c,top=n?r.top:-200;
+  g.save();g.globalAlpha=1;g.beginPath();g.moveTo(0,top);g.quadraticCurveTo(W/2,top-bend,W,top);g.lineTo(W,H+10);g.lineTo(0,H+10);g.closePath();g.fillStyle=BG[c];g.fill();g.clip();
+  if(top<40)hc=c==='night'||c==='deep'?'#fff':'#0C2F3D';
+  if(n===0)ghosts(r);
+  g.strokeStyle=INK[c];g.lineWidth=1.2;for(let m=ep.length-1;m>=0;m--){g.globalAlpha=(c==='paper'?.2:.34)*(1-m/(ep.length+3));g.stroke(ep[m])}
+  g.globalAlpha=W<820?1-.8*Math.pow(Math.sin(clamp(t)*Math.PI),.6):1;g.lineWidth=snake.on?Math.max(10,cell().z*.5):lw;g.stroke(mp);g.restore()});
+ document.documentElement.style.setProperty('--hc',hc);
+ const al=ease(clamp((t-.75)/.25));if(al>0&&b.k!=='user')extras(b,al,now);
+ if(b.k==='user'&&!user&&i===0&&!calm){g.globalAlpha=1;g.strokeStyle=GOLD;g.lineWidth=3;const u=now/1600%1;g.globalAlpha=1-u;g.beginPath();g.arc(W/2,R[0].top+H*.33,8+u*46,0,7);g.stroke()}
+ air();requestAnimationFrame(frame)}
+
+/* Everything that will appear is already pressed into the paper; the pointer brings it out. */
+function ghosts(r){const ks=['radio','robot','mic','key','scarf'],phone=W<820,z=phone?.3:.52;
+ ks.forEach((k,n)=>{const x=phone?[.2,.78,.16,.8,.5][n]*W:(.1+n*.2)*W,y=r.top+H*(phone?[.17,.16,.43,.42,.5][n]:[.36,.22,.42,.2,.38][n]);
+  const d=Math.hypot(ptr.x-x,ptr.y-y),a=.05+(ptr.on?.4*ease(clamp(1-d/(phone?190:330))):0);
+  g.save();g.globalAlpha=a;g.strokeStyle='#0E5561';g.lineWidth=3/z;g.translate(x-200*z,y-210*z);g.scale(z,z);g.stroke(PD[k]);g.restore()})}
+
+function extras(e,al,now){
+ if(e.k==='robot')return robot(e,al);
+ g.globalAlpha=al;g.fillStyle=g.strokeStyle=GOLD;
+ if(e.k==='snake'){if(snake.on){const c=cell(),s=snake,ox=c.r.left+(c.r.width-s.cols*c.z)/2,oy=c.r.top+(c.r.height-s.rows*c.z)/2,x=ox+(s.food[0]+.5)*c.z,y=oy+(s.food[1]+.5)*c.z;
+   g.strokeStyle='#0C2F3D';g.globalAlpha=.25;g.lineWidth=2;g.strokeRect(ox,oy,s.cols*c.z,s.rows*c.z);g.globalAlpha=1;
+   g.fillStyle='#fff';dot(x,y,c.z*.42);g.fillStyle='#0C2F3D';g.font='600 14px Poppins,sans-serif';g.textAlign=x>ox+s.cols*c.z*.7?'right':'left';g.fillText(SK[s.n],x+(g.textAlign==='left'?c.z*.65:-c.z*.65),y+5);
+   g.fillStyle='#F3F8F7';const hx=X[0],hy=Y[0],d=s.d;for(const k of[-1,1])dot(hx+d[1]*k*c.z*.12+d[0]*2,hy+d[0]*k*c.z*.12+d[1]*2,2.6)}
+  else{g.fillStyle='#F3F8F7';for(const k of[-4,4])dot(X[N-1]+2,Y[N-1]+k,3)}return}
+ const q=place(e),x=v=>q.cx+v*q.s,y=v=>q.by+v*q.s;g.lineWidth=Math.max(3,6*q.s);
+ if(e.k==='mic'){for(const v of[104,136,168]){g.beginPath();g.moveTo(x(176),y(v));g.lineTo(x(224),y(v));g.stroke()}}
+ if(e.k==='radio'){dot(x(356),y(40),9*q.s);const f=dial.value/100;g.strokeStyle='#8FD3CF';g.lineWidth=2;g.beginPath();g.moveTo(x(210),y(225));g.lineTo(x(325),y(225));g.stroke();g.strokeStyle=GOLD;g.lineWidth=4*q.s;g.beginPath();g.moveTo(x(212+f*111),y(210));g.lineTo(x(212+f*111),y(240));g.stroke();const an=-2.3+f*4.6-1.57;g.beginPath();g.moveTo(x(292),y(315));g.lineTo(x(292)+Math.cos(an)*24*q.s,y(315)+Math.sin(an)*24*q.s);g.stroke()}
+ if(e.k==='key')dot(x(200),y(112),13*q.s);
+ if(e.k==='scarf'){const b=e.s.getBoundingClientRect(),k=ease(clamp((H*.35-b.top)/(H*.75)));g.globalAlpha=al*clamp(k*1.6-.6);g.beginPath();const w=58*q.s,h=44*q.s;g.roundRect(x(200)-w/2,y(250)-h/2,w,h,12*q.s);g.fill()}
+}
+addEventListener('resize',size);size();(document.fonts?.ready||Promise.resolve()).then(size);requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
