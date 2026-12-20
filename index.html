@@ -183,13 +183,13 @@ dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-
  </div><div class="st"></div>
 </div></section>
 
-<style>.mint dd{color:#173f4d}#hello-you{height:100svh}#hello-you .in{display:flex;align-items:flex-end;padding-bottom:8svh;max-width:none}#hello-you .tx{padding:0;align-self:flex-end}#hello-you .st{position:absolute;inset:72px 0 auto;height:60svh}#hello-you .tx{position:relative;z-index:1}</style>
+<style>.mint dd{color:#173f4d}#hello-you{height:100svh}#hello-you .in{display:flex;align-items:flex-end;padding-bottom:8svh;max-width:none}#hello-you .tx{padding:0;align-self:flex-end}#hello-you .st{position:absolute;inset:72px 0 auto;height:60svh}#hello-you .tx{position:relative;z-index:1}#hello-you .in .tx{margin:0}[hidden]{display:none!important}#keep{background:var(--gold);color:var(--night)}</style>
 <section id="hello-you" class="paper" data-s="user"><div class="in">
  <div class="st"></div>
  <div class="tx">
   <h2 id="endh">This was the line all along.</h2>
   <p id="endp">It never lifted once. Give me a blank page and I&rsquo;ll find something in it.</p>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/roua-salem/">Connect on LinkedIn</a><button id="again" style="background:none;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)">Draw another line</button></div>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/roua-salem/">Connect on LinkedIn</a><button id="keep" hidden>Save my drawing</button><button id="again" style="background:none;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)">Draw another line</button></div>
  </div>
 </div></section>
 </main>
@@ -233,6 +233,10 @@ function place(e){const r=e.box.getBoundingClientRect(),w=e.k==='name'?490:400,s
 function shape(e,out,now){
  if(e.k==='user'){
   const r=e.inn.getBoundingClientRect(),src=user;
+  if(src&&e===els[els.length-1]){ /* the last scene fits the drawing into the space above the words */
+   let a=9,b=9,c=-9,d=-9;for(let i=0;i<N;i++){a=Math.min(a,src[2*i]);c=Math.max(c,src[2*i]);b=Math.min(b,src[2*i+1]);d=Math.max(d,src[2*i+1])}
+   const top=r.top+84,room=e.s.querySelector('.tx').getBoundingClientRect().top-34-top,z=Math.min(1.25,room/Math.max(1,(d-b)*H),W*.86/Math.max(1,(c-a)*W));
+   for(let i=0;i<N;i++){out[2*i]=W/2+(src[2*i]-(a+c)/2)*W*z;out[2*i+1]=top+room/2+(src[2*i+1]-(b+d)/2)*H*z}return}
   for(let i=0;i<N;i++){if(src){out[2*i]=src[2*i]*W;out[2*i+1]=r.top+src[2*i+1]*H}else{const a=i/N*6.28;out[2*i]=W/2+Math.cos(a)*5;out[2*i+1]=r.top+H*.33+Math.sin(a)*5}}
   return}
  if(e.k==='snake'){if(snake.on)return snakeShape(e,out);return snakeIdle(e,out,now)}
@@ -307,10 +311,19 @@ const fixTop=()=>{const t=els[0].inn.getBoundingClientRect().top;keep(raw.map(q=
 const done=()=>{if(!drawing)return;drawing=false;let L=0;for(let i=1;i<raw.length;i++)L+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
  if(L<60){user=null;$('#say').textContent='A little longer. Press and drag.';return}finish(true)};
 pad.addEventListener('pointerup',done);pad.addEventListener('pointercancel',done);
-function finish(mine){drawn=mine;$('#say').textContent=mine?'Good. Now watch what I see.':'Now watch what I see.';$('#endh').textContent=mine?'You drew this. It was your line all along.':'This was the line all along.';
+function finish(mine){drawn=mine;$('#keep').hidden=!mine;$('#say').textContent=mine?'Good. Now watch what I see.':'Now watch what I see.';$('#endh').textContent=mine?'You drew this. It was your line all along.':'This was the line all along.';
  setTimeout(()=>{if(!drawing&&scrollY<H*.4)$('#hello').scrollIntoView({behavior:calm?'auto':'smooth'})},1500)}
 $('#auto').onclick=()=>{const p=[],w=Math.min(W*.8,900),x0=(W-w)/2,y=H*.33,h=H*.16;for(let i=0;i<=160;i++){const t=i/160;p.push([x0+w*t-Math.sin(t*25)*w*.045,y+Math.sin(t*25+1.4)*h*(1-.6*t)*.8])}raw=p;keep(p);finish(false)};
 $('#again').onclick=()=>{user=null;drawn=false;$('#say').textContent='Draw one line, anywhere. I’ll take it from there.';scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+
+/* The visitor's line as a picture to keep. It is made in their browser and sent nowhere. */
+function card(){const S=1080,c=document.createElement('canvas');c.width=c.height=S;const k=c.getContext('2d');k.fillStyle='#0C2F3D';k.fillRect(0,0,S,S);
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const p=[];for(let i=0;i<N;i++){const x=user[2*i]*W,y=user[2*i+1]*H;p.push([x,y]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ const z=Math.min(800/Math.max(1,x1-x0),560/Math.max(1,y1-y0)),ox=S/2-(x0+x1)/2*z,oy=430-(y0+y1)/2*z;k.lineCap=k.lineJoin='round';k.strokeStyle='#8FD3CF';
+ for(let m=14;m>=0;m--){k.globalAlpha=m?.32*(1-m/17):1;k.lineWidth=m?2:13;k.beginPath();p.forEach((q,i)=>{const a=q[0]*z+ox+Math.cos(i*.021+m*.5)*m*2.2,b=q[1]*z+oy+Math.sin(i*.03+m*.42)*m*3.4;i?k.lineTo(a,b):k.moveTo(a,b)});k.stroke()}
+ k.globalAlpha=1;k.fillStyle=GOLD;k.beginPath();k.arc(p[N-1][0]*z+ox,p[N-1][1]*z+oy,17,0,7);k.fill();
+ k.fillStyle='#fff';k.font='700 58px Poppins,sans-serif';k.fillText('I drew this on a blank page.',80,914);k.fillStyle='#8FD3CF';k.font='500 34px Poppins,sans-serif';k.fillText('Draw yours: roua-salem.github.io',80,976);return c}
+$('#keep').onclick=()=>card().toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-line.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#endp').textContent='Saved. Share it, and tag me so I can see it.'});
 
 /* Sound, only after a press */
 function air(){if(!sound)return;const n=tune(),a=act.k==='radio'&&act.t<.4?1:0,t=sound.c.currentTime;sound.n.gain.setTargetAtTime(a*n*.07,t,.06);sound.o.gain.setTargetAtTime(a*(1-n)*.035,t,.08)}
