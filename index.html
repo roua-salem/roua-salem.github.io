@@ -121,7 +121,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:48px;border:0;border-radiu
   <h2>The line is now a snake</h2>
   <p>Ping-Pong was the first game I wrote in Python, in 2022. Snake came in 2023. This one is remade for this page: eat what I practised in my 2026 technical training.</p>
   <ul id="chips"></ul>
-  <div class="row"><button id="play">Play</button><span id="gs" aria-live="polite">Arrow keys, or swipe on the board</span></div>
+  <div class="row"><button id="play">Play</button><span id="gs" aria-live="polite">Arrow keys, or swipe and tap. You can&rsquo;t lose.</span></div>
  </div><div class="st" id="board"></div>
 </div></section>
 
@@ -254,13 +254,14 @@ const dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
 const SK=['Electronics','Arduino','Soldering','Linux','Web','Data analysis'],board=$('#board'),chips=$('#chips');
 chips.innerHTML=SK.map(s=>`<li>${s}</li>`).join('');
 const snake={on:false,b:[],d:[1,0],q:[],food:null,n:0,t:0,cols:0,rows:0,last:0};
-function cell(){const r=board.getBoundingClientRect(),z=W<820?24:34;return{r,z,cols:Math.floor(r.width/z),rows:Math.floor(r.height/z)}}
+function cell(){const r=board.getBoundingClientRect(),z=W<820?30:44;return{r,z,cols:Math.floor(r.width/z),rows:Math.floor(r.height/z)}}
 function feed(){const s=snake;do s.food=[1+Math.floor(Math.random()*(s.cols-2)),1+Math.floor(Math.random()*(s.rows-2))];while(s.b.some(c=>c[0]===s.food[0]&&c[1]===s.food[1]))}
-function start(){const o=els.find(e=>e.k==='snake');if(o.inn.offsetHeight>H)scrollTo({top:scrollY+o.s.getBoundingClientRect().top,behavior:'instant'});const c=cell(),s=snake;s.cols=c.cols;s.rows=c.rows;const y=c.rows>>1;s.b=Array.from({length:6},(_,i)=>[6-i,y]);s.d=[1,0];s.q=[];s.n=0;s.t=0;s.on=true;[...chips.children].forEach(l=>l.className='');feed();board.classList.add('play');$('#play').textContent='Stop';$('#gs').textContent='Next: '+SK[0];$('#play').blur()}
+function start(){const o=els.find(e=>e.k==='snake');if(o.inn.offsetHeight>H)scrollTo({top:scrollY+o.s.getBoundingClientRect().top,behavior:'instant'});const c=cell(),s=snake;s.cols=c.cols;s.rows=c.rows;const y=c.rows>>1;s.b=Array.from({length:5},(_,i)=>[5-i,y]);s.d=[1,0];s.q=[];s.n=0;s.t=0;s.on=true;[...chips.children].forEach(l=>l.className='');feed();board.classList.add('play');$('#play').textContent='Stop';$('#gs').textContent='Next: '+SK[0];$('#play').blur()}
 function stop(m){snake.on=false;board.classList.remove('play');$('#play').textContent='Play again';$('#gs').textContent=m}
 function turn(x,y){const s=snake,l=s.q.length?s.q[s.q.length-1]:s.d;if(s.on&&s.q.length<2&&(l[0]!==-x||l[1]!==-y)&&(l[0]!==x||l[1]!==y))s.q.push([x,y])}
-function step(){const s=snake;if(s.q.length)s.d=s.q.shift();const h=[s.b[0][0]+s.d[0],s.b[0][1]+s.d[1]];
- if(h[0]<0||h[1]<0||h[0]>=s.cols||h[1]>=s.rows||s.b.slice(0,-1).some(c=>c[0]===h[0]&&c[1]===h[1])){pluck(90);return stop(s.n?`You read ${s.n} of ${SK.length}. Again?`:'That was quick. Again?')}
+/* Forgiving on purpose: a wall turns the snake toward the next bite, and it may cross itself. */
+function step(){const s=snake;if(s.q.length)s.d=s.q.shift();const at=d=>[s.b[0][0]+d[0],s.b[0][1]+d[1]],ok=c=>c[0]>=0&&c[1]>=0&&c[0]<s.cols&&c[1]<s.rows;let h=at(s.d);
+ if(!ok(h)){const far=c=>Math.abs(c[0]-s.food[0])+Math.abs(c[1]-s.food[1]);s.q=[];s.d=(s.d[0]?[[0,1],[0,-1]]:[[1,0],[-1,0]]).filter(d=>ok(at(d))).sort((m,n)=>far(at(m))-far(at(n)))[0];h=at(s.d)}
  s.b.unshift(h);
  if(h[0]===s.food[0]&&h[1]===s.food[1]){chips.children[s.n].className='on';s.n++;pluck(300+s.n*45);if(s.n===SK.length)return stop('All six. That took me three months.');$('#gs').textContent='Next: '+SK[s.n];feed()}else s.b.pop()}
 function along(p,out){let L=[0];for(let i=1;i<p.length;i++)L[i]=L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);const T=L[L.length-1]||1;let k=0;for(let i=0;i<N;i++){const t=T*i/(N-1);while(k<p.length-2&&L[k+1]<t)k++;const f=clamp((t-L[k])/((L[k+1]-L[k])||1));out[2*i]=mix(p[k][0],p[k+1][0],f);out[2*i+1]=mix(p[k][1],p[k+1][1],f)}}
@@ -270,10 +271,10 @@ function snakeIdle(e,out,now){const r=e.box.getBoundingClientRect(),k=[[-40,r.bo
  for(let a=0;a<=170;a++){const u=a/170*5.15,c=Math.sin(u*Math.PI-1.57),q=Math.sign(c)*Math.pow(Math.abs(c),.75);k.push([r.left+w*(.5+.42*q*Math.min(1,.2+u*1.5))+(calm?0:Math.sin(u*5+now*.002)*4),r.bottom-h*(.0+u*.165)+(calm?0:Math.sin(u*9-now*.004)*h*.014)])}
  along(k,out)}
 $('#play').onclick=()=>snake.on?stop('Stopped'):start();
-addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m&&snake.on){e.preventDefault();turn(...m)}});
-let sw=null;board.addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY];if(snake.on)board.setPointerCapture(e.pointerId)});
-board.addEventListener('pointermove',e=>{if(!sw||!snake.on)return;const x=e.clientX-sw[0],y=e.clientY-sw[1];if(Math.max(Math.abs(x),Math.abs(y))>22){Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y));sw=[e.clientX,e.clientY]}});
-board.addEventListener('pointerup',()=>sw=null);
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],KeyW:[0,-1],KeyS:[0,1],KeyA:[-1,0],KeyD:[1,0]}[e.code];if(m&&snake.on){e.preventDefault();turn(...m)}});
+let sw=null,moved=false;board.addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY];moved=false;if(snake.on)board.setPointerCapture(e.pointerId)});
+board.addEventListener('pointermove',e=>{if(!sw||!snake.on)return;const x=e.clientX-sw[0],y=e.clientY-sw[1];if(Math.max(Math.abs(x),Math.abs(y))>22){Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y));moved=true;sw=[e.clientX,e.clientY]}});
+board.addEventListener('pointerup',e=>{if(sw&&!moved&&snake.on){const x=e.clientX-X[0],y=e.clientY-Y[0];snake.d[0]?turn(0,Math.sign(y)||1):turn(Math.sign(x)||1,0)}sw=null});
 
 /* The visitor's line */
 const pad=$('#pad');
@@ -311,7 +312,7 @@ function frame(now){
  /* i = section entering or pinned; morph while its top edge crosses the screen */
  let t=i?clamp(1-(R[i].top-H*.12)/(H*.7)):1;const a=els[Math.max(0,i-1)],b=els[i];
  const cur=t>.5?b:a;act={k:cur.k,e:cur,t:t>.5?1-t:t};
- if(snake.on){if(cur.k!=='snake')stop('Paused. Play again?');else{snake.t+=dt/(W<820?150:120);if(snake.t>=1){snake.t=0;step()}}}
+ if(snake.on){if(cur.k!=='snake')stop('Paused. Play again?');else{snake.t+=dt/(W<820?250:215);if(snake.t>=1){snake.t=0;step()}}}
  for(const e of els){const p=e.s.querySelector('.tx'),y=p.getBoundingClientRect(),cut=y.bottom>0&&y.top<62&&e.k!=='user'?62-y.top:0;if(e.cut!==cut){e.cut=cut;p.style.maskImage=p.style.webkitMaskImage=cut?`linear-gradient(transparent ${cut+4}px,#000 ${cut+44}px)`:''}}
  slow=slow*.95+dt*.05;if(slow>30&&E.length>4&&now>4000){E.length-=2;slow=16}
  shape(b,B,now);if(t<1)shape(a,A,now);
