@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://formspree.io; form-action https://formspree.io; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Roua Salem</title>
 <meta name="description" content="Portfolio of Roua Salem, MIS student in Istanbul. Draw one line on a blank page and watch it become a radio, a robot, a playable game and more.">
 <meta property="og:title" content="Roua Salem">
@@ -306,7 +308,7 @@ const DICT={
 'What you write here is sent to me by email through Formspree, and is used only to answer you.':['ما تكتبه هنا يصلني بالبريد عبر Formspree، ويُستخدم للرد عليك فقط.','Buraya yazdıkların Formspree üzerinden bana e-postayla ulaşır ve yalnızca sana yanıt vermek için kullanılır.']
 };
 let LG='en';const t3=k=>LG==='en'?k:(DICT[k]||[k,k])[LG==='ar'?0:1]||k,KEY=new Map(),norm=h=>h.replace(/\s+/g,' ').trim(),put=(e,k)=>{KEY.set(e,k);e.innerHTML=t3(k)};
-document.querySelectorAll('nav a,main h1,main h2,main p:not(:has(#cm)),main dt,main dd,main blockquote,main .btn,main button,main .tx>label,main output,#gs,dialog h2,dialog p:not(#fs),#pget,#pshare,form label>span,form option,#send').forEach(e=>KEY.set(e,norm(e.innerHTML)));
+[...document.querySelectorAll('nav a,main h1,main h2,main p,main dt,main dd,main blockquote,main .btn,main button,main .tx>label,main output,#gs,dialog h2,dialog p:not(#fs),#pget,#pshare,form label>span,form option,#send')].filter(e=>!(e.tagName==='P'&&e.querySelector('#cm'))).forEach(e=>KEY.set(e,norm(e.innerHTML)));
 /* labels that hold a field keep the field: only their first words change */
 const LAB=[...document.querySelectorAll('form label')].filter(l=>l.firstChild.nodeType===3).map(l=>[l.firstChild,norm(l.firstChild.data)]),CMT=$('#cm').nextSibling,CMK=norm(CMT.data),PH=$('#f-org').placeholder,SND=$('[data-snd]');
 document.querySelectorAll('form option').forEach(o=>{if(o.value&&!o.hasAttribute('value'))o.setAttribute('value',o.textContent)});
@@ -539,7 +541,7 @@ function extras(e,al,now){
  if(e.k==='radio'){dot(x(356),y(40),9*q.s);const f=dial.value/100;g.strokeStyle='#8FD3CF';g.lineWidth=2;g.beginPath();g.moveTo(x(210),y(225));g.lineTo(x(325),y(225));g.stroke();g.strokeStyle=GOLD;g.lineWidth=4*q.s;g.beginPath();g.moveTo(x(212+f*111),y(210));g.lineTo(x(212+f*111),y(240));g.stroke();const an=-2.3+f*4.6-1.57;g.beginPath();g.moveTo(x(292),y(315));g.lineTo(x(292)+Math.cos(an)*24*q.s,y(315)+Math.sin(an)*24*q.s);g.stroke()}
  if(e.k==='talk')for(let i=0;i<3;i++)dot(x(140+i*60),y(190-(calm?0:Math.max(0,Math.sin(now*.005-i*.8))*16)),14*q.s);
  if(e.k==='key')dot(x(200),y(112),13*q.s);
- if(e.k==='scarf'){const b=e.s.getBoundingClientRect(),k=ease(clamp((H*.5-b.top)/(H*.46)));g.globalAlpha=al*clamp(k*1.6-.6);g.beginPath();const w=58*q.s,h=44*q.s;g.roundRect(x(200)-w/2,y(250)-h/2,w,h,12*q.s);g.fill()}
+ if(e.k==='scarf'){const b=e.s.getBoundingClientRect(),k=ease(clamp((H*.5-b.top)/(H*.46)));g.globalAlpha=al*clamp(k*1.6-.6);g.beginPath();const w=58*q.s,h=44*q.s;if(g.roundRect)g.roundRect(x(200)-w/2,y(250)-h/2,w,h,12*q.s);else g.rect(x(200)-w/2,y(250)-h/2,w,h);g.fill()}
 }
 /* Languages: English, Arabic (right to left), Turkish */
 function setLang(l,save){LG=l;RT=l==='ar';const h=document.documentElement;h.lang=l;h.dir=RT?'rtl':'ltr';{const c=document.getElementById('cm');if(c)c.textContent=(parseInt(c.textContent)||40)+' '+(RT?'سم':'cm')}if(snake.on)stop('Paused. Play again?');
