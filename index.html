@@ -74,14 +74,15 @@ html{--ah:Poppins,Alexandria}html[lang=ar] *{font-family:Poppins,Alexandria,sans
 #top button{pointer-events:auto}
 #top h1{max-width:11em}
 #say{font-size:clamp(17px,1.6vw,22px)}
-@media(max-width:820px){#pad{bottom:300px}#top .tx{bottom:4svh}}
+@media(max-width:820px){#pad{bottom:300px;inset-inline:14px;border:2px dashed color-mix(in srgb,var(--night) 22%,transparent);border-radius:22px}#top .tx{bottom:4svh}section{height:150svh}#hello-you{height:100svh}body.drew #pad{pointer-events:none;border-color:transparent}#pad::after{content:attr(data-hint);position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:14px;font-weight:600;color:var(--deep);opacity:.75;white-space:nowrap}body.drew #pad::after{content:none}}#cue{font-size:15px;font-weight:600;color:var(--deep);margin-top:14px;display:flex;gap:8px;align-items:center}#cue::after{content:'\2193';display:inline-block;animation:cue 1.6s ease-in-out infinite}@keyframes cue{50%{transform:translateY(5px)}}
 </style>
 <section id="top" class="paper" data-s="user"><div class="in">
- <div id="pad" class="st"></div>
+ <div id="pad" class="st" data-hint="Draw here"></div>
  <div class="tx">
   <h1>What do you see in a blank page?</h1>
   <p id="say" aria-live="polite">Draw one line, anywhere. I&rsquo;ll take it from there.</p>
   <div class="row"><button id="auto">Draw it for me</button></div>
+  <p id="cue">Then scroll down. Your line becomes my story.</p>
  </div>
 </div></section>
 
@@ -164,8 +165,8 @@ dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-
  <div class="tx">
   <h2>Leading starts with a knot</h2>
   <dl>
-   <div><dt>Jerusalem Scout Leader, 2026 to now</dt><dd>Global Scout Coalition for Quds and Palestine. At the 2026 Konya camp we taught its Palestine curriculum to about 2,000 scouts, and I interpreted from Arabic into Turkish.</dd></div>
-   <div><dt>Assistant Scout Leader, 2025 to 2026</dt><dd>AlQuds scouts group. Worked with cub scouts and led the duty patrol at summer camp.</dd></div>
+   <div><dt>Jerusalem Scout Leader, 2026</dt><dd>Global Scout Coalition for Quds and Palestine. At the 2026 Konya camp we taught its Palestine curriculum to about 2,000 scouts, and I interpreted from Arabic into Turkish.</dd></div>
+   <div><dt>Assistant Scout Leader, 2025 to 2026</dt><dd>AlQuds scouts group. Worked with the Brownies and led the duty patrol at summer camp.</dd></div>
    <div><dt>Backstage Coordinator, 2024 to 2026</dt><dd>Sound, microphones and screens for school events, one of them with 14 schools.</dd></div>
    <div><dt>Youth Volunteer, 2026 to now</dt><dd>Genç Kızılay: blood drives, public events and children&rsquo;s activities.</dd></div>
   </dl>
@@ -181,7 +182,7 @@ dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-
   <h2>Where can this line go next?</h2>
   <dl>
    <div><dt>Translation and subtitles</dt><dd>Arabic, English and Turkish, with precision. Other languages are possible with the help of AI, clearly marked when used.</dd></div>
-   <div><dt>Interpreting at events</dt><dd>In person, from Arabic into Turkish.</dd></div>
+   <div><dt>Simultaneous interpreting at events</dt><dd>In person, from Arabic into Turkish.</dd></div>
    <div><dt>Short videos</dt><dd>Edited for social media and youth content.</dd></div>
    <div><dt>Event tech</dt><dd>Sound, microphones and screens, run from backstage.</dd></div>
   </dl>
@@ -229,7 +230,7 @@ form textarea{min-height:104px;resize:vertical}form .trap{position:absolute;top:
   <label>Full name<input id="f-name" name="name" required minlength="3" maxlength="80" autocomplete="name"></label>
   <label>Your email<input id="f-email" name="email" type="email" required maxlength="120" autocomplete="email"></label>
   <label>Where are you writing from?<input id="f-org" name="organization" required maxlength="120" placeholder="University, group, personal"></label>
-  <label>What is it about?<select id="f-why" name="reason" required><option value="">Choose one</option><option>Translation or subtitles</option><option>Interpreting at an event</option><option>Short videos</option><option>Event tech</option><option>Your portfolio</option><option>Something else</option></select></label>
+  <label>What is it about?<select id="f-why" name="reason" required><option value="">Choose one</option><option>Translation or subtitles</option><option>Simultaneous interpreting at an event</option><option>Short videos</option><option>Event tech</option><option>Your portfolio</option><option>Something else</option></select></label>
   <label class="w"><span>A link to you or your organization <small>(optional)</small></span><input id="f-link" name="link" type="text" inputmode="url" maxlength="200"></label>
   <label class="w">Your message<textarea id="f-msg" name="message" required minlength="20" maxlength="2000"></textarea></label>
   <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -247,7 +248,7 @@ const DICT={
 'About':['عني','Hakkımda'],'Build':['أبني','Üretim'],'Tell':['أروي','Anlatı'],'Lead':['أقود','Liderlik'],'Services':['خدمات','Hizmetler'],'Contact':['تواصل','İletişim'],
 'What do you see in a blank page?':['ماذا ترى في صفحة بيضاء؟','Boş bir sayfada ne görüyorsun?'],
 'Draw one line, anywhere. I’ll take it from there.':['ارسم خطًا واحدًا أينما شئت، والباقي عليّ.','Dilediğin yere tek bir çizgi çiz. Gerisi bende.'],
-'Draw it for me':['ارسمه عني','Benim yerime çiz'],'Keep going.':['واصل.','Devam et.'],'A little longer. Press and drag.':['أطول قليلًا. اضغط واسحب.','Biraz daha uzun. Basılı tut ve sürükle.'],
+'Draw it for me':['ارسمه عني','Benim yerime çiz'],'Draw here':['ارسم هنا','Buraya çiz'],'Then scroll down. Your line becomes my story.':['ثم انزل في الصفحة، فيصير خطك حكايتي.','Sonra aşağı kaydır. Çizgin benim hikâyem olur.'],'Keep going.':['واصل.','Devam et.'],'A little longer. Press and drag.':['أطول قليلًا. اضغط واسحب.','Biraz daha uzun. Basılı tut ve sürükle.'],
 'Good. Now watch what I see.':['جميل. انظر الآن ماذا أرى أنا.','Güzel. Şimdi benim ne gördüğüme bak.'],'Now watch what I see.':['انظر الآن ماذا أرى أنا.','Şimdi benim ne gördüğüme bak.'],
 'I’m Roua.':['أنا رؤى.','Ben Roua.'],
 'Management Information Systems student in Istanbul, working where technology, storytelling and leadership meet. Everything here starts the way this page did: with a blank space and one line.':['طالبة نظم معلومات إدارية في إسطنبول، حيث تلتقي التكنولوجيا ورواية القصص والقيادة. كل شيء هنا يبدأ كما بدأت هذه الصفحة: مساحة بيضاء وخط واحد.','İstanbul’da Yönetim Bilişim Sistemleri öğrencisi; teknoloji, hikâye anlatımı ve liderliğin buluştuğu yerde. Buradaki her şey bu sayfa gibi başlıyor: boş bir alan ve tek bir çizgiyle.'],
@@ -277,10 +278,10 @@ const DICT={
 'Transcribed by hand, then translated with care for the exact meaning and every detail.':['فرّغتُ الحوارات يدويًا، ونقلتُ مضامينها مع الحرص على دقة المعنى وتفاصيله.','Konuşmalar elle deşifre edildi, anlamın doğruluğuna ve ayrıntılarına özen gösterilerek çevrildi.'],
 'Watch in Turkish':['شاهده بالتركية','Türkçe izle'],'Watch in Arabic':['شاهده بالعربية','Arapça izle'],
 'Leading starts with a knot':['القيادة تبدأ بعقدة','Liderlik bir düğümle başlar'],
-'Jerusalem Scout Leader, 2026 to now':['قائدة كشفية مقدسية، 2026 حتى الآن','Kudüs İzci Lideri, 2026’dan bugüne'],
+'Jerusalem Scout Leader, 2026':['قائدة كشفية مقدسية، 2026','Kudüs İzci Lideri, 2026'],
 'Global Scout Coalition for Quds and Palestine. At the 2026 Konya camp we taught its Palestine curriculum to about 2,000 scouts, and I interpreted from Arabic into Turkish.':['الائتلاف الكشفي العالمي لنصرة القدس وفلسطين. في مخيم قونية 2026 شرحنا منهاجه عن فلسطين لنحو 2000 كشاف، وترجمتُ من العربية إلى التركية.','Global Scout Coalition for Quds and Palestine. 2026 Konya kampında Filistin müfredatını yaklaşık 2.000 izciye anlattık, Arapçadan Türkçeye çeviriyi ben yaptım.'],
 'Assistant Scout Leader, 2025 to 2026':['مساعدة قائد كشفي، 2025 إلى 2026','Yardımcı İzci Lideri, 2025–2026'],
-'AlQuds scouts group. Worked with cub scouts and led the duty patrol at summer camp.':['مجموعة كشافة القدس. عملتُ مع الأشبال، وقدتُ فرقة المناوبة في المخيم الصيفي.','AlQuds izci grubu. Yavru izcilerle çalıştım, yaz kampında nöbet ekibine liderlik ettim.'],
+'AlQuds scouts group. Worked with the Brownies and led the duty patrol at summer camp.':['مجموعة كشافة القدس. عملتُ مع الزهرات، وقدتُ فرقة المناوبة في المخيم الصيفي.','AlQuds izci grubu. Yavrukurtlarla çalıştım, yaz kampında nöbet ekibine liderlik ettim.'],
 'Backstage Coordinator, 2024 to 2026':['منسّقة الكواليس، 2024 إلى 2026','Sahne Arkası Koordinatörü, 2024–2026'],
 'Sound, microphones and screens for school events, one of them with 14 schools.':['الصوت والميكروفونات والشاشات في فعاليات مدرسية، شاركت في إحداها 14 مدرسة.','Okul etkinliklerinde ses, mikrofon ve ekranlar; birine 14 okul katıldı.'],
 'Youth Volunteer, 2026 to now':['متطوعة شبابية، 2026 حتى الآن','Genç Gönüllü, 2026’dan bugüne'],
@@ -288,7 +289,7 @@ const DICT={
 'Where can this line go next?':['إلى أين يمضي هذا الخط بعد؟','Bu çizgi şimdi nereye gidebilir?'],
 'Translation and subtitles':['ترجمة النصوص والفيديو','Çeviri ve altyazı'],
 'Arabic, English and Turkish, with precision. Other languages are possible with the help of AI, clearly marked when used.':['العربية والإنجليزية والتركية، بدقة. واللغات الأخرى ممكنة بمساعدة الذكاء الاصطناعي، مع توضيح ذلك كلما استُخدم.','Arapça, İngilizce ve Türkçe, titizlikle. Diğer diller yapay zekâ desteğiyle mümkün; kullanıldığında açıkça belirtilir.'],
-'Interpreting at events':['ترجمة شفوية في الفعاليات','Etkinliklerde sözlü çeviri'],'In person, from Arabic into Turkish.':['حضوريًا، من العربية إلى التركية.','Yüz yüze, Arapçadan Türkçeye.'],
+'Simultaneous interpreting at events':['ترجمة فورية في الفعاليات','Etkinliklerde simultane çeviri'],'In person, from Arabic into Turkish.':['حضوريًا، من العربية إلى التركية.','Yüz yüze, Arapçadan Türkçeye.'],
 'Short videos':['فيديوهات قصيرة','Kısa videolar'],'Edited for social media and youth content.':['مونتاج لمواقع التواصل والمحتوى الشبابي.','Sosyal medya ve gençlik içerikleri için kurgu.'],
 'Event tech':['تقنيات الفعاليات','Etkinlik tekniği'],'Sound, microphones and screens, run from backstage.':['الصوت والميكروفونات والشاشات، من خلف الكواليس.','Ses, mikrofon ve ekranlar, sahne arkasından.'],
 'Message me on LinkedIn':['راسلني على LinkedIn','LinkedIn’den yaz'],'Or write to me here':['أو اكتب لي هنا','Ya da buradan yaz'],
@@ -299,7 +300,7 @@ const DICT={
 'This is what I saw':['هذا ما رأيتُه','Boş bir sayfada'],'in a blank page.':['في صفحة بيضاء.','bunu gördüm.'],'Draw yours:':['ارسم خطّك:','Seninkini çiz:'],
 'Tell me who you are':['عرّفني بنفسك','Bana kendini tanıt'],'I read every message myself, and I reply to the ones I can help with.':['أقرأ كل رسالة بنفسي، وأردّ على ما أستطيع المساعدة فيه.','Her mesajı kendim okurum, yardımcı olabileceklerime yanıt veririm.'],
 'Full name':['الاسم الكامل','Ad soyad'],'Your email':['بريدك الإلكتروني','E-posta adresin'],'Where are you writing from?':['من أي جهة تكتب؟','Nereden yazıyorsun?'],'University, group, personal':['جامعة، جمعية، شخصي','Üniversite, dernek, kişisel'],
-'What is it about?':['ما الموضوع؟','Konu nedir?'],'Choose one':['اختر','Seç'],'Translation or subtitles':['ترجمة نص أو فيديو','Çeviri veya altyazı'],'Interpreting at an event':['ترجمة شفوية في فعالية','Etkinlikte sözlü çeviri'],'Your portfolio':['موقعك وأعمالك','Portfolyon'],'Something else':['موضوع آخر','Başka bir konu'],
+'What is it about?':['ما الموضوع؟','Konu nedir?'],'Choose one':['اختر','Seç'],'Translation or subtitles':['ترجمة نص أو فيديو','Çeviri veya altyazı'],'Simultaneous interpreting at an event':['ترجمة فورية في فعالية','Etkinlikte simultane çeviri'],'Your portfolio':['موقعك وأعمالك','Portfolyon'],'Something else':['موضوع آخر','Başka bir konu'],
 'A link to you or your organization <small>(optional)</small>':['رابط لك أو لجهتك <small>(اختياري)</small>','Sana veya kurumuna ait bir bağlantı <small>(isteğe bağlı)</small>'],'Your message':['رسالتك','Mesajın'],'Send':['إرسال','Gönder'],'Sending…':['جارٍ الإرسال…','Gönderiliyor…'],
 'Thank you. Your message is on its way to me.':['شكرًا لك. رسالتك في طريقها إليّ.','Teşekkürler. Mesajın bana doğru yolda.'],'It did not go through. Please try again in a minute.':['لم تصل الرسالة. حاول مجددًا بعد دقيقة.','Gönderilemedi. Lütfen bir dakika sonra tekrar dene.'],
 'What you write here is sent to me by email through Formspree, and is used only to answer you.':['ما تكتبه هنا يصلني بالبريد عبر Formspree، ويُستخدم للرد عليك فقط.','Buraya yazdıkların Formspree üzerinden bana e-postayla ulaşır ve yalnızca sana yanıt vermek için kullanılır.']
@@ -309,7 +310,7 @@ document.querySelectorAll('nav a,main h1,main h2,main p:not(:has(#cm)),main dt,m
 /* labels that hold a field keep the field: only their first words change */
 const LAB=[...document.querySelectorAll('form label')].filter(l=>l.firstChild.nodeType===3).map(l=>[l.firstChild,norm(l.firstChild.data)]),CMT=$('#cm').nextSibling,CMK=norm(CMT.data),PH=$('#f-org').placeholder,SND=$('[data-snd]');
 document.querySelectorAll('form option').forEach(o=>{if(o.value&&!o.hasAttribute('value'))o.setAttribute('value',o.textContent)});
-const cv=$('#c'),g=cv.getContext('2d'),N=700,LD=50;
+const cv=$('#c'),g=cv.getContext('2d'),N=innerWidth<820?420:700,LD=innerWidth<820?36:50;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
 const INK={paper:'#0C2F3D',night:'#8FD3CF',deep:'#F3F8F7',mint:'#0C2F3D'},BG={paper:'#F3F8F7',night:'#0C2F3D',deep:'#0E5561',mint:'#8FD3CF'},GOLD='#F2B84B';
@@ -335,8 +336,8 @@ let E=[];const ptr={x:-999,y:-999,px:0,py:0,on:false};
 const els=[...document.querySelectorAll('section')].map(s=>({s,k:s.dataset.s,c:s.classList[0],box:s.querySelector('.st'),inn:s.querySelector('.in')}));
 
 function size(){
- dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
- const n=W<820?9:18;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
+ dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+ const n=W<820?5:18;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
  for(const e of els){const p=e.s.querySelector('.tx');p.style.zoom='';if(W>820&&e.k!=='user'){const room=e.box.offsetHeight-34,need=p.scrollHeight;if(need>room)p.style.zoom=Math.max(.7,room/need)}const h=e.inn.offsetHeight;e.inn.style.top=Math.min(0,H-h)+'px'}
  if(snake.on)stop('Paused. Play again?');
 }
@@ -478,6 +479,7 @@ addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>ptr.o
 
 /* Loop */
 let act={k:'user',t:0},lastS=0,bend=0,prev=0,acc=0,first=true,lastPl=0,slow=16;
+let lastHc='',hadU=false;
 function frame(now){
  const dt=Math.min(50,now-prev||16);prev=now;acc+=dt;
  const R=els.map(e=>e.s.getBoundingClientRect());let i=0;while(i<R.length-1&&R[i+1].top<H*.92)i++;
@@ -485,7 +487,7 @@ function frame(now){
  let t=i?clamp(1-(R[i].top-H*.12)/(H*.7)):1;const a=els[Math.max(0,i-1)],b=els[i];
  const cur=t>.5?b:a;act={k:cur.k,e:cur,t:t>.5?1-t:t};
  if(snake.on){if(cur.k!=='snake')stop('Paused. Play again?');else{snake.t+=dt/(W<820?250:215);if(snake.t>=1){snake.t=0;step()}}}
- for(const e of els){const p=e.s.querySelector('.tx'),y=p.getBoundingClientRect(),cut=y.bottom>0&&y.top<62&&e.k!=='user'?62-y.top:0;if(e.cut!==cut){e.cut=cut;p.style.maskImage=p.style.webkitMaskImage=cut?`linear-gradient(transparent ${cut+4}px,#000 ${cut+44}px)`:''}}
+ for(const e of els){const p=e.s.querySelector('.tx'),y=p.getBoundingClientRect(),cut=y.bottom>0&&y.top<62&&(e.k!=='user'||e===els[0])?62-y.top:0;if(e.cut!==cut){e.cut=cut;p.style.maskImage=p.style.webkitMaskImage=cut?`linear-gradient(transparent ${cut+4}px,#000 ${cut+44}px)`:''}}
  slow=slow*.95+dt*.05;if(slow>30&&E.length>4&&now>4000){E.length-=2;slow=16}
  shape(b,B,now);if(t<1)shape(a,A,now);
  const steps=Math.min(3,Math.floor(acc/16.6));acc-=steps*16.6;if(acc>50)acc=0;
@@ -513,7 +515,7 @@ function frame(now){
   if(n===0)ghosts(r);
   g.strokeStyle=INK[c];g.lineWidth=1.2;for(let m=ep.length-1;m>=0;m--){g.globalAlpha=(c==='paper'?.2:.34)*(1-m/(ep.length+3));g.stroke(ep[m])}
   g.globalAlpha=W<820?1-.8*Math.pow(Math.sin(clamp(t)*Math.PI),.6):1;g.lineWidth=snake.on?Math.max(10,cell().z*.5):lw;g.stroke(mp);g.restore()});
- document.documentElement.style.setProperty('--hc',hc);
+ if(hc!==lastHc){lastHc=hc;document.documentElement.style.setProperty('--hc',hc)}if(!!user!==hadU){hadU=!!user;document.body.classList.toggle('drew',hadU)}
  const al=ease(clamp((t-.75)/.25));if(al>0&&b.k!=='user')extras(b,al,now);
  if(b.k==='user'&&!user&&i===0&&!calm){g.globalAlpha=1;g.strokeStyle=GOLD;g.lineWidth=3;const u=now/1600%1;g.globalAlpha=1-u;g.beginPath();g.arc(W/2,R[0].top+H*.33,8+u*46,0,7);g.stroke()}
  air();requestAnimationFrame(frame)}
@@ -541,7 +543,7 @@ function extras(e,al,now){
 }
 /* Languages: English, Arabic (right to left), Turkish */
 function setLang(l,save){LG=l;RT=l==='ar';const h=document.documentElement;h.lang=l;h.dir=RT?'rtl':'ltr';{const c=document.getElementById('cm');if(c)c.textContent=(parseInt(c.textContent)||40)+' '+(RT?'سم':'cm')}if(snake.on)stop('Paused. Play again?');
- KEY.forEach((k,e)=>e.innerHTML=t3(k));LAB.forEach(([n,k])=>n.data=t3(k));CMT.data=t3(CMK);$('#f-org').placeholder=t3(PH);[...chips.children].forEach((c,i)=>c.textContent=t3(SK[i]));
+ KEY.forEach((k,e)=>e.innerHTML=t3(k));LAB.forEach(([n,k])=>n.data=t3(k));CMT.data=t3(CMK);$('#pad').dataset.hint=t3('Draw here');$('#f-org').placeholder=t3(PH);[...chips.children].forEach((c,i)=>c.textContent=t3(SK[i]));
  const w=SND.dataset.w||'Sound off';SND.querySelector('span').textContent=t3(w);SND.setAttribute('aria-label',t3(w));
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));if(save)try{localStorage.setItem('lang',l)}catch(_){}
  if(W){const y=scrollY;size();scrollTo({top:y,behavior:'instant'})}}
