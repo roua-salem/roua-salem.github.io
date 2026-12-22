@@ -18,10 +18,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 /* One line, never lifted. The canvas draws the grounds and the line; the HTML holds every word. */
-:root{color-scheme:light;--night:#0C2F3D;--deep:#0E5561;--mint:#8FD3CF;--paper:#F3F8F7;--gold:#F2B84B}
+:root{color-scheme:light;--night:#0C2F3D;--deep:#0E5561;--mint:#8FD3CF;--paper:#F3F8F7;--gold:#F2B84B;--fl:Poppins;--fa:Alexandria}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--night);font:17px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--night);font:17px/1.6 var(--fl),system-ui,sans-serif;overflow-x:clip}
 #c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative}
 section{position:relative;height:190svh}
@@ -34,7 +34,7 @@ h1,h2{margin:0;font-weight:700;line-height:1.06;letter-spacing:-.025em;text-wrap
 h1{font-size:clamp(40px,6.4vw,92px)}h2{font-size:clamp(34px,4.6vw,68px)}
 p{margin:18px 0 0;max-width:34em;text-wrap:pretty}
 a{color:inherit;text-underline-offset:4px}
-button,.btn{font:600 16px/1 Poppins,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--night);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button,.btn{font:600 16px/1 var(--fl),sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--night);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .night button,.deep button{background:#fff;color:var(--night)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
@@ -50,13 +50,15 @@ header a{text-decoration:none;min-height:44px;display:flex;align-items:center}he
 @media(max-width:480px){header>a:first-child{display:none}header{font-size:13.5px}
 }
 @media(min-width:821px){.tx{align-self:start;padding:0;min-height:0;max-height:none;margin-block:auto}.in{grid-template-rows:calc(84svh - 96px)}}
-@media(min-width:821px) and (max-height:780px){#lead h2,#services h2{font-size:clamp(26px,2.5vw,38px)}.in{grid-template-rows:calc(91svh - 64px)}body{font-size:clamp(14.5px,2.2vh,17px);line-height:1.5}.in{padding-top:64px}.st{height:calc(91svh - 64px)}h2{font-size:clamp(28px,min(4.4vw,7.4vh),60px)}h1{font-size:clamp(36px,min(6.4vw,11vh),84px)}p{margin-top:1.6vh}.row{margin-top:2vh}dl{gap:1.3vh;margin-top:2vh}dt{font-size:1.06em}dd{font-size:.94em;line-height:1.4}#radio output{margin-top:1.6vh;min-height:2.7em;font-size:1.3em}blockquote{margin-top:2vh;font-size:1.5em}#chips{margin-top:1.8vh}#cm{font-size:min(4.4vw,8vh)}}
+@media(min-width:821px) and (max-height:780px){#lead h2,#services h2{font-size:clamp(26px,2.5vw,38px)}.in{grid-template-rows:calc(91svh - 64px)}body{font-size:18px;line-height:1.5}.in{padding-top:64px}.st{height:calc(91svh - 64px)}h2{font-size:clamp(28px,min(4.4vw,7.4vh),60px)}h1{font-size:clamp(36px,min(6.4vw,11vh),84px)}p{margin-top:1.6vh}.row{margin-top:2vh}dl{gap:1.3vh;margin-top:2vh}dt{font-size:1.06em}dd{font-size:.94em;line-height:1.4}#radio output{margin-top:1.6vh;min-height:2.7em;font-size:1.3em}blockquote{margin-top:2vh;font-size:1.5em}#chips{margin-top:1.8vh}#cm{font-size:min(4.4vw,8vh)}}
 @media(max-width:820px) and (max-height:790px){.in{grid-template-rows:33svh auto}.st{height:33svh}h2{font-size:30px}.tx{padding-top:26px}p{line-height:1.5}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 nav{display:flex;gap:26px}header>a:first-child{margin-inline-end:auto;margin-right:0}html[dir=rtl] header>a:first-child{margin-left:auto}html:not([dir=rtl]) header>a:first-child{margin-right:auto}
 #lang{display:flex;gap:2px}header #lang [data-l=ar]{font-size:19px!important}header #lang button{min-width:34px;padding:0 6px;justify-content:center;border-radius:10px;opacity:.65}header #lang [aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--gold)}
-html{--ah:Poppins,Alexandria}html[lang=ar] *{font-family:Poppins,Alexandria,sans-serif;letter-spacing:0}html[lang=ar] header>a:first-child,html[lang=ar] header>a:first-child *{font-family:Poppins,sans-serif}html[lang=ar] .o2{order:-1}@media(min-width:460px) and (max-width:820px){html[lang=ar] header nav{gap:12px!important;padding-right:14px}}html[lang=ar] body{font-size:clamp(16.5px,2.9vh,19px);line-height:1.6}html[lang=ar] main p{line-height:1.6}html[lang=ar] dd{font-size:.95em;line-height:1.5}html[lang=ar] header{font-size:15.5px}html[lang=ar] header button{font-size:15px}@media(max-width:820px){html[lang=ar] body{font-size:17px}html[lang=ar] header{font-size:14px}html[lang=ar] header nav{gap:7px;flex:1 1 auto}html[lang=ar] header #lang button{min-width:23px;padding:0 1px}html[lang=ar] header{gap:5px!important;padding-inline:14px}}header button{white-space:nowrap}@media(max-width:1040px){header{gap:16px}nav{gap:16px}header button span{display:none}}html[lang=ar] h1,html[lang=ar] h2{line-height:1.35}#dial{direction:ltr}html[dir=rtl] #shut{right:auto;left:18px}html[dir=rtl] dialog h2{padding:0 0 0 52px}html[dir=rtl] header button span{margin:0 6px 0 0}
+html{--ah:var(--fl),var(--fa)}html[lang=ar] *{font-family:var(--fl),var(--fa),sans-serif;letter-spacing:0}html[lang=ar] header>a:first-child,html[lang=ar] header>a:first-child *{font-family:var(--fl),sans-serif}html[lang=ar] .o2{order:-1}@media(min-width:460px) and (max-width:820px){html[lang=ar] header nav{gap:12px!important;padding-right:14px}}html[lang=ar] body{font-size:clamp(16.5px,2.9vh,19px);line-height:1.6}html[lang=ar] main p{line-height:1.6}html[lang=ar] dd{font-size:.95em;line-height:1.5}html[lang=ar] header{font-size:15.5px}html[lang=ar] header button{font-size:15px}@media(max-width:820px){html[lang=ar] body{font-size:17px}html[lang=ar] header{font-size:14px}html[lang=ar] header nav{gap:7px;flex:1 1 auto}html[lang=ar] header #lang button{min-width:23px;padding:0 1px}html[lang=ar] header{gap:5px!important;padding-inline:14px}}header button{white-space:nowrap}@media(max-width:1040px){header{gap:16px}nav{gap:16px}header button span{display:none}}html[lang=ar] h1,html[lang=ar] h2{line-height:1.35}#dial{direction:ltr}html[dir=rtl] #shut{right:auto;left:18px}html[dir=rtl] dialog h2{padding:0 0 0 52px}html[dir=rtl] header button span{margin:0 6px 0 0}
 @media(max-width:820px){nav{flex:1;gap:13px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav{mask-image:linear-gradient(90deg,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent)}html[dir=rtl] nav{mask-image:linear-gradient(270deg,#000 86%,transparent);-webkit-mask-image:linear-gradient(270deg,#000 86%,transparent)}header nav a{flex:none;display:flex!important}header{gap:8px!important}header #lang button{min-width:28px;padding:0 3px;font-size:13px}}
+@media(min-width:821px){html:not([lang=ar]) body{font-size:18px}}#chips{display:grid!important;grid-template-columns:repeat(3,max-content);justify-content:start}#chips li{text-align:center}html{scroll-snap-type:y mandatory}main>section{scroll-snap-align:start}section{height:auto!important;min-height:100svh}.in{position:relative!important;top:0!important}
+.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0}.soc a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px currentColor;color:inherit;transition:background .2s,color .2s}.soc a:hover{background:var(--gold);color:var(--night);box-shadow:none}
 </style>
 </head>
 <body>
@@ -83,8 +85,7 @@ html{--ah:Poppins,Alexandria}html[lang=ar] *{font-family:Poppins,Alexandria,sans
  <div class="tx">
   <h1>What do you see in a blank page?</h1>
   <p id="say" aria-live="polite">Draw one line, anywhere. I&rsquo;ll take it from there.</p>
-  <div class="row"><button id="auto">Draw it for me</button></div>
-  <p id="cue">Then scroll down. Your line becomes my story.</p>
+  <div class="row"><button id="auto">Draw it for me</button><button id="redo" class="line" hidden>Draw again</button></div>
  </div>
 </div></section>
 
@@ -160,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:48px;border:0;border-radiu
 </div></section>
 
 <style>
-dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-height:1.35}dd{margin:2px 0 0;font-size:16px;line-height:1.5;color:#d5e9ea}
+dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-height:1.35}dd{margin:2px 0 0;font-size:16px;line-height:1.5;color:#d5e9ea;color:color-mix(in srgb,var(--paper) 68%,var(--mint))}
 @media(max-width:820px){dl{gap:10px;margin-top:14px}dt{font-size:17px}dd{font-size:15px;line-height:1.4}}
 </style>
 <section id="lead" class="night" data-s="scarf"><div class="in">
@@ -192,13 +193,13 @@ dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-
  </div><div class="st"></div>
 </div></section>
 
-<style>.mint dd{color:#173f4d}#hello-you{height:100svh}#hello-you .in{display:flex;align-items:flex-end;padding-bottom:8svh;max-width:none}#hello-you .tx{padding:0;align-self:flex-end}#hello-you .st{position:absolute;inset:72px 0 auto;height:60svh}#hello-you .tx{position:relative;z-index:1}#hello-you .in .tx{margin:0}[hidden]{display:none!important}#keep{background:var(--gold);color:var(--night)}</style>
+<style>.mint dd{color:#173f4d;color:color-mix(in srgb,var(--night) 90%,var(--mint))}#hello-you{height:100svh}#hello-you .in{display:flex;align-items:flex-end;padding-bottom:8svh;max-width:none}#hello-you .tx{padding:0;align-self:flex-end}#hello-you .st{position:absolute;inset:72px 0 auto;height:60svh}#hello-you .tx{position:relative;z-index:1}#hello-you .in .tx{margin:0}[hidden]{display:none!important}#keep{background:var(--gold);color:var(--night)}@media(min-width:820px){#redo{display:none!important}}</style>
 <section id="hello-you" class="paper" data-s="user"><div class="in">
  <div class="st"></div>
  <div class="tx">
   <h2 id="endh">This was the line all along.</h2>
   <p id="endp">It never lifted once. Give me a blank page and I&rsquo;ll find something in it.</p>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/roua-salem/">Connect on LinkedIn</a><button data-write class="line">Write to me here</button><button id="keep" hidden>Save my drawing</button><button id="again" class="line">Draw another line</button></div>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/roua-salem/">Connect on LinkedIn</a><button data-write class="line">Write to me here</button><button id="keep" hidden>Save my drawing</button></div>
  </div>
 </div></section>
 </main>
@@ -206,12 +207,12 @@ dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:600;font-size:19px;line-
 <style>
 button.line{background:none;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)}
 dialog{width:min(620px,100% - 24px);max-height:calc(100dvh - 24px);padding:28px 32px;border:0;border-radius:22px;background:var(--paper);color:var(--night);overflow:auto}
-dialog::backdrop{background:#0c2f3dcc}
+dialog::backdrop{background:#0c2f3dcc;background:color-mix(in srgb,var(--night) 80%,transparent)}
 dialog h2{font-size:34px;padding-right:52px}dialog p{margin-top:8px;font-size:16px}
 #shut{position:absolute;right:18px;top:20px;width:44px;min-height:44px;padding:0;justify-content:center;font-size:22px}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin-top:18px}
 label{display:grid;gap:5px;font-weight:600;font-size:15px}label small{font-weight:400;font-size:14px}.w{grid-column:1/-1}
-form input,form select,form textarea{font:400 16px/1.4 Poppins,sans-serif;width:100%;min-height:46px;padding:9px 13px;border:2px solid #0c2f3d66;border-radius:11px;background:#fff;color:var(--night)}
+form input,form select,form textarea{font:400 16px/1.4 var(--fl),sans-serif;width:100%;min-height:46px;padding:9px 13px;border:2px solid #0c2f3d66;border-color:color-mix(in srgb,var(--night) 40%,transparent);border-radius:11px;background:#fff;color:var(--night)}
 form textarea{min-height:104px;resize:vertical}form .trap{position:absolute;top:0;width:1px;min-height:0;height:1px;padding:0;border:0;opacity:0;clip-path:inset(50%);pointer-events:none}
 #fs{font-weight:600;margin:0}
 @media(max-width:560px){dialog{padding:22px 18px}form{grid-template-columns:minmax(0,1fr)}dialog h2{font-size:28px}}
@@ -242,6 +243,9 @@ form textarea{min-height:104px;resize:vertical}form .trap{position:absolute;top:
  </form>
 </dialog>
 
+<script id="content" type="application/json">
+{"v":1,"theme":{"colors":{"night":"#0C2F3D","deep":"#0E5561","mint":"#8FD3CF","paper":"#F3F8F7","gold":"#F2B84B"},"fontLatin":"Poppins","fontArabic":"Alexandria","logo":{"first":"Roua","second":"Salem","image":""}},"meta":{"title":"Roua Salem","description":"Portfolio of Roua Salem, MIS student in Istanbul. Draw one line on a blank page and watch it become a radio, a robot, a playable game and more."},"form":{"endpoint":"https://formspree.io/f/mzegjzkj","reasons":[{"en":"Translation or subtitles","ar":"ترجمة نص أو فيديو","tr":"Çeviri veya altyazı"},{"en":"Simultaneous interpreting at an event","ar":"ترجمة فورية في فعالية","tr":"Etkinlikte simultane çeviri"},{"en":"Short videos","ar":"فيديوهات قصيرة","tr":"Kısa videolar"},{"en":"Event tech","ar":"تقنيات الفعاليات","tr":"Etkinlik tekniği"},{"en":"Your portfolio","ar":"موقعك وأعمالك","tr":"Portfolyon"},{"en":"Something else","ar":"موضوع آخر","tr":"Başka bir konu"}]},"sections":[{"id":"top","bg":"paper","show":true,"buttons":[]},{"id":"hello","bg":"night","show":true,"buttons":[]},{"id":"radio","bg":"deep","show":true,"buttons":[]},{"id":"build","bg":"night","show":true,"buttons":[]},{"id":"snake","bg":"mint","show":true,"buttons":[]},{"id":"tell","bg":"paper","show":true,"buttons":[{"label":{"en":"Read the essay","ar":"اقرأ المقال","tr":"Denemeyi oku"},"url":"https://drive.google.com/file/d/1aBB1LlRLACUKFcESc86B2Vou6u4A_oV7/view?usp=drivesdk","arFirst":false}]},{"id":"key","bg":"deep","show":true,"buttons":[{"label":{"en":"Watch in Turkish","ar":"شاهده بالتركية","tr":"Türkçe izle"},"url":"https://youtu.be/BEWKSxMeokM","arFirst":false},{"label":{"en":"Watch in Arabic","ar":"شاهده بالعربية","tr":"Arapça izle"},"url":"https://youtu.be/DQqTdfHDzoM","arFirst":true}]},{"id":"lead","bg":"night","show":true,"buttons":[]},{"id":"services","bg":"mint","show":true,"buttons":[{"label":{"en":"Message me on LinkedIn","ar":"راسلني على LinkedIn","tr":"LinkedIn’den yaz"},"url":"https://www.linkedin.com/in/roua-salem/","arFirst":false}]},{"id":"hello-you","bg":"paper","show":true,"buttons":[{"label":{"en":"Connect on LinkedIn","ar":"تواصل عبر LinkedIn","tr":"LinkedIn’de bağlan"},"url":"https://www.linkedin.com/in/roua-salem/","arFirst":false}]}],"lists":{"lead":[{"title":{"en":"Jerusalem Scout Leader, 2026","ar":"قائدة كشفية مقدسية، 2026","tr":"Kudüs İzci Lideri, 2026"},"text":{"en":"Global Scout Coalition for Quds and Palestine. At the 2026 Konya camp we taught its Palestine curriculum to about 2,000 scouts, and I interpreted from Arabic into Turkish.","ar":"الائتلاف الكشفي العالمي لنصرة القدس وفلسطين. في مخيم قونية 2026 شرحنا منهاجه عن فلسطين لنحو 2000 كشاف، وترجمتُ من العربية إلى التركية.","tr":"Global Scout Coalition for Quds and Palestine. 2026 Konya kampında Filistin müfredatını yaklaşık 2.000 izciye anlattık, Arapçadan Türkçeye çeviriyi ben yaptım."}},{"title":{"en":"Assistant Scout Leader, 2025 to 2026","ar":"مساعدة قائد كشفي، 2025 إلى 2026","tr":"Yardımcı İzci Lideri, 2025–2026"},"text":{"en":"AlQuds scouts group. Worked with the Brownies and led the duty patrol at summer camp.","ar":"مجموعة كشافة القدس. عملتُ مع الزهرات، وقدتُ فرقة المناوبة في المخيم الصيفي.","tr":"AlQuds izci grubu. Yavrukurtlarla çalıştım, yaz kampında nöbet ekibine liderlik ettim."}},{"title":{"en":"Backstage Coordinator, 2024 to 2026","ar":"منسّقة الكواليس، 2024 إلى 2026","tr":"Sahne Arkası Koordinatörü, 2024–2026"},"text":{"en":"Sound, microphones and screens for school events, one of them with 14 schools.","ar":"الصوت والميكروفونات والشاشات في فعاليات مدرسية، شاركت في إحداها 14 مدرسة.","tr":"Okul etkinliklerinde ses, mikrofon ve ekranlar; birine 14 okul katıldı."}},{"title":{"en":"Youth Volunteer, 2026 to now","ar":"متطوعة شبابية، 2026 حتى الآن","tr":"Genç Gönüllü, 2026’dan bugüne"},"text":{"en":"Genç Kızılay: blood drives, public events and children’s activities.","ar":"شباب الهلال الأحمر التركي (Genç Kızılay): حملات تبرع بالدم وفعاليات عامة وأنشطة للأطفال.","tr":"Genç Kızılay: kan bağışı kampanyaları, halka açık etkinlikler ve çocuk etkinlikleri."}}],"services":[{"title":{"en":"Translation and subtitles","ar":"ترجمة النصوص والفيديو","tr":"Çeviri ve altyazı"},"text":{"en":"Arabic, English and Turkish, with precision. Other languages are possible with the help of AI, clearly marked when used.","ar":"العربية والإنجليزية والتركية، بدقة. واللغات الأخرى ممكنة بمساعدة الذكاء الاصطناعي، مع توضيح ذلك كلما استُخدم.","tr":"Arapça, İngilizce ve Türkçe, titizlikle. Diğer diller yapay zekâ desteğiyle mümkün; kullanıldığında açıkça belirtilir."}},{"title":{"en":"Simultaneous interpreting at events","ar":"ترجمة فورية في الفعاليات","tr":"Etkinliklerde simultane çeviri"},"text":{"en":"In person, from Arabic into Turkish.","ar":"حضوريًا، من العربية إلى التركية.","tr":"Yüz yüze, Arapçadan Türkçeye."}},{"title":{"en":"Short videos","ar":"فيديوهات قصيرة","tr":"Kısa videolar"},"text":{"en":"Edited for social media and youth content.","ar":"مونتاج لمواقع التواصل والمحتوى الشبابي.","tr":"Sosyal medya ve gençlik içerikleri için kurgu."}},{"title":{"en":"Event tech","ar":"تقنيات الفعاليات","tr":"Etkinlik tekniği"},"text":{"en":"Sound, microphones and screens, run from backstage.","ar":"الصوت والميكروفونات والشاشات، من خلف الكواليس.","tr":"Ses, mikrofon ve ekranlar, sahne arkasından."}}],"skills":[{"en":"Electronics","ar":"إلكترونيات","tr":"Elektronik"},{"en":"Arduino","ar":"Arduino","tr":"Arduino"},{"en":"Soldering","ar":"اللحام","tr":"Lehimleme"},{"en":"Linux","ar":"Linux","tr":"Linux"},{"en":"Web","ar":"الويب","tr":"Web"},{"en":"Data analysis","ar":"تحليل البيانات","tr":"Veri analizi"}],"stations":[{"en":"“The light came on.”","ar":"«أضاء المصباح.»","tr":"“Işık yandı.”"},{"en":"“Then a fan, with its own switch.”","ar":"«ثم مروحة بمفتاحها الخاص.»","tr":"“Sonra kendi anahtarı olan bir vantilatör.”"},{"en":"“I heard the news through a device I had built myself.”","ar":"«سمعتُ الأخبار من جهاز ركّبتُه بيدي.»","tr":"“Haberleri kendi kurduğum bir cihazdan dinledim.”"}]},"text":[{"en":"About","ar":"عني","tr":"Hakkımda","id":"About","g":"nav"},{"en":"Build","ar":"أبني","tr":"Üretim","id":"Build","g":"nav"},{"en":"Tell","ar":"أروي","tr":"Anlatı","id":"Tell","g":"nav"},{"en":"Lead","ar":"أقود","tr":"Liderlik","id":"Lead","g":"nav"},{"en":"Services","ar":"خدمات","tr":"Hizmetler","id":"Services","g":"nav"},{"en":"Contact","ar":"تواصل","tr":"İletişim","id":"Contact","g":"nav"},{"en":"Sound off","ar":"الصوت مغلق","tr":"Ses kapalı","id":"Sound off","g":"nav"},{"en":"Sound on","ar":"الصوت يعمل","tr":"Ses açık","id":"Sound on","g":"nav"},{"en":"What do you see in a blank page?","ar":"ماذا ترى في صفحة بيضاء؟","tr":"Boş bir sayfada ne görüyorsun?","id":"What do you see in a blank page?","g":"top"},{"en":"Draw one line, anywhere. I’ll take it from there.","ar":"ارسم خطًا واحدًا أينما شئت، والباقي عليّ.","tr":"Dilediğin yere tek bir çizgi çiz. Gerisi bende.","id":"Draw one line, anywhere. I’ll take it from there.","g":"top"},{"en":"Draw it for me","ar":"ارسمه عني","tr":"Benim yerime çiz","id":"Draw it for me","g":"top"},{"en":"Draw here","ar":"ارسم هنا","tr":"Buraya çiz","id":"Draw here","g":"top"},{"en":"Keep going.","ar":"واصل.","tr":"Devam et.","id":"Keep going.","g":"top"},{"en":"A little longer. Press and drag.","ar":"أطول قليلًا. اضغط واسحب.","tr":"Biraz daha uzun. Basılı tut ve sürükle.","id":"A little longer. Press and drag.","g":"top"},{"en":"Good. Now watch what I see.","ar":"جميل. انظر الآن ماذا أرى أنا.","tr":"Güzel. Şimdi benim ne gördüğüme bak.","id":"Good. Now watch what I see.","g":"top"},{"en":"Now watch what I see.","ar":"انظر الآن ماذا أرى أنا.","tr":"Şimdi benim ne gördüğüme bak.","id":"Now watch what I see.","g":"top"},{"en":"Draw again","ar":"ارسم من جديد","tr":"Yeniden çiz","id":"Draw again","g":"top"},{"en":"Good. Now scroll down and watch what I see.","ar":"جميل. انزل الآن وشاهد ماذا أرى أنا.","tr":"Güzel. Şimdi aşağı kaydır ve benim ne gördüğüme bak.","id":"Good. Now scroll down and watch what I see.","g":"top"},{"en":"Now scroll down and watch what I see.","ar":"انزل الآن وشاهد ماذا أرى أنا.","tr":"Şimdi aşağı kaydır ve benim ne gördüğüme bak.","id":"Now scroll down and watch what I see.","g":"top"},{"en":"I’m Roua.","ar":"أنا رؤى.","tr":"Ben Roua.","id":"I’m Roua.","g":"hello"},{"en":"Management Information Systems student in Istanbul, working where technology, storytelling and leadership meet. Everything here starts the way this page did: with a blank space and one line.","ar":"طالبة نظم معلومات إدارية في إسطنبول، حيث تلتقي التكنولوجيا ورواية القصص والقيادة. كل شيء هنا يبدأ كما بدأت هذه الصفحة: مساحة بيضاء وخط واحد.","tr":"İstanbul’da Yönetim Bilişim Sistemleri öğrencisi; teknoloji, hikâye anlatımı ve liderliğin buluştuğu yerde. Buradaki her şey bu sayfa gibi başlıyor: boş bir alan ve tek bir çizgiyle.","id":"Management Information Systems student in Istanbul, working where technology, storytelling and leadership meet. Everything here starts the way this page did: with a blank space and one line.","g":"hello"},{"en":"The first time I heard it work","ar":"أوّل صدى","tr":"Çalıştığını ilk duyduğum an","id":"The first time I heard it work","g":"radio"},{"en":"In 2018 I started with Snap Circuits: lights, switches, resistors. Then I assembled an AM radio, and it caught a real signal.","ar":"بدأتُ عام 2018 مع دوائر Snap Circuits: أضواء ومفاتيح ومقاومات. ثم ركّبتُ راديو AM، فالتقط إشارة حقيقية.","tr":"2018’de Snap Circuits ile başladım: ışıklar, anahtarlar, dirençler. Sonra bir AM radyo kurdum ve gerçek bir sinyal yakaladı.","id":"In 2018 I started with Snap Circuits: lights, switches, resistors. Then I assembled an AM radio, and it caught a real signal.","g":"radio"},{"en":"kssshhh … keep turning","ar":"خششششش … واصل التدوير","tr":"hışşşşş … çevirmeye devam et","id":"kssshhh … keep turning","g":"radio"},{"en":"Turn the dial","ar":"أدِر المؤشر","tr":"Frekansı çevir","id":"Turn the dial","g":"radio"},{"en":"Hear it","ar":"اسمعه","tr":"Dinle","id":"Hear it","g":"radio"},{"en":"Mute it","ar":"اكتم الصوت","tr":"Sesi kapat","id":"Mute it","g":"radio"},{"en":"Sixteen robots later","ar":"وبعدها ستة عشر روبوتًا","tr":"On altı robot sonra","id":"Sixteen robots later","g":"build"},{"en":"From 2021 to 2024 I assembled 16 JIMU robots, piece by piece: a wolf, a giraffe, a mantis, a rhino, a crab and eleven more.","ar":"بين 2021 و2024 ركّبتُ 16 روبوت JIMU قطعةً قطعة: ذئب وزرافة وفرس نبي ووحيد قرن وسلطعون، وأحد عشر غيرها.","tr":"2021’den 2024’e 16 JIMU robotunu parça parça monte ettim: kurt, zürafa, peygamberdevesi, gergedan, yengeç ve on bir tane daha.","id":"From 2021 to 2024 I assembled 16 JIMU robots, piece by piece: a wolf, a giraffe, a mantis, a rhino, a crab and eleven more.","g":"build"},{"en":"That is how far you are from this one. Distance sensing is also one of my Arduino projects, built with a real ultrasonic sensor.","ar":"هذه هي المسافة بينك وبين هذا الروبوت. قياس المسافة أيضًا من مشاريعي على Arduino، بحسّاس حقيقي يعمل بالموجات فوق الصوتية.","tr":"Bu robota uzaklığın tam bu kadar. Mesafe ölçme, gerçek bir ultrasonik sensörle yaptığım Arduino projelerimden biri.","id":"That is how far you are from this one. Distance sensing is also one of my Arduino projects, built with a real ultrasonic sensor.","g":"build"},{"en":"cm","ar":"سم","tr":"cm","id":"cm","g":"build"},{"en":"The line is now a snake","ar":"تثنّى الخط حتى صار أفعى","tr":"Çizgi artık bir yılan","id":"The line is now a snake","g":"snake"},{"en":"Ping-Pong was the first game I wrote in Python, in 2022. Snake came in 2023. This one is remade for this page: eat what I practised in my 2026 technical training.","ar":"أول لعبة كتبتُها بلغة Python كانت Ping-Pong عام 2022، ثم جاءت Snake عام 2023. هذه النسخة صُنعت من جديد لهذه الصفحة: كُل ما تدرّبتُ عليه في تدريبي التقني عام 2026.","tr":"Python ile yazdığım ilk oyun 2022’de Ping-Pong’du. Snake 2023’te geldi. Bu sürüm bu sayfa için yeniden yapıldı: 2026’daki teknik eğitimimde çalıştığım konuları ye.","id":"Ping-Pong was the first game I wrote in Python, in 2022. Snake came in 2023. This one is remade for this page: eat what I practised in my 2026 technical training.","g":"snake"},{"en":"Play","ar":"العب","tr":"Oyna","id":"Play","g":"snake"},{"en":"Stop","ar":"أوقف","tr":"Durdur","id":"Stop","g":"snake"},{"en":"Play again","ar":"العب مجددًا","tr":"Tekrar oyna","id":"Play again","g":"snake"},{"en":"Next:","ar":"التالي:","tr":"Sıradaki:","id":"Next:","g":"snake"},{"en":"Stopped","ar":"توقفت","tr":"Durduruldu","id":"Stopped","g":"snake"},{"en":"Paused. Play again?","ar":"توقفت مؤقتًا. نلعب مجددًا؟","tr":"Duraklatıldı. Tekrar oynayalım mı?","id":"Paused. Play again?","g":"snake"},{"en":"Arrow keys, or swipe and tap. You can’t lose.","ar":"بالأسهم، أو بالسحب والنقر. لا يمكنك أن تخسر.","tr":"Ok tuşları ya da kaydır ve dokun. Kaybedemezsin.","id":"Arrow keys, or swipe and tap. You can’t lose.","g":"snake"},{"en":"All six. That took me three months.","ar":"الستة كلها. أنا احتجتُ ثلاثة أشهر.","tr":"Altısı da tamam. Benim üç ayımı aldı.","id":"All six. That took me three months.","g":"snake"},{"en":"A post that became a page in a book","ar":"من منشور عابر إلى صفحات كتاب","tr":"Bir kitabın sayfasına dönüşen paylaşım","id":"A post that became a page in a book","g":"tell"},{"en":"I never submitted “Sürgünde Bir Vatan” (Homeland in Exile). A teacher read something personal I had posted and asked to print it. It now sits in the opening section of Celali, our school’s first published book.","ar":"لم أخطّط يومًا لنشر «وطن في المنفى» (Sürgünde Bir Vatan) في كتاب. كان مجرد نصّ شخصي نشرتُه، حتى قرأه أحد أساتذتي، فأعجبه واقترح طباعته. واليوم، وجدت كلماتي مكانًا لها في القسم الافتتاحي من كتاب Celali، أول إصدار لمدرستنا.","tr":"“Sürgünde Bir Vatan” için hiç başvuru yapmadım. Bir öğretmenim paylaştığım kişisel bir yazıyı okudu ve basmak istedi. Şimdi okulumuzun ilk kitabı Celali’nin giriş bölümünde yer alıyor.","id":"I never submitted “Sürgünde Bir Vatan” (Homeland in Exile). A teacher read something personal I had posted and asked to print it. It now sits in the opening section of Celali, our school’s first published book.","g":"tell"},{"en":"“Prayer without action is like an arrow without a bow.”","ar":"«الدعاء بلا عمل كالسهم بلا وتر.»","tr":"“Amelsiz dua, yaysız bir ok gibidir.”","id":"“Prayer without action is like an arrow without a bow.”","g":"tell"},{"en":"The story that crossed languages","ar":"القصة التي عبرت اللغات","tr":"Dilleri aşan hikâye","id":"The story that crossed languages","g":"key"},{"en":"“Yafa Anahtarı”, the Jaffa Key, began as a 2013 report by journalist Puk Damsgård for DR, the Danish broadcaster. It follows a Palestinian family from the refugee camps of Lebanon looking for its home in Jaffa. Its conversations move between Arabic, English, Danish and Hebrew.","ar":"«مفتاح يافا» تقرير أعدّته الصحفية Puk Damsgård عام 2013 لصالح هيئة البث الدنماركية DR، يوثّق رحلة عائلة فلسطينية من مخيمات لبنان تبحث عن بيتها في يافا. تنقّلت حوارات التقرير بين العربية والإنجليزية والدنماركية والعبرية.","tr":"“Yafa Anahtarı”, gazeteci Puk Damsgård’ın 2013’te Danimarka kanalı DR için hazırladığı bir haber dosyası. Lübnan’daki mülteci kamplarından Filistinli bir ailenin Yafa’daki evini arayışını izliyor. Konuşmalar Arapça, İngilizce, Danca ve İbranice arasında geçiyor.","id":"“Yafa Anahtarı”, the Jaffa Key, began as a 2013 report by journalist Puk Damsgård for DR, the Danish broadcaster. It follows a Palestinian family from the refugee camps of Lebanon looking for its home in Jaffa. Its conversations move between Arabic, English, Danish and Hebrew.","g":"key"},{"en":"The Arabic and Turkish subtitles are mine.","ar":"تولّيتُ ترجمة التقرير إلى العربية والتركية.","tr":"Arapça ve Türkçe altyazılar bana ait.","id":"The Arabic and Turkish subtitles are mine.","g":"key"},{"en":"Transcribed by hand, then translated with care for the exact meaning and every detail.","ar":"فرّغتُ الحوارات يدويًا، ونقلتُ مضامينها مع الحرص على دقة المعنى وتفاصيله.","tr":"Konuşmalar elle deşifre edildi, anlamın doğruluğuna ve ayrıntılarına özen gösterilerek çevrildi.","id":"Transcribed by hand, then translated with care for the exact meaning and every detail.","g":"key"},{"en":"Leading starts with a knot","ar":"القيادة تبدأ بعقدة","tr":"Liderlik bir düğümle başlar","id":"Leading starts with a knot","g":"lead"},{"en":"Where can this line go next?","ar":"إلى أين يمضي هذا الخط بعد؟","tr":"Bu çizgi şimdi nereye gidebilir?","id":"Where can this line go next?","g":"services"},{"en":"Or write to me here","ar":"أو اكتب لي هنا","tr":"Ya da buradan yaz","id":"Or write to me here","g":"services"},{"en":"This was the line all along.","ar":"كان هذا هو الخط منذ البداية.","tr":"Baştan beri çizgi buydu.","id":"This was the line all along.","g":"hello-you"},{"en":"You drew this. It was your line all along.","ar":"أنت رسمتَ هذا. كان خطّك منذ البداية.","tr":"Bunu sen çizdin. Baştan beri senin çizgindi.","id":"You drew this. It was your line all along.","g":"hello-you"},{"en":"It never lifted once. Give me a blank page and I’ll find something in it.","ar":"لم ينقطع مرة واحدة. أعطني صفحة بيضاء، وسأجد فيها شيئًا.","tr":"Bir kez bile kopmadı. Bana boş bir sayfa ver, içinde bir şey bulurum.","id":"It never lifted once. Give me a blank page and I’ll find something in it.","g":"hello-you"},{"en":"Write to me here","ar":"اكتب لي هنا","tr":"Buradan yaz","id":"Write to me here","g":"hello-you"},{"en":"Save my drawing","ar":"احفظ رسمتي","tr":"Çizimimi kaydet","id":"Save my drawing","g":"hello-you"},{"en":"Tell me who you are","ar":"عرّفني بنفسك","tr":"Bana kendini tanıt","id":"Tell me who you are","g":"write"},{"en":"I read every message myself, and I reply to the ones I can help with.","ar":"أقرأ كل رسالة بنفسي، وأردّ على ما أستطيع المساعدة فيه.","tr":"Her mesajı kendim okurum, yardımcı olabileceklerime yanıt veririm.","id":"I read every message myself, and I reply to the ones I can help with.","g":"write"},{"en":"Full name","ar":"الاسم الكامل","tr":"Ad soyad","id":"Full name","g":"write"},{"en":"Your email","ar":"بريدك الإلكتروني","tr":"E-posta adresin","id":"Your email","g":"write"},{"en":"Where are you writing from?","ar":"من أي جهة تكتب؟","tr":"Nereden yazıyorsun?","id":"Where are you writing from?","g":"write"},{"en":"University, group, personal","ar":"جامعة، جمعية، شخصي","tr":"Üniversite, dernek, kişisel","id":"University, group, personal","g":"write"},{"en":"What is it about?","ar":"ما الموضوع؟","tr":"Konu nedir?","id":"What is it about?","g":"write"},{"en":"Choose one","ar":"اختر","tr":"Seç","id":"Choose one","g":"write"},{"en":"A link to you or your organization <small>(optional)<\/small>","ar":"رابط لك أو لجهتك <small>(اختياري)<\/small>","tr":"Sana veya kurumuna ait bir bağlantı <small>(isteğe bağlı)<\/small>","id":"A link to you or your organization <small>(optional)<\/small>","g":"write"},{"en":"Your message","ar":"رسالتك","tr":"Mesajın","id":"Your message","g":"write"},{"en":"Send","ar":"إرسال","tr":"Gönder","id":"Send","g":"write"},{"en":"Sending…","ar":"جارٍ الإرسال…","tr":"Gönderiliyor…","id":"Sending…","g":"write"},{"en":"Thank you. Your message is on its way to me.","ar":"شكرًا لك. رسالتك في طريقها إليّ.","tr":"Teşekkürler. Mesajın bana doğru yolda.","id":"Thank you. Your message is on its way to me.","g":"write"},{"en":"It did not go through. Please try again in a minute.","ar":"لم تصل الرسالة. حاول مجددًا بعد دقيقة.","tr":"Gönderilemedi. Lütfen bir dakika sonra tekrar dene.","id":"It did not go through. Please try again in a minute.","g":"write"},{"en":"What you write here is sent to me by email through Formspree, and is used only to answer you.","ar":"ما تكتبه هنا يصلني بالبريد عبر Formspree، ويُستخدم للرد عليك فقط.","tr":"Buraya yazdıkların Formspree üzerinden bana e-postayla ulaşır ve yalnızca sana yanıt vermek için kullanılır.","id":"What you write here is sent to me by email through Formspree, and is used only to answer you.","g":"write"},{"en":"Your drawing is ready","ar":"رسمتك جاهزة","tr":"Çizimin hazır","id":"Your drawing is ready","g":"pic"},{"en":"If the download does not start, press and hold the picture to save it.","ar":"إن لم يبدأ التنزيل، فاضغط مطوّلًا على الصورة لحفظها.","tr":"İndirme başlamazsa kaydetmek için resme basılı tut.","id":"If the download does not start, press and hold the picture to save it.","g":"pic"},{"en":"Download the picture","ar":"نزّل الصورة","tr":"Resmi indir","id":"Download the picture","g":"pic"},{"en":"Share it","ar":"شاركها","tr":"Paylaş","id":"Share it","g":"pic"},{"en":"Saved. Share it, and tag me so I can see it.","ar":"حُفظت. شاركها وأشر إليّ لأراها.","tr":"Kaydedildi. Paylaş ve beni etiketle ki göreyim.","id":"Saved. Share it, and tag me so I can see it.","g":"pic"},{"en":"This is what I saw","ar":"هذا ما رأيتُه","tr":"Boş bir sayfada","id":"This is what I saw","g":"pic"},{"en":"in a blank page.","ar":"في صفحة بيضاء.","tr":"bunu gördüm.","id":"in a blank page.","g":"pic"},{"en":"Draw yours:","ar":"ارسم خطّك:","tr":"Seninkini çiz:","id":"Draw yours:","g":"pic"}],"social":[{"k":"instagram","url":"","show":false},{"k":"linkedin","url":"","show":false},{"k":"github","url":"","show":false},{"k":"youtube","url":"","show":false},{"k":"tiktok","url":"","show":false},{"k":"x","url":"","show":false},{"k":"facebook","url":"","show":false},{"k":"telegram","url":"","show":false},{"k":"whatsapp","url":"","show":false},{"k":"behance","url":"","show":false},{"k":"email","url":"","show":false},{"k":"website","url":"","show":false}]}
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -251,7 +255,7 @@ const DICT={
 'What do you see in a blank page?':['ماذا ترى في صفحة بيضاء؟','Boş bir sayfada ne görüyorsun?'],
 'Draw one line, anywhere. I’ll take it from there.':['ارسم خطًا واحدًا أينما شئت، والباقي عليّ.','Dilediğin yere tek bir çizgi çiz. Gerisi bende.'],
 'Draw it for me':['ارسمه عني','Benim yerime çiz'],'Draw here':['ارسم هنا','Buraya çiz'],'Then scroll down. Your line becomes my story.':['ثم انزل في الصفحة، فيصير خطك حكايتي.','Sonra aşağı kaydır. Çizgin benim hikâyem olur.'],'Keep going.':['واصل.','Devam et.'],'A little longer. Press and drag.':['أطول قليلًا. اضغط واسحب.','Biraz daha uzun. Basılı tut ve sürükle.'],
-'Good. Now watch what I see.':['جميل. انظر الآن ماذا أرى أنا.','Güzel. Şimdi benim ne gördüğüme bak.'],'Now watch what I see.':['انظر الآن ماذا أرى أنا.','Şimdi benim ne gördüğüme bak.'],
+'Good. Now watch what I see.':['جميل. انظر الآن ماذا أرى أنا.','Güzel. Şimdi benim ne gördüğüme bak.'],'Now watch what I see.':['انظر الآن ماذا أرى أنا.','Şimdi benim ne gördüğüme bak.'],'Good. Now scroll down and watch what I see.':['جميل. انزل الآن وشاهد ماذا أرى أنا.','Güzel. Şimdi aşağı kaydır ve benim ne gördüğüme bak.'],'Now scroll down and watch what I see.':['انزل الآن وشاهد ماذا أرى أنا.','Şimdi aşağı kaydır ve benim ne gördüğüme bak.'],
 'I’m Roua.':['أنا رؤى.','Ben Roua.'],
 'Management Information Systems student in Istanbul, working where technology, storytelling and leadership meet. Everything here starts the way this page did: with a blank space and one line.':['طالبة نظم معلومات إدارية في إسطنبول، حيث تلتقي التكنولوجيا ورواية القصص والقيادة. كل شيء هنا يبدأ كما بدأت هذه الصفحة: مساحة بيضاء وخط واحد.','İstanbul’da Yönetim Bilişim Sistemleri öğrencisi; teknoloji, hikâye anlatımı ve liderliğin buluştuğu yerde. Buradaki her şey bu sayfa gibi başlıyor: boş bir alan ve tek bir çizgiyle.'],
 'The first time I heard it work':['أوّل صدى','Çalıştığını ilk duyduğum an'],
@@ -264,6 +268,7 @@ const DICT={
 'From 2021 to 2024 I assembled 16 JIMU robots, piece by piece: a wolf, a giraffe, a mantis, a rhino, a crab and eleven more.':['بين 2021 و2024 ركّبتُ 16 روبوت JIMU قطعةً قطعة: ذئب وزرافة وفرس نبي ووحيد قرن وسلطعون، وأحد عشر غيرها.','2021’den 2024’e 16 JIMU robotunu parça parça monte ettim: kurt, zürafa, peygamberdevesi, gergedan, yengeç ve on bir tane daha.'],
 'That is how far you are from this one. Distance sensing is also one of my Arduino projects, built with a real ultrasonic sensor.':['هذه هي المسافة بينك وبين هذا الروبوت. قياس المسافة أيضًا من مشاريعي على Arduino، بحسّاس حقيقي يعمل بالموجات فوق الصوتية.','Bu robota uzaklığın tam bu kadar. Mesafe ölçme, gerçek bir ultrasonik sensörle yaptığım Arduino projelerimden biri.'],
 'cm':['سم','cm'],
+'Draw again':['ارسم من جديد','Yeniden çiz'],
 'The line is now a snake':['تثنّى الخط حتى صار أفعى','Çizgi artık bir yılan'],
 'Ping-Pong was the first game I wrote in Python, in 2022. Snake came in 2023. This one is remade for this page: eat what I practised in my 2026 technical training.':['أول لعبة كتبتُها بلغة Python كانت Ping-Pong عام 2022، ثم جاءت Snake عام 2023. هذه النسخة صُنعت من جديد لهذه الصفحة: كُل ما تدرّبتُ عليه في تدريبي التقني عام 2026.','Python ile yazdığım ilk oyun 2022’de Ping-Pong’du. Snake 2023’te geldi. Bu sürüm bu sayfa için yeniden yapıldı: 2026’daki teknik eğitimimde çalıştığım konuları ye.'],
 'Electronics':['إلكترونيات','Elektronik'],'Soldering':['اللحام','Lehimleme'],'Web':['الويب','Web'],'Data analysis':['تحليل البيانات','Veri analizi'],
@@ -307,15 +312,78 @@ const DICT={
 'Thank you. Your message is on its way to me.':['شكرًا لك. رسالتك في طريقها إليّ.','Teşekkürler. Mesajın bana doğru yolda.'],'It did not go through. Please try again in a minute.':['لم تصل الرسالة. حاول مجددًا بعد دقيقة.','Gönderilemedi. Lütfen bir dakika sonra tekrar dene.'],
 'What you write here is sent to me by email through Formspree, and is used only to answer you.':['ما تكتبه هنا يصلني بالبريد عبر Formspree، ويُستخدم للرد عليك فقط.','Buraya yazdıkların Formspree üzerinden bana e-postayla ulaşır ve yalnızca sana yanıt vermek için kullanılır.']
 };
-let LG='en';const t3=k=>LG==='en'?k:(DICT[k]||[k,k])[LG==='ar'?0:1]||k,KEY=new Map(),norm=h=>h.replace(/\s+/g,' ').trim(),put=(e,k)=>{KEY.set(e,k);e.innerHTML=t3(k)};
+/* Everything Roua can change from /admin lives in the #content block above. This applies it before the page starts. */
+let CX=null;try{CX=JSON.parse(document.getElementById('content').textContent)}catch(_){}
+if(/[?&]preview\b/.test(location.search))try{const d=localStorage.getItem('roua-draft');if(d){CX=JSON.parse(d);document.documentElement.classList.add('pv')}}catch(_){}
+const C=Object.assign({night:'#0C2F3D',deep:'#0E5561',mint:'#8FD3CF',paper:'#F3F8F7',gold:'#F2B84B'},CX&&CX.theme&&CX.theme.colors||{});
+for(const k in C)if(!/^#[0-9a-fA-F]{6}$/.test(C[k]))C[k]={night:'#0C2F3D',deep:'#0E5561',mint:'#8FD3CF',paper:'#F3F8F7',gold:'#F2B84B'}[k];
+const FONTS={latin:['Poppins','Inter','Montserrat','DM Sans','Nunito','Raleway','Work Sans','Outfit','Manrope','Space Grotesk','Lexend','Sora','Rubik'],arabic:['Alexandria','Cairo','IBM Plex Sans Arabic','Noto Kufi Arabic','Readex Pro','Rubik','Changa','El Messiri','Reem Kufi']};
+let FL='Poppins',FA='Alexandria';const AL={};
+if(CX){
+ const th=CX.theme||{},rs=document.documentElement.style;
+ for(const k in C)rs.setProperty('--'+k,C[k]);
+ if(FONTS.latin.includes(th.fontLatin))FL=th.fontLatin;if(FONTS.arabic.includes(th.fontArabic))FA=th.fontArabic;
+ rs.setProperty('--fl',`'${FL}'`);rs.setProperty('--fa',`'${FA}'`);
+ const fl=document.querySelector('link[href*="fonts.googleapis"]'),q=f=>'family='+f.replace(/ /g,'+')+':wght@400;500;600;700';
+ if(fl&&(FL!=='Poppins'||FA!=='Alexandria'))fl.href='https://fonts.googleapis.com/css2?'+[FA,FL].filter((f,i,a)=>a.indexOf(f)===i).map(q).join('&')+'&display=swap';
+ const ic=document.querySelector('link[rel=icon]');if(ic)ic.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='${C.night}'/><path d='M4 20c5 0 5-9 9-9s3 10 7 10 4-5 8-5' fill='none' stroke='${C.mint}' stroke-width='3' stroke-linecap='round'/></svg>`);
+ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),
+  R=s=>esc(s).replace(/&lt;(\/?)(small|b|strong|em|i|br)\s*\/?&gt;/g,'<$1$2>').replace(/\s+/g,' ').trim(),
+  plain=s=>String(s??'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(),
+  add=o=>{const en=R(o&&o.en);if(en)DICT[en]=[R(o.ar)||en,R(o.tr)||en];return en},
+  url=u=>/^(https?:\/\/|mailto:|tel:)/i.test(String(u||'').trim())?String(u).trim():'#',
+  nm=h=>h.replace(/\s+/g,' ').trim();
+ const lg=th.logo||{},hl=document.querySelector('header>a');
+ if(hl){if(lg.image&&/^(img\/[\w.-]+|https:\/\/|data:image\/(png|jpeg|webp|svg\+xml);)/.test(lg.image))hl.innerHTML=`<img src="${esc(lg.image)}" alt="${esc(lg.first||'')}" style="height:34px;width:auto;display:block">`;else if(lg.first!=null)hl.innerHTML=esc(lg.first)+(lg.second?`<span>&nbsp;${esc(lg.second)}</span>`:'')}
+ if(CX.meta&&CX.meta.title)document.title=plain(CX.meta.title);
+ /* texts: the id is the original English; the page and the script both find them by it */
+ const TH=new Map(),TP=new Map();
+ for(const o of CX.text||[]){if(!o||!o.id)continue;const en=add(o);if(!en)continue;AL[o.id]=en;TH.set(o.id,en);TP.set(o.id,plain(o.en))}
+ document.querySelectorAll('body *:not(script):not(style)').forEach(e=>{const k=nm(e.innerHTML);if(TH.has(k)&&(e.children.length===0||k.includes('<small')))e.innerHTML=TH.get(k)});
+ const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=tw.nextNode();){const k=nm(n.data);if(k&&TP.has(k)&&n.parentNode.childNodes.length>1)n.data=n.data.replace(n.data.trim(),TP.get(k))}
+ document.querySelectorAll('[placeholder],[data-hint]').forEach(e=>{for(const a of['placeholder','data-hint']){const v=e.getAttribute(a);if(v&&TP.has(v))e.setAttribute(a,TP.get(v))}});
+ /* lists */
+ const L=CX.lists||{},dl=(sel,arr)=>{const d=document.querySelector(sel);if(d&&Array.isArray(arr))d.innerHTML=arr.map(i=>`<div><dt>${add(i.title)}</dt><dd>${add(i.text)}</dd></div>`).join('')};
+ dl('#lead dl',L.lead);dl('#services dl',L.services);
+ if(Array.isArray(L.skills)&&L.skills.length)window.__SK=L.skills.map(add).filter(Boolean);
+ if(Array.isArray(L.stations)&&L.stations.length){const s=L.stations.map(add).filter(Boolean),n=s.length;window.__ST=s.map((t,i)=>[n>1?Math.round(18+i*60/(n-1)):50,t]);const o=document.getElementById('stn'),d=document.getElementById('dial');if(o&&n){o.innerHTML=s[n-1];d.value=window.__ST[n-1][0]}}
+ const fm=CX.form||{},f=document.getElementById('form');
+ if(f&&/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(fm.endpoint||''))f.action=fm.endpoint;
+ if(f&&Array.isArray(fm.reasons)){const s=document.getElementById('f-why'),first=s.options[0].outerHTML;s.innerHTML=first+fm.reasons.map(r=>{const e=add(r);return e?`<option>${e}</option>`:''}).join('')}
+ /* sections: order, colour, hidden, new ones, and their link buttons */
+ const main=document.querySelector('main'),by={},BGS=['paper','night','deep','mint'],SH=['name','radio','robot','mic','key','talk','scarf'];
+ main.querySelectorAll(':scope>section').forEach(s=>by[s.id]=s);
+ const btns=(s,list)=>{const r=s.querySelector('.tx .row')||s.querySelector('.tx').appendChild(Object.assign(document.createElement('div'),{className:'row'}));r.querySelectorAll('a.btn').forEach(a=>a.remove());
+  const h=(list||[]).map(b=>{const en=add(b.label);return en?`<a class="btn${b.arFirst?' o2':''}" href="${esc(url(b.url))}">${en}</a>`:''}).join('');r.insertAdjacentHTML('afterbegin',h);if(!r.children.length)r.remove()};
+ const out=[],nav=document.querySelector('nav');
+ for(const s of CX.sections||[]){if(!s||!s.id)continue;let e=by[s.id];
+  if(s.custom&&/^s-[a-z0-9]+$/.test(s.id)&&!e){e=document.createElement('section');e.id=s.id;e.dataset.s=SH.includes(s.shape)?s.shape:'mic';e.className='paper';
+   e.innerHTML=`<div class="in"><div class="tx"><h2>${add(s.title)}</h2>${(s.paras||[]).map(p=>{const t=add(p);return t?`<p>${t}</p>`:''}).join('')}<div class="row"></div></div><div class="st"></div></div>`;
+   const m=add(s.menu);if(m&&s.show!==false){const a=document.createElement('a');a.href='#'+s.id;a.innerHTML=m;nav.insertBefore(a,nav.querySelector('a[href="#hello-you"]'))}}
+  if(!e)continue;if(BGS.includes(s.bg))e.className=s.bg;
+  if(Array.isArray(s.buttons))btns(e,s.buttons);
+  e.hidden=s.show===false&&s.id!=='top'&&s.id!=='hello-you';out.push(e)}
+ for(const id in by)if(!out.includes(by[id]))out.push(by[id]);
+ out.sort((a,b)=>(a.id==='top'?-1:a.id==='hello-you'?1:0)-(b.id==='top'?-1:b.id==='hello-you'?1:0));
+ for(const e of out)main.appendChild(e);
+ {const used=new Set();nav.querySelectorAll('a').forEach(a=>{let t=document.querySelector(a.getAttribute('href'));while(t&&t.hidden){t=t.nextElementSibling;while(t&&t.tagName!=='SECTION')t=t.nextElementSibling}if(!t||used.has(t)||t.id==='top')return a.remove();used.add(t);a.setAttribute('href','#'+t.id)})}
+ /* social icons, shown only when Roua turns them on */
+ {const IC={"instagram": ["Instagram", "<rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.3' cy='6.7' r='.6' fill='currentColor'/>"], "linkedin": ["LinkedIn", "<rect x='3' y='3' width='18' height='18' rx='3'/><path d='M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-2 1.2-2.6 2.3-2.6s2.2.7 2.2 2.6V16'/>"], "github": ["GitHub", "<path d='M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13'/>"], "youtube": ["YouTube", "<rect x='2.5' y='5.5' width='19' height='13' rx='4'/><path d='M10 9.2v5.6l4.8-2.8z' fill='currentColor'/>"], "tiktok": ["TikTok", "<path d='M13 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M13 3.5c.4 2.6 2.2 4.3 5 4.5'/>"], "x": ["X", "<path d='M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.4M5 19.5l5.8-6.4'/>"], "facebook": ["Facebook", "<path d='M14.5 21v-8h2.7l.4-3h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-3.9 1.4-3.9 4V10H9v3h2.4v8'/>"], "telegram": ["Telegram", "<path d='M21 4 3 11l6 2.2L18 7l-7.3 7.3L11 20l3.3-3.7L18 19z'/>"], "whatsapp": ["WhatsApp", "<path d='M4 20l1.2-4A8 8 0 1 1 8 18.8z'/><path d='M9.2 8.6c-.4 2.6 2.4 5.6 5.2 6l1-1.2-1.6-1-1 .6c-.9-.4-1.8-1.3-2.2-2.2l.6-1-1-1.6z' fill='currentColor' stroke-width='1'/>"], "behance": ["Behance", "<path d='M3.5 6.5h5c2 0 3 1 3 2.6S10.4 11.5 8.5 11.5h-5zM3.5 11.5h5.4c2.1 0 3.1 1.1 3.1 2.8s-1.1 3.2-3.3 3.2H3.5zM15 13.3h6c0-2.2-1.2-3.6-3-3.6s-3 1.5-3 3.7 1.2 3.8 3.1 3.8c1.3 0 2.3-.6 2.7-1.6M15.5 6.8h4.5'/>"], "email": ["Email", "<rect x='3' y='5.5' width='18' height='13' rx='2.5'/><path d='m3.5 7 8.5 6.5L20.5 7'/>"], "website": ["Website", "<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z'/>"]},end=document.querySelector('#hello-you .tx'),list=(CX.social||[]).filter(x=>x&&x.show&&IC[x.k]).map(x=>{let u=String(x.url||'').trim();
+   if(x.k==='email'){u=u.replace(/^mailto:/i,'');u=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)?'mailto:'+u:''}else if(x.k==='whatsapp'&&/^\+?[\d\s-]{7,}$/.test(u))u='https://wa.me/'+u.replace(/\D/g,'');else if(!/^https:\/\/[^\s]+\.[^\s]+$/i.test(u))u='';
+   return u?`<li><a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${IC[x.k][0]}" title="${IC[x.k][0]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[x.k][1]}</svg></a></li>`:''}).join('');
+  if(end&&list)end.insertAdjacentHTML('beforeend',`<ul class="soc">${list}</ul>`)}
+ if(document.documentElement.classList.contains('pv'))document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;z-index:9;bottom:12px;left:50%;transform:translateX(-50%);background:#c0392b;color:#fff;padding:6px 16px;border-radius:20px;font:600 14px sans-serif;pointer-events:none" dir="rtl">معاينة: هذا ليس الموقع المنشور</div>');
+}
+
+let LG='en';const t3=k=>(k=AL[k]??k,LG==='en'?k:(DICT[k]||[k,k])[LG==='ar'?0:1]||k),KEY=new Map(),norm=h=>h.replace(/\s+/g,' ').trim(),put=(e,k)=>{KEY.set(e,k);e.innerHTML=t3(k)};
 [...document.querySelectorAll('nav a,main h1,main h2,main p,main dt,main dd,main blockquote,main .btn,main button,main .tx>label,main output,#gs,dialog h2,dialog p:not(#fs),#pget,#pshare,form label>span,form option,#send')].filter(e=>!(e.tagName==='P'&&e.querySelector('#cm'))).forEach(e=>KEY.set(e,norm(e.innerHTML)));
 /* labels that hold a field keep the field: only their first words change */
 const LAB=[...document.querySelectorAll('form label')].filter(l=>l.firstChild.nodeType===3).map(l=>[l.firstChild,norm(l.firstChild.data)]),CMT=$('#cm').nextSibling,CMK=norm(CMT.data),PH=$('#f-org').placeholder,SND=$('[data-snd]');
 document.querySelectorAll('form option').forEach(o=>{if(o.value&&!o.hasAttribute('value'))o.setAttribute('value',o.textContent)});
-const cv=$('#c'),g=cv.getContext('2d'),N=innerWidth<820?420:700,LD=innerWidth<820?36:50;
+const cv=$('#c'),g=cv.getContext('2d'),N=innerWidth<820?360:520,LD=innerWidth<820?36:50;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
-const INK={paper:'#0C2F3D',night:'#8FD3CF',deep:'#F3F8F7',mint:'#0C2F3D'},BG={paper:'#F3F8F7',night:'#0C2F3D',deep:'#0E5561',mint:'#8FD3CF'},GOLD='#F2B84B';
+const INK={paper:C.night,night:C.mint,deep:C.paper,mint:C.night},BG={paper:C.paper,night:C.night,deep:C.deep,mint:C.mint},GOLD=C.gold;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 
 /* Every drawing is a single stroke in a 400-unit box that stands on y=400. */
@@ -328,20 +396,41 @@ const D={
  talk:'M60 400H128L172 316H98Q52 316 52 270V112Q52 66 98 66H302Q348 66 348 112V270Q348 316 302 316H222L128 400H340',
  scarf:'M40 400C92 400 122 386 142 348L186 262C124 222 84 150 62 60Q92 38 120 60C138 136 166 196 200 230C234 196 262 136 280 60Q308 38 338 60C316 150 276 222 214 262L258 348C278 386 308 400 360 400'
 };
-const P={},el=document.createElementNS('http://www.w3.org/2000/svg','path');
-for(const k in D){el.setAttribute('d',D[k]);const L=el.getTotalLength(),M=N-2*LD;P[k]=Array.from({length:M},(_,i)=>{const q=el.getPointAtLength(L*i/(M-1));return[q.x,q.y]})}
+/* Sample a path evenly along its length without getPointAtLength (which is slow on phones) */
+function samplePath(d,M){const t=d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g);let i=0,x=0,y=0,sx=0,sy=0,c='',lc='',cx2=0,cy2=0;const pts=[];const n=()=>+t[i++];
+ const add=(a,b)=>pts.push([a,b]);
+ while(i<t.length){lc=c;if(/[A-Za-z]/.test(t[i]))c=t[i++];
+  if(c==='M'){x=n();y=n();sx=x;sy=y;add(x,y);c='L'}
+  else if(c==='L'){x=n();y=n();add(x,y)}else if(c==='H'){x=n();add(x,y)}else if(c==='V'){y=n();add(x,y)}
+  else if(c==='Z'||c==='z'){x=sx;y=sy;add(x,y)}
+  else if(c==='C'||c==='S'){const S=c==='S',a=S?(lc==='C'||lc==='S'?2*x-cx2:x):n(),b=S?(lc==='C'||lc==='S'?2*y-cy2:y):n(),e=n(),f=n(),g=n(),h=n(),x0=x,y0=y;for(let k=1;k<=32;k++){const u=k/32,v=1-u;add(v*v*v*x0+3*v*v*u*a+3*v*u*u*e+u*u*u*g,v*v*v*y0+3*v*v*u*b+3*v*u*u*f+u*u*u*h)}cx2=e;cy2=f;x=g;y=h}
+  else if(c==='Q'){const a=n(),b=n(),e=n(),f=n(),x0=x,y0=y;for(let k=1;k<=24;k++){const u=k/24,v=1-u;add(v*v*x0+2*v*u*a+u*u*e,v*v*y0+2*v*u*b+u*u*f)}x=e;y=f}
+  else if(c==='A'){let rx=Math.abs(n()),ry=Math.abs(n());const ph=n()*Math.PI/180,fa=n(),fs=n(),x2=n(),y2=n(),x1=x,y1=y,cp=Math.cos(ph),sp=Math.sin(ph);
+   const dx=(x1-x2)/2,dy=(y1-y2)/2,xp=cp*dx+sp*dy,yp=-sp*dx+cp*dy;let l=xp*xp/(rx*rx)+yp*yp/(ry*ry);if(l>1){rx*=Math.sqrt(l);ry*=Math.sqrt(l)}
+   let q=(rx*rx*ry*ry-rx*rx*yp*yp-ry*ry*xp*xp)/(rx*rx*yp*yp+ry*ry*xp*xp);q=Math.sqrt(Math.max(0,q))*(fa===fs?-1:1);
+   const cxp=q*rx*yp/ry,cyp=-q*ry*xp/rx,cx=cp*cxp-sp*cyp+(x1+x2)/2,cy=sp*cxp+cp*cyp+(y1+y2)/2,ang=(ux,uy,vx,vy)=>Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy);
+   const t1=ang(1,0,(xp-cxp)/rx,(yp-cyp)/ry);let dt=ang((xp-cxp)/rx,(yp-cyp)/ry,(-xp-cxp)/rx,(-yp-cyp)/ry);if(!fs&&dt>0)dt-=2*Math.PI;if(fs&&dt<0)dt+=2*Math.PI;
+   const K=Math.max(8,Math.ceil(Math.abs(dt)*16));for(let k=1;k<=K;k++){const a=t1+dt*k/K,ex=rx*Math.cos(a),ey=ry*Math.sin(a);add(cp*ex-sp*ey+cx,sp*ex+cp*ey+cy)}x=x2;y=y2}
+  else i++}
+ const L=[0];for(let k=1;k<pts.length;k++)L[k]=L[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);const T=L[L.length-1]||1,out=[];let k=0;
+ for(let j=0;j<M;j++){const s=T*j/(M-1);while(k<pts.length-2&&L[k+1]<s)k++;const f=Math.min(1,Math.max(0,(s-L[k])/((L[k+1]-L[k])||1)));out.push([pts[k][0]+(pts[k+1][0]-pts[k][0])*f,pts[k][1]+(pts[k+1][1]-pts[k][1])*f])}
+ return out}
+const P={},SB=[];
+for(const k in D)P[k]=samplePath(D[k],N-2*LD);
 const PD={};for(const k in D)PD[k]=new Path2D(D[k]);
 
 let RT=false,W=0,H=0,dpr=1,secs=[],user=null,raw=[],drawing=false,drawn=false,sound=null;
 const X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N),A=new Float32Array(N*2),B=new Float32Array(N*2);
 let E=[];const ptr={x:-999,y:-999,px:0,py:0,on:false};
-const els=[...document.querySelectorAll('section')].map(s=>({s,k:s.dataset.s,c:s.classList[0],box:s.querySelector('.st'),inn:s.querySelector('.in')}));
+const els=[...document.querySelectorAll('section')].filter(s=>!s.hidden).map(s=>({s,k:s.dataset.s,c:s.classList[0],box:s.querySelector('.st'),inn:s.querySelector('.in')}));
 
 function size(){
- dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
- const n=W<820?5:18;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
+ /* On phones the address bar shows and hides while scrolling; that only changes the height, so the canvas keeps its size and nothing restarts */
+ const wch=W!==innerWidth;W=innerWidth;H=innerHeight;const ch=W<820&&!wch&&cv._h?Math.max(H,cv._h):H;
+ if(wch||ch!==cv._h){dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:2);cv.width=W*dpr;cv.height=ch*dpr;cv._h=ch;cv.style.height=ch+'px'}
+ const n=W<820?4:6;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
  for(const e of els){const p=e.s.querySelector('.tx');p.style.zoom='';if(W>820&&e.k!=='user'){const room=e.box.offsetHeight-34,need=p.scrollHeight;if(need>room)p.style.zoom=Math.max(.7,room/need)}const h=e.inn.offsetHeight;e.inn.style.top=Math.min(0,H-h)+'px'}
- if(snake.on)stop('Paused. Play again?');
+ if(snake.on&&wch)stop('Paused. Play again?');
 }
 
 /* Where a drawing sits: on the floor of its stage, with the line running off both edges. */
@@ -372,7 +461,7 @@ function shape(e,out,now){
 }
 
 /* Radio */
-const ST=[[18,'“The light came on.”'],[47,'“Then a fan, with its own switch.”'],[78,'“I heard the news through a device I had built myself.”']],dial=$('#dial');
+const ST=window.__ST||[[18,'“The light came on.”'],[47,'“Then a fan, with its own switch.”'],[78,'“I heard the news through a device I had built myself.”']],dial=$('#dial');
 const near=()=>ST.reduce((a,b)=>Math.abs(b[0]-dial.value)<Math.abs(a[0]-dial.value)?b:a);
 const tune=()=>clamp((Math.abs(near()[0]-dial.value)-2)/9);
 dial.oninput=()=>{const n=tune();put($('#stn'),n<.35?near()[1]:'kssshhh … keep turning');air()};
@@ -387,13 +476,13 @@ function robot(e,al){const q=place(e),to=(x,y)=>[q.cx+x*q.s,q.by+(y-bot.hop*(400
  const m=Math.min(1,d/200)*13;
  for(const ex of[150,250]){const[a,b]=to(ex+dx/d*m,124+dy/d*m*.7);dot(a,b,11*q.s)}
  const[a,b]=to(200,34);dot(a,b,11*q.s);
- g.strokeStyle='#8FD3CF';g.lineWidth=Math.max(3,5*q.s);g.beginPath();const[l,y0]=to(165,164),[r]=to(235,164);g.moveTo(l,y0);g.quadraticCurveTo((l+r)/2,y0+bot.hop*26*q.s,r,y0);g.stroke();
+ g.strokeStyle=C.mint;g.lineWidth=Math.max(3,5*q.s);g.beginPath();const[l,y0]=to(165,164),[r]=to(235,164);g.moveTo(l,y0);g.quadraticCurveTo((l+r)/2,y0+bot.hop*26*q.s,r,y0);g.stroke();
  const t=performance.now()/900%1;if(!calm&&ptr.on){g.strokeStyle=GOLD;g.lineWidth=2;const an=Math.atan2(dy,dx);for(let k=0;k<3;k++){const u=(t+k/3)%1;g.globalAlpha=al*(1-u)*.7;g.beginPath();g.arc(hx,hy,(90*q.s)+u*Math.max(0,d-90*q.s),an-.22,an+.22);g.stroke()}}
 }
 const dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
 
 /* Snake: the portfolio line is the body. */
-const SK=['Electronics','Arduino','Soldering','Linux','Web','Data analysis'],board=$('#board'),chips=$('#chips');
+const SK=window.__SK||['Electronics','Arduino','Soldering','Linux','Web','Data analysis'],board=$('#board'),chips=$('#chips');
 chips.innerHTML=SK.map(s=>`<li>${t3(s)}</li>`).join('');
 const snake={on:false,b:[],d:[1,0],q:[],food:null,n:0,t:0,cols:0,rows:0,last:0};
 function cell(){const r=board.getBoundingClientRect(),z=W<820?30:44;return{r,z,cols:Math.floor(r.width/z),rows:Math.floor(r.height/z)}}
@@ -420,15 +509,16 @@ board.addEventListener('pointerup',e=>{if(sw&&!moved&&snake.on){const x=e.client
 
 /* The visitor's line */
 const pad=$('#pad');
-function keep(p){const o=new Float32Array(N*2),t=new Float32Array(N*2);along(p,t);for(let i=0;i<N;i++){o[2*i]=t[2*i]/W;o[2*i+1]=t[2*i+1]/H}user=o}
+const KT=new Float32Array(N*2);function keep(p){const o=new Float32Array(N*2);along(p,KT);for(let i=0;i<N;i++){o[2*i]=KT[2*i]/W;o[2*i+1]=KT[2*i+1]/H}user=o}
 pad.addEventListener('pointerdown',e=>{if(e.button||drawing)return;drawing=true;raw=[[e.clientX,e.clientY],[e.clientX+.1,e.clientY]];pad.setPointerCapture(e.pointerId);put($('#say'),'Keep going.')});
-pad.addEventListener('pointermove',e=>{if(!drawing||!pad.hasPointerCapture(e.pointerId))return;const l=raw[raw.length-1];if(Math.hypot(e.clientX-l[0],e.clientY-l[1])>3)raw.push([e.clientX,e.clientY]);fixTop()});
+let pend=false;pad.addEventListener('pointermove',e=>{if(!drawing||!pad.hasPointerCapture(e.pointerId))return;for(const q of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const l=raw[raw.length-1];if(Math.hypot(q.clientX-l[0],q.clientY-l[1])>3)raw.push([q.clientX,q.clientY])}
+ if(raw.length>1400)raw=raw.filter((q,i)=>i%2===0||i===raw.length-1);pend=true});
 const fixTop=()=>{const t=els[0].inn.getBoundingClientRect().top;keep(raw.map(q=>[q[0],q[1]-t]))};
-const done=e=>{if(!drawing||!pad.hasPointerCapture(e.pointerId))return;drawing=false;let L=0;for(let i=1;i<raw.length;i++)L+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
+const done=e=>{if(!drawing||!pad.hasPointerCapture(e.pointerId))return;if(pend){pend=false;fixTop()}drawing=false;let L=0;for(let i=1;i<raw.length;i++)L+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
  if(L<60){user=null;$('#keep').hidden=true;put($('#say'),'A little longer. Press and drag.');return}finish(true)};
 pad.addEventListener('pointerup',done);pad.addEventListener('pointercancel',done);
-function finish(mine){drawn=mine;$('#keep').hidden=false;put($('#say'),mine?'Good. Now watch what I see.':'Now watch what I see.');put($('#endh'),mine?'You drew this. It was your line all along.':'This was the line all along.');
- setTimeout(()=>{if(!drawing&&scrollY<H*.4)$('#hello').scrollIntoView({behavior:calm?'auto':'smooth'})},1500)}
+function finish(mine){drawn=mine;$('#keep').hidden=false;put($('#say'),W<820?(mine?'Good. Now scroll down and watch what I see.':'Now scroll down and watch what I see.'):(mine?'Good. Now watch what I see.':'Now watch what I see.'));put($('#endh'),mine?'You drew this. It was your line all along.':'This was the line all along.');
+ if(W>=820)setTimeout(()=>{if(!drawing&&scrollY<H*.4)$('#hello').scrollIntoView({behavior:calm?'auto':'smooth'})},1500)}
 /* "Draw it for me": a different one-line drawing every time, drawn in front of the visitor */
 const DR=[
  'M10 250C40 262 70 262 78 240C86 190 60 140 64 84L104 120C130 110 156 110 178 120L214 84C220 130 208 150 206 166C250 140 320 150 340 190L346 262H318C318 214 300 204 264 206C230 206 222 226 220 262H192C186 210 190 180 206 166C250 140 320 150 340 190C380 190 402 150 396 110C392 84 368 88 372 108', /* cat */
@@ -441,9 +531,10 @@ const DR=[
  'M60 110H280V200C280 240 250 262 210 262H130C90 262 60 240 60 200V110H280V130C330 120 350 150 340 176C330 206 300 210 278 204M0 0' /* cup */
 ].map(d=>d.replace('M0 0',''));
 let dr=Math.floor(Math.random()*DR.length);
-$('#auto').onclick=()=>{if(drawing)return;el.setAttribute('d',DR[dr++%DR.length]);const n=260,L=el.getTotalLength(),top=84,z=Math.min(W*.82/400,($('#top h1').getBoundingClientRect().top-els[0].inn.getBoundingClientRect().top-top-18)/275,1.5),p=Array.from({length:n},(_,i)=>{const q=el.getPointAtLength(L*i/(n-1));return[W/2+(q.x-200)*z,top+q.y*z]});
+$('#auto').onclick=()=>{if(drawing)return;const dd=DR[dr++%DR.length],n=260,top=84,z=Math.min(W*.82/400,($('#top h1').getBoundingClientRect().top-els[0].inn.getBoundingClientRect().top-top-18)/275,1.5),p=samplePath(dd,n).map(q=>[W/2+(q[0]-200)*z,top+q[1]*z]);
  if(calm){keep(p);return finish(false)}drawing=true;const t0=performance.now();(function go(){const k=clamp((performance.now()-t0)/1700);keep(p.slice(0,Math.max(2,Math.ceil(k*n))));if(k<1)return requestAnimationFrame(go);drawing=false;finish(false)})()};
-$('#again').onclick=()=>{user=null;drawn=false;$('#keep').hidden=true;put($('#say'),'Draw one line, anywhere. I’ll take it from there.');scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+$('#redo').onclick=()=>{if(drawing)return;user=null;drawn=false;$('#keep').hidden=true;put($('#say'),'Draw one line, anywhere. I’ll take it from there.')};
+if($('#again'))$('#again').onclick=()=>{user=null;drawn=false;$('#keep').hidden=true;put($('#say'),'Draw one line, anywhere. I’ll take it from there.');scrollTo({top:0,behavior:calm?'auto':'smooth'})};
 
 /* Messages: nothing leaves the page until Send, and my address is never shown. */
 const dlg=$('#write'),form=$('#form'),fs=$('#fs');
@@ -454,12 +545,12 @@ form.onsubmit=async e=>{e.preventDefault();const b=$('#send');b.disabled=true;pu
  catch(_){put(fs,'It did not go through. Please try again in a minute.')}b.disabled=false};
 
 /* The visitor's line as a picture to keep. It is made in their browser and sent nowhere. */
-function card(){const S=1080,c=document.createElement('canvas');c.width=c.height=S;const k=c.getContext('2d');k.fillStyle='#0C2F3D';k.fillRect(0,0,S,S);
+function card(){const S=1080,c=document.createElement('canvas');c.width=c.height=S;const k=c.getContext('2d');k.fillStyle=C.night;k.fillRect(0,0,S,S);
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const p=[];for(let i=0;i<N;i++){const x=user[2*i]*W,y=user[2*i+1]*H;p.push([x,y]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
- const z=Math.min(800/Math.max(1,x1-x0),520/Math.max(1,y1-y0)),ox=S/2-(x0+x1)/2*z,oy=400-(y0+y1)/2*z;k.lineCap=k.lineJoin='round';k.strokeStyle='#8FD3CF';
+ const z=Math.min(800/Math.max(1,x1-x0),520/Math.max(1,y1-y0)),ox=S/2-(x0+x1)/2*z,oy=400-(y0+y1)/2*z;k.lineCap=k.lineJoin='round';k.strokeStyle=C.mint;
  for(let m=14;m>=0;m--){k.globalAlpha=m?.32*(1-m/17):1;k.lineWidth=m?2:13;k.beginPath();p.forEach((q,i)=>{const a=q[0]*z+ox+Math.cos(i*.021+m*.5)*m*2.2,b=q[1]*z+oy+Math.sin(i*.03+m*.42)*m*3.4;i?k.lineTo(a,b):k.moveTo(a,b)});k.stroke()}
  k.globalAlpha=1;k.fillStyle=GOLD;k.beginPath();k.arc(p[N-1][0]*z+ox,p[N-1][1]*z+oy,17,0,7);k.fill();
- const F=LG==='ar'?getComputedStyle(document.documentElement).getPropertyValue('--ah'):'Poppins',ex=LG==='ar'?1000:80;k.textAlign=LG==='ar'?'right':'left';k.direction=LG==='ar'?'rtl':'ltr';k.fillStyle='#fff';k.font=`700 58px ${F},sans-serif`;k.fillText(t3('This is what I saw'),ex,856);k.fillText(t3('in a blank page.'),ex,928);k.fillStyle='#8FD3CF';k.font=`600 34px ${F},sans-serif`;k.fillText(t3('Draw yours:')+' roua-salem.github.io',ex,990);return c}
+ const F=LG==='ar'?getComputedStyle(document.documentElement).getPropertyValue('--ah'):`"${FL}"`,ex=LG==='ar'?1000:80;k.textAlign=LG==='ar'?'right':'left';k.direction=LG==='ar'?'rtl':'ltr';k.fillStyle='#fff';k.font=`700 58px ${F},sans-serif`;k.fillText(t3('This is what I saw'),ex,856);k.fillText(t3('in a blank page.'),ex,928);k.fillStyle=C.mint;k.font=`600 34px ${F},sans-serif`;k.fillText(t3('Draw yours:')+' roua-salem.github.io',ex,990);return c}
 const pic=$('#pic'),pf={};
 $('#keep').onclick=()=>{const c=card();$('#pimg').src=c.toDataURL('image/png');$('#pget').href=$('#pimg').src;$('#pshare').hidden=true;
  c.toBlob(b=>{try{pf.f=new File([b],'my-line.png',{type:'image/png'});$('#pshare').hidden=!(navigator.canShare&&navigator.canShare({files:[pf.f]}))}catch(_){}});pic.showModal()};
@@ -474,19 +565,27 @@ const sb=[...document.querySelectorAll('[data-snd]')];for(const z of sb)z.onclic
  for(const h of[220,277.2,329.6]){const k=c.createOscillator();k.frequency.value=h;k.connect(o);k.start()}o.connect(c.destination);c.resume();sound={c,n,o};air();pluck(440)}catch(_){sound=null}
  sb.forEach((b,i)=>{b.setAttribute('aria-pressed',!!sound);const w=i?(sound?'Mute it':'Hear it'):(sound?'Sound on':'Sound off');if(i)put(b,w);else{b.dataset.w=w;b.querySelector('span').textContent=t3(w);b.setAttribute('aria-label',t3(w))}})};
 
+/* Laptop: one wheel or touchpad swipe turns one page; a page taller than the screen scrolls normally until its end */
+{let lock=0,acc=0,accT=0;addEventListener('wheel',e=>{if(W<820||e.ctrlKey||dlg.open||pic.open||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+ const R=els.map(x=>x.s.getBoundingClientRect());let i=0;while(i<R.length-1&&R[i+1].top<=H*.5)i++;const r=R[i],down=e.deltaY>0;
+ if(down&&r.bottom>H+4||!down&&r.top<-4)return;e.preventDefault();const now=performance.now();if(now<lock){lock=Math.max(lock,now+220);return}
+ if(now-accT>250)acc=0;accT=now;acc+=e.deltaY;if(Math.abs(acc)<25)return;acc=0;
+ const j=clamp(i+(down?1:-1),0,els.length-1);if(j===i)return;lock=now+(calm?150:750);
+ const to=els[j].s.getBoundingClientRect();scrollTo({top:scrollY+(down||to.height<=H+4?to.top:to.bottom-H),behavior:calm?'auto':'smooth'})},{passive:false})}
 addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},{passive:true});
 addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},{passive:true});
 document.addEventListener('pointerleave',()=>ptr.on=false);
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>ptr.on=false,1200)});
 
 /* Loop */
-let act={k:'user',t:0},lastS=0,bend=0,prev=0,acc=0,first=true,lastPl=0,slow=16;
+let MB=null,MA=null,MT=-1e9;const MX=new Float32Array(N),MY=new Float32Array(N);let act={k:'user',t:0},lastS=0,bend=0,prev=0,acc=0,first=true,lastPl=0,slow=16;
 let lastHc='',hadU=false;
 function frame(now){
- const dt=Math.min(50,now-prev||16);prev=now;acc+=dt;
- const R=els.map(e=>e.s.getBoundingClientRect());let i=0;while(i<R.length-1&&R[i+1].top<H*.92)i++;
- /* i = section entering or pinned; morph while its top edge crosses the screen */
- let t=i?clamp(1-(R[i].top-H*.12)/(H*.7)):1;const a=els[Math.max(0,i-1)],b=els[i];
+ const dt=Math.min(50,now-prev||16);prev=now;acc+=dt;if(pend){pend=false;fixTop()}
+ const R=els.map(e=>e.s.getBoundingClientRect());let i=0,t,a,b;
+ if(!snake.on){ /* pages: the page that holds the middle of the screen owns the line; it changes shape quickly when the page changes */
+  while(i<R.length-1&&R[i+1].top<=H*.5)i++;b=els[i];if(b!==MB){if(MB){MT=now;MA=MB}MB=b}a=MA||b;t=calm?1:clamp((now-MT)/620)}
+ else{while(i<R.length-1&&R[i+1].top<H*.92)i++;t=i?clamp(1-(R[i].top-H*.12)/(H*.7)):1;a=els[Math.max(0,i-1)];b=els[i]}
  const cur=t>.5?b:a;act={k:cur.k,e:cur,t:t>.5?1-t:t};
  if(snake.on){if(cur.k!=='snake')stop('Paused. Play again?');else{snake.t+=dt/(W<820?250:215);if(snake.t>=1){snake.t=0;step()}}}
  for(const e of els){const p=e.s.querySelector('.tx'),y=p.getBoundingClientRect(),cut=y.bottom>0&&y.top<62&&(e.k!=='user'||e===els[0])?62-y.top:0;if(e.cut!==cut){e.cut=cut;p.style.maskImage=p.style.webkitMaskImage=cut?`linear-gradient(transparent ${cut+4}px,#000 ${cut+44}px)`:''}}
@@ -494,7 +593,10 @@ function frame(now){
  shape(b,B,now);if(t<1)shape(a,A,now);
  const steps=Math.min(3,Math.floor(acc/16.6));acc-=steps*16.6;if(acc>50)acc=0;
  const hard=calm||first||(drawing&&b===els[0]);let hit=0;
- for(let n=0;n<(hard?1:steps);n++)for(let j=0;j<N;j++){
+ if(!snake.on){for(let j=0;j<N;j++){const s=ease(clamp(t*1.35-.35*j/N));let ox=VX[j]*.86,oy=VY[j]*.86;
+   if(ptr.on&&!drawing){const dx=X[j]-ptr.x,dy=Y[j]-ptr.y,q=dx*dx+dy*dy;if(q<6400){const d=Math.sqrt(q)||1,f=(1-d/80)*3;ox+=dx/d*f;oy+=dy/d*f;if(q<500)hit=1}}
+   VX[j]=hard?0:ox;VY[j]=hard?0:oy;X[j]=(t<1?mix(A[2*j],B[2*j],s):B[2*j])+VX[j];Y[j]=(t<1?mix(A[2*j+1],B[2*j+1],s):B[2*j+1])+VY[j]}}
+ else for(let n=0;n<(hard?1:steps);n++)for(let j=0;j<N;j++){
   let tx=B[2*j],ty=B[2*j+1];if(t<1){const s=ease(clamp(t*1.7-.7*j/N));tx=mix(A[2*j],tx,s);ty=mix(A[2*j+1],ty,s)}
   if(hard){X[j]=tx;Y[j]=ty;VX[j]=VY[j]=0;continue}
   const stiff=snake.on?.5:.1;VX[j]=(VX[j]+(tx-X[j])*stiff)*(snake.on?.5:.74);VY[j]=(VY[j]+(ty-Y[j])*stiff)*(snake.on?.5:.74);
@@ -502,43 +604,48 @@ function frame(now){
   X[j]+=VX[j];Y[j]+=VY[j]}
  if(hit&&now-lastPl>170&&Math.hypot(ptr.x-ptr.px,ptr.y-ptr.py)>6){lastPl=now;pluck([220,246.9,293.7,329.6,392,440,493.9,587.3][Math.floor(clamp(ptr.x/W,0,.999)*8)])}
  ptr.px=ptr.x;ptr.py=ptr.y;first=false;
- E.forEach((e,m)=>{const f=calm?1:1-Math.pow(1-.3/(1+m*.55),dt/16.6);for(let j=0;j<N;j++){const ld=j<LD?1-j/LD:j>=N-LD?(j-N+LD)/LD:0,k=calm||snake.on||cur.k==='user'&&!user?0:b.k==='user'||b.k==='snake'?.5:.16+2.6*Math.sin(Math.min(1,ld*1.25)*1.57);
+ E.forEach((e,m)=>{const f=calm?1:1-Math.pow(1-.3/(1+m*.55),dt/16.6);for(let j=0;j<N;j++){const ld=j<LD?1-j/LD:j>=N-LD?(j-N+LD)/LD:0,k=calm||snake.on||cur.k==='user'?0:b.k==='snake'?.5:.16+2.6*Math.sin(Math.min(1,ld*1.25)*1.57);
   const J=RT?N-1-j:j,strand=b.k==='key'&&J<LD+6?(m%4)*9*(1-J/(LD+6))*t:0;
   const gx=X[j]+Math.cos(j*.021+now*.0006+m*.5)*(m+1)*1.1*k,sn=Math.sin(j*.034+now*.0008+m*.42),gy=Y[j]+strand*(m<4?1:.4)+(J<LD&&b.k!=='user'?(sn+1)*.6:sn)*(m+1)*1.9*k;
   e.x[j]+=(gx-e.x[j])*f;e.y[j]+=(gy-e.y[j])*f}});
 
- g.setTransform(dpr,0,0,dpr,0,0);const v=scrollY-lastS;lastS=scrollY;bend+=((calm?0:clamp(v*2.4,-110,110))-bend)*.14;
+ g.setTransform(dpr,0,0,dpr,0,0);const v=scrollY-lastS;lastS=scrollY;bend=0;
  const path=(x,y)=>{const p=new Path2D();p.moveTo(x[0],y[0]);for(let j=1;j<N-1;j++)p.quadraticCurveTo(x[j],y[j],(x[j]+x[j+1])/2,(y[j]+y[j+1])/2);p.lineTo(x[N-1],y[N-1]);return p};
- const ep=E.map(e=>path(e.x,e.y)),mp=path(X,Y),q=b.k!=='user'&&b.k!=='snake'?place(b).s:1,lw=clamp(5.4*q,4,9);let hc=BG.paper;
+ /* Phones: each section carries its own drawing and scrolls like a page, so nothing tangles between sections */
+ const PH=false,SPn={};
+ if(PH)R.forEach((r,n)=>{if(r.bottom<-120||r.top>H+120)return;const e=els[n],o=SB[n]||(SB[n]=new Float32Array(N*2));shape(e,o,now);const x=new Float32Array(N),y=new Float32Array(N);for(let j=0;j<N;j++){x[j]=o[2*j];y[j]=o[2*j+1]}SPn[n]={x,y,p:path(x,y)}});
+ const ep=PH?[]:E.map(e=>path(e.x,e.y)),mp=path(X,Y),q=b.k!=='user'&&b.k!=='snake'?place(b).s:1,lw=clamp(5.4*q,4,9);let hc=BG.paper;
  g.lineCap=g.lineJoin='round';
  R.forEach((r,n)=>{if(r.bottom<-120||r.top>H+120)return;const c=els[n].c,top=n?r.top:-200;
   g.save();g.globalAlpha=1;g.beginPath();g.moveTo(0,top);g.quadraticCurveTo(W/2,top-bend,W,top);g.lineTo(W,H+10);g.lineTo(0,H+10);g.closePath();g.fillStyle=BG[c];g.fill();g.clip();
-  if(top<40)hc=c==='night'||c==='deep'?'#fff':'#0C2F3D';
+  if(top<40)hc=c==='night'||c==='deep'?'#fff':C.night;
   if(n===0)ghosts(r);
   g.strokeStyle=INK[c];g.lineWidth=1.2;for(let m=ep.length-1;m>=0;m--){g.globalAlpha=(c==='paper'?.2:.34)*(1-m/(ep.length+3));g.stroke(ep[m])}
-  g.globalAlpha=W<820?1-.8*Math.pow(Math.sin(clamp(t)*Math.PI),.6):1;g.lineWidth=snake.on?Math.max(10,cell().z*.5):lw;g.stroke(mp);g.restore()});
- if(hc!==lastHc){lastHc=hc;document.documentElement.style.setProperty('--hc',hc)}if(!!user!==hadU){hadU=!!user;document.body.classList.toggle('drew',hadU)}
- const al=ease(clamp((t-.75)/.25));if(al>0&&b.k!=='user')extras(b,al,now);
+  if(PH){const sp=SPn[n];if(sp){const e=els[n];g.strokeStyle=INK[c];g.lineWidth=1.2;const EC=W<820?2:5;for(let m=EC;m>=1;m--){g.globalAlpha=(c==='paper'?.2:.34)*(1-m/(EC+3));const q=new Path2D();for(let j=0;j<N;j++){const ld=j<LD?1-j/LD:j>=N-LD?(j-N+LD)/LD:0,k=e.k==='user'?.5:.16+2.6*Math.sin(Math.min(1,ld*1.25)*1.57),x=sp.x[j]+Math.cos(j*.021+now*.0006+m*.5)*(m+1)*1.1*k,y=sp.y[j]+Math.sin(j*.034+now*.0008+m*.42)*(m+1)*1.9*k;j?q.lineTo(x,y):q.moveTo(x,y)}g.stroke(q)}g.globalAlpha=1;g.lineWidth=e.k!=='user'&&e.k!=='snake'?clamp(5.4*place(e).s,4,9):lw;g.stroke(sp.p)}}
+  else{g.globalAlpha=1;g.lineWidth=snake.on?Math.max(10,cell().z*.5):lw;g.stroke(mp)}g.restore()});
+ if(hc!==lastHc){lastHc=hc;document.documentElement.style.setProperty('--hc',hc)}if(!!user!==hadU){hadU=!!user;document.body.classList.toggle('drew',hadU);$('#redo').hidden=!hadU}
+ if(PH){for(const n of[els.indexOf(a),els.indexOf(b)].filter((v,k,z)=>z.indexOf(v)===k)){const sp=SPn[n],e=els[n];if(!sp||e.k==='user')continue;X.set(sp.x);Y.set(sp.y);extras(e,1,now)}}
+ else{const al=ease(clamp((t-.75)/.25));if(al>0&&b.k!=='user')extras(b,al,now)}
  if(b.k==='user'&&!user&&i===0&&!calm){g.globalAlpha=1;g.strokeStyle=GOLD;g.lineWidth=3;const u=now/1600%1;g.globalAlpha=1-u;g.beginPath();g.arc(W/2,R[0].top+H*.33,8+u*46,0,7);g.stroke()}
  air();requestAnimationFrame(frame)}
 
 /* Everything that will appear is already pressed into the paper; the pointer brings it out. */
-function ghosts(r){const ks=['radio','robot','mic','key','scarf'],phone=W<820,z=phone?.3:.52;
- ks.forEach((k,n)=>{const x=phone?[.2,.78,.16,.8,.5][n]*W:(.1+n*.2)*W,y=r.top+H*(phone?[.17,.16,.43,.42,.5][n]:[.36,.22,.42,.2,.38][n]);
-  const d=Math.hypot(ptr.x-x,ptr.y-y),a=.05+(ptr.on?.4*ease(clamp(1-d/(phone?190:330))):0);
-  g.save();g.globalAlpha=a;g.strokeStyle='#0E5561';g.lineWidth=3/z;g.translate(x-200*z,y-210*z);g.scale(z,z);g.stroke(PD[k]);g.restore()})}
+function ghosts(r){const ks=['radio','robot','mic','key','scarf'],phone=W<820,z=phone?.3:.52,ir=els[0].inn.getBoundingClientRect(),ih=ir.height||H;
+ ks.forEach((k,n)=>{const x=phone?[.2,.78,.16,.8,.5][n]*W:(.1+n*.2)*W,y=ir.top+ih*(phone?[.17,.16,.43,.42,.5][n]:[.36,.22,.42,.2,.38][n]);
+  const d=Math.hypot(ptr.x-x,ptr.y-y),a=.05+(ptr.on&&!drawing&&!phone?.4*ease(clamp(1-d/(phone?190:330))):0);
+  g.save();g.globalAlpha=a;g.strokeStyle=C.deep;g.lineWidth=3/z;g.translate(x-200*z,y-210*z);g.scale(z,z);g.stroke(PD[k]);g.restore()})}
 
 function extras(e,al,now){
  if(e.k==='robot')return robot(e,al);
  g.globalAlpha=al;g.fillStyle=g.strokeStyle=GOLD;
  if(e.k==='snake'){if(snake.on){const c=cell(),s=snake,ox=c.r.left+(c.r.width-s.cols*c.z)/2,oy=c.r.top+(c.r.height-s.rows*c.z)/2,x=ox+(s.food[0]+.5)*c.z,y=oy+(s.food[1]+.5)*c.z;
-   g.strokeStyle='#0C2F3D';g.globalAlpha=.25;g.lineWidth=2;g.strokeRect(ox,oy,s.cols*c.z,s.rows*c.z);g.globalAlpha=1;
-   g.fillStyle='#fff';dot(x,y,c.z*.42);g.fillStyle='#0C2F3D';g.direction='ltr';g.font='600 14px Poppins,"Alexandria",sans-serif';g.textAlign=x>ox+s.cols*c.z*.7?'right':'left';g.fillText(t3(SK[s.n]),x+(g.textAlign==='left'?c.z*.65:-c.z*.65),y+5);
-   g.fillStyle='#F3F8F7';const hx=X[0],hy=Y[0],d=s.d;for(const k of[-1,1])dot(hx+d[1]*k*c.z*.12+d[0]*2,hy+d[0]*k*c.z*.12+d[1]*2,2.6)}
-  else{g.fillStyle='#F3F8F7';for(const k of[-4,4])dot(X[N-1]+2,Y[N-1]+k,3)}return}
+   g.strokeStyle=C.night;g.globalAlpha=.25;g.lineWidth=2;g.strokeRect(ox,oy,s.cols*c.z,s.rows*c.z);g.globalAlpha=1;
+   g.fillStyle='#fff';dot(x,y,c.z*.42);g.fillStyle=C.night;g.direction='ltr';g.font=`600 14px "${FL}","${FA}",sans-serif`;g.textAlign=x>ox+s.cols*c.z*.7?'right':'left';g.fillText(t3(SK[s.n]),x+(g.textAlign==='left'?c.z*.65:-c.z*.65),y+5);
+   g.fillStyle=C.paper;const hx=X[0],hy=Y[0],d=s.d;for(const k of[-1,1])dot(hx+d[1]*k*c.z*.12+d[0]*2,hy+d[0]*k*c.z*.12+d[1]*2,2.6)}
+  else{g.fillStyle=C.paper;for(const k of[-4,4])dot(X[N-1]+2,Y[N-1]+k,3)}return}
  const q=place(e),x=v=>q.cx+v*q.s,y=v=>q.by+v*q.s;g.lineWidth=Math.max(3,6*q.s);
  if(e.k==='mic'){for(const v of[104,136,168]){g.beginPath();g.moveTo(x(176),y(v));g.lineTo(x(224),y(v));g.stroke()}}
- if(e.k==='radio'){dot(x(356),y(40),9*q.s);const f=dial.value/100;g.strokeStyle='#8FD3CF';g.lineWidth=2;g.beginPath();g.moveTo(x(210),y(225));g.lineTo(x(325),y(225));g.stroke();g.strokeStyle=GOLD;g.lineWidth=4*q.s;g.beginPath();g.moveTo(x(212+f*111),y(210));g.lineTo(x(212+f*111),y(240));g.stroke();const an=-2.3+f*4.6-1.57;g.beginPath();g.moveTo(x(292),y(315));g.lineTo(x(292)+Math.cos(an)*24*q.s,y(315)+Math.sin(an)*24*q.s);g.stroke()}
+ if(e.k==='radio'){dot(x(356),y(40),9*q.s);const f=dial.value/100;g.strokeStyle=C.mint;g.lineWidth=2;g.beginPath();g.moveTo(x(210),y(225));g.lineTo(x(325),y(225));g.stroke();g.strokeStyle=GOLD;g.lineWidth=4*q.s;g.beginPath();g.moveTo(x(212+f*111),y(210));g.lineTo(x(212+f*111),y(240));g.stroke();const an=-2.3+f*4.6-1.57;g.beginPath();g.moveTo(x(292),y(315));g.lineTo(x(292)+Math.cos(an)*24*q.s,y(315)+Math.sin(an)*24*q.s);g.stroke()}
  if(e.k==='talk')for(let i=0;i<3;i++)dot(x(140+i*60),y(190-(calm?0:Math.max(0,Math.sin(now*.005-i*.8))*16)),14*q.s);
  if(e.k==='key')dot(x(200),y(112),13*q.s);
  if(e.k==='scarf'){const b=e.s.getBoundingClientRect(),k=ease(clamp((H*.5-b.top)/(H*.46)));g.globalAlpha=al*clamp(k*1.6-.6);g.beginPath();const w=58*q.s,h=44*q.s;if(g.roundRect)g.roundRect(x(200)-w/2,y(250)-h/2,w,h,12*q.s);else g.rect(x(200)-w/2,y(250)-h/2,w,h);g.fill()}
