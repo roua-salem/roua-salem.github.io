@@ -568,7 +568,7 @@ const startS=()=>{try{
  const s=c.createBufferSource(),f=c.createBiquadFilter(),n=c.createGain(),o=c.createGain();s.buffer=u;s.loop=true;f.type='bandpass';f.frequency.value=1700;f.Q.value=.6;n.gain.value=o.gain.value=0;s.connect(f).connect(n).connect(c.destination);s.start();
  for(const h of[220,277.2,329.6]){const k=c.createOscillator();k.frequency.value=h;k.connect(o);k.start()}o.connect(c.destination);c.resume();sound={c,n,o};air();pluck(440)}catch(_){sound=null}};
 const sui=()=>sb.forEach((b,i)=>{const on=!!sound||armed;b.setAttribute('aria-pressed',on);const w=i?(on?'Mute it':'Hear it'):(on?'Sound on':'Sound off');if(i)put(b,w);else{b.dataset.w=w;b.querySelector('span').textContent=t3(w);b.setAttribute('aria-label',t3(w))}});
-for(const z of sb)z.onclick=()=>{if(sound||armed){if(sound){sound.c.close();sound=null}armed=false}else startS();sui()};
+for(const z of sb)z.onclick=()=>{armed=false;if(sound){sound.c.close();sound=null}else startS();sui()};
 {const wake=e=>{if(!armed||sound||e.target&&e.target.closest&&e.target.closest('[data-snd]'))return;armed=false;startS();sui()};for(const ev of['pointerdown','keydown','touchend'])addEventListener(ev,wake,{capture:true,passive:true})}
 sui();
 
