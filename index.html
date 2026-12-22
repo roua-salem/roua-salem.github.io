@@ -113,12 +113,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:48px;border:0;border-radiu
  </div><div class="st"></div>
 </div></section>
 
-<style>#cm{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1;display:block;color:var(--mint)}</style>
+<style>#cm{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1;display:flex;align-items:center;gap:.22em;color:var(--mint)}#cm{padding-bottom:.3em}#cm .u{font-size:.5em;line-height:1}</style>
 <section id="build" class="night" data-s="robot"><div class="in">
  <div class="tx">
   <h2>Sixteen robots later</h2>
   <p>From 2021 to 2024 I assembled 16 JIMU robots, piece by piece: a wolf, a giraffe, a mantis, a rhino, a crab and eleven more.</p>
-  <p><span id="cm">40 cm</span>That is how far you are from this one. Distance sensing is also one of my Arduino projects, built with a real ultrasonic sensor.</p>
+  <p><span id="cm"><span>40</span><span class="u">cm</span></span>That is how far you are from this one. Distance sensing is also one of my Arduino projects, built with a real ultrasonic sensor.</p>
  </div><div class="st"></div>
 </div></section>
 
@@ -382,7 +382,7 @@ const bot={hop:0,cm:40};
 function robot(e,al){const q=place(e),to=(x,y)=>[q.cx+x*q.s,q.by+(y-bot.hop*(400-y)*.12)*q.s];
  const[hx,hy]=to(200,130),dx=ptr.on?ptr.x-hx:-200,dy=ptr.on?ptr.y-hy:60,d=Math.hypot(dx,dy)||1;bot.cm+=((d/37.8)-bot.cm)*.15;
  const want=d<150*q.s&&ptr.on?1:0;bot.hop+=(want-bot.hop)*.16;
- if(al>.5)$('#cm').textContent=Math.round(bot.cm)+' '+t3('cm');
+ if(al>.5){const n=Math.round(bot.cm),c=$('#cm');if(c.dataset.n!=n+LG){c.dataset.n=n+LG;c.innerHTML=`<span>${n}</span><span class="u">${t3('cm')}</span>`}}
  g.globalAlpha=al;g.fillStyle=GOLD;
  const m=Math.min(1,d/200)*13;
  for(const ex of[150,250]){const[a,b]=to(ex+dx/d*m,124+dy/d*m*.7);dot(a,b,11*q.s)}
@@ -544,7 +544,7 @@ function extras(e,al,now){
  if(e.k==='scarf'){const b=e.s.getBoundingClientRect(),k=ease(clamp((H*.5-b.top)/(H*.46)));g.globalAlpha=al*clamp(k*1.6-.6);g.beginPath();const w=58*q.s,h=44*q.s;if(g.roundRect)g.roundRect(x(200)-w/2,y(250)-h/2,w,h,12*q.s);else g.rect(x(200)-w/2,y(250)-h/2,w,h);g.fill()}
 }
 /* Languages: English, Arabic (right to left), Turkish */
-function setLang(l,save){LG=l;RT=l==='ar';const h=document.documentElement;h.lang=l;h.dir=RT?'rtl':'ltr';{const c=document.getElementById('cm');if(c)c.textContent=(parseInt(c.textContent)||40)+' '+(RT?'سم':'cm')}if(snake.on)stop('Paused. Play again?');
+function setLang(l,save){LG=l;RT=l==='ar';const h=document.documentElement;h.lang=l;h.dir=RT?'rtl':'ltr';{const c=document.getElementById('cm');if(c){c.innerHTML=`<span>${parseInt(c.textContent)||40}</span><span class="u">${RT?'سم':'cm'}</span>`;c.dataset.n=''}}if(snake.on)stop('Paused. Play again?');
  KEY.forEach((k,e)=>e.innerHTML=t3(k));LAB.forEach(([n,k])=>n.data=t3(k));CMT.data=t3(CMK);$('#pad').dataset.hint=t3('Draw here');$('#f-org').placeholder=t3(PH);[...chips.children].forEach((c,i)=>c.textContent=t3(SK[i]));
  const w=SND.dataset.w||'Sound off';SND.querySelector('span').textContent=t3(w);SND.setAttribute('aria-label',t3(w));
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));if(save)try{localStorage.setItem('lang',l)}catch(_){}
