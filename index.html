@@ -395,8 +395,27 @@ const D={
  talk:'M60 400H128L172 316H98Q52 316 52 270V112Q52 66 98 66H302Q348 66 348 112V270Q348 316 302 316H222L128 400H340',
  scarf:'M40 400C92 400 122 386 142 348L186 262C124 222 84 150 62 60Q92 38 120 60C138 136 166 196 200 230C234 196 262 136 280 60Q308 38 338 60C316 150 276 222 214 262L258 348C278 386 308 400 360 400'
 };
-const P={},el=document.createElementNS('http://www.w3.org/2000/svg','path');
-for(const k in D){el.setAttribute('d',D[k]);const L=el.getTotalLength(),M=N-2*LD;P[k]=Array.from({length:M},(_,i)=>{const q=el.getPointAtLength(L*i/(M-1));return[q.x,q.y]})}
+/* Sample a path evenly along its length without getPointAtLength (which is slow on phones) */
+function samplePath(d,M){const t=d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g);let i=0,x=0,y=0,sx=0,sy=0,c='',lc='',cx2=0,cy2=0;const pts=[];const n=()=>+t[i++];
+ const add=(a,b)=>pts.push([a,b]);
+ while(i<t.length){lc=c;if(/[A-Za-z]/.test(t[i]))c=t[i++];
+  if(c==='M'){x=n();y=n();sx=x;sy=y;add(x,y);c='L'}
+  else if(c==='L'){x=n();y=n();add(x,y)}else if(c==='H'){x=n();add(x,y)}else if(c==='V'){y=n();add(x,y)}
+  else if(c==='Z'||c==='z'){x=sx;y=sy;add(x,y)}
+  else if(c==='C'||c==='S'){const S=c==='S',a=S?(lc==='C'||lc==='S'?2*x-cx2:x):n(),b=S?(lc==='C'||lc==='S'?2*y-cy2:y):n(),e=n(),f=n(),g=n(),h=n(),x0=x,y0=y;for(let k=1;k<=32;k++){const u=k/32,v=1-u;add(v*v*v*x0+3*v*v*u*a+3*v*u*u*e+u*u*u*g,v*v*v*y0+3*v*v*u*b+3*v*u*u*f+u*u*u*h)}cx2=e;cy2=f;x=g;y=h}
+  else if(c==='Q'){const a=n(),b=n(),e=n(),f=n(),x0=x,y0=y;for(let k=1;k<=24;k++){const u=k/24,v=1-u;add(v*v*x0+2*v*u*a+u*u*e,v*v*y0+2*v*u*b+u*u*f)}x=e;y=f}
+  else if(c==='A'){let rx=Math.abs(n()),ry=Math.abs(n());const ph=n()*Math.PI/180,fa=n(),fs=n(),x2=n(),y2=n(),x1=x,y1=y,cp=Math.cos(ph),sp=Math.sin(ph);
+   const dx=(x1-x2)/2,dy=(y1-y2)/2,xp=cp*dx+sp*dy,yp=-sp*dx+cp*dy;let l=xp*xp/(rx*rx)+yp*yp/(ry*ry);if(l>1){rx*=Math.sqrt(l);ry*=Math.sqrt(l)}
+   let q=(rx*rx*ry*ry-rx*rx*yp*yp-ry*ry*xp*xp)/(rx*rx*yp*yp+ry*ry*xp*xp);q=Math.sqrt(Math.max(0,q))*(fa===fs?-1:1);
+   const cxp=q*rx*yp/ry,cyp=-q*ry*xp/rx,cx=cp*cxp-sp*cyp+(x1+x2)/2,cy=sp*cxp+cp*cyp+(y1+y2)/2,ang=(ux,uy,vx,vy)=>Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy);
+   const t1=ang(1,0,(xp-cxp)/rx,(yp-cyp)/ry);let dt=ang((xp-cxp)/rx,(yp-cyp)/ry,(-xp-cxp)/rx,(-yp-cyp)/ry);if(!fs&&dt>0)dt-=2*Math.PI;if(fs&&dt<0)dt+=2*Math.PI;
+   const K=Math.max(8,Math.ceil(Math.abs(dt)*16));for(let k=1;k<=K;k++){const a=t1+dt*k/K,ex=rx*Math.cos(a),ey=ry*Math.sin(a);add(cp*ex-sp*ey+cx,sp*ex+cp*ey+cy)}x=x2;y=y2}
+  else i++}
+ const L=[0];for(let k=1;k<pts.length;k++)L[k]=L[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);const T=L[L.length-1]||1,out=[];let k=0;
+ for(let j=0;j<M;j++){const s=T*j/(M-1);while(k<pts.length-2&&L[k+1]<s)k++;const f=Math.min(1,Math.max(0,(s-L[k])/((L[k+1]-L[k])||1)));out.push([pts[k][0]+(pts[k+1][0]-pts[k][0])*f,pts[k][1]+(pts[k+1][1]-pts[k][1])*f])}
+ return out}
+const P={};
+for(const k in D)P[k]=samplePath(D[k],N-2*LD);
 const PD={};for(const k in D)PD[k]=new Path2D(D[k]);
 
 let RT=false,W=0,H=0,dpr=1,secs=[],user=null,raw=[],drawing=false,drawn=false,sound=null;
@@ -405,10 +424,12 @@ let E=[];const ptr={x:-999,y:-999,px:0,py:0,on:false};
 const els=[...document.querySelectorAll('section')].filter(s=>!s.hidden).map(s=>({s,k:s.dataset.s,c:s.classList[0],box:s.querySelector('.st'),inn:s.querySelector('.in')}));
 
 function size(){
- dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+ /* On phones the address bar shows and hides while scrolling; that only changes the height, so the canvas keeps its size and nothing restarts */
+ const wch=W!==innerWidth;W=innerWidth;H=innerHeight;const ch=W<820&&!wch&&cv._h?Math.max(H,cv._h):H;
+ if(wch||ch!==cv._h){dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:2);cv.width=W*dpr;cv.height=ch*dpr;cv._h=ch;cv.style.height=ch+'px'}
  const n=W<820?5:18;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
  for(const e of els){const p=e.s.querySelector('.tx');p.style.zoom='';if(W>820&&e.k!=='user'){const room=e.box.offsetHeight-34,need=p.scrollHeight;if(need>room)p.style.zoom=Math.max(.7,room/need)}const h=e.inn.offsetHeight;e.inn.style.top=Math.min(0,H-h)+'px'}
- if(snake.on)stop('Paused. Play again?');
+ if(snake.on&&wch)stop('Paused. Play again?');
 }
 
 /* Where a drawing sits: on the floor of its stage, with the line running off both edges. */
@@ -509,7 +530,7 @@ const DR=[
  'M60 110H280V200C280 240 250 262 210 262H130C90 262 60 240 60 200V110H280V130C330 120 350 150 340 176C330 206 300 210 278 204M0 0' /* cup */
 ].map(d=>d.replace('M0 0',''));
 let dr=Math.floor(Math.random()*DR.length);
-$('#auto').onclick=()=>{if(drawing)return;el.setAttribute('d',DR[dr++%DR.length]);const n=260,L=el.getTotalLength(),top=84,z=Math.min(W*.82/400,($('#top h1').getBoundingClientRect().top-els[0].inn.getBoundingClientRect().top-top-18)/275,1.5),p=Array.from({length:n},(_,i)=>{const q=el.getPointAtLength(L*i/(n-1));return[W/2+(q.x-200)*z,top+q.y*z]});
+$('#auto').onclick=()=>{if(drawing)return;const dd=DR[dr++%DR.length],n=260,top=84,z=Math.min(W*.82/400,($('#top h1').getBoundingClientRect().top-els[0].inn.getBoundingClientRect().top-top-18)/275,1.5),p=samplePath(dd,n).map(q=>[W/2+(q[0]-200)*z,top+q[1]*z]);
  if(calm){keep(p);return finish(false)}drawing=true;const t0=performance.now();(function go(){const k=clamp((performance.now()-t0)/1700);keep(p.slice(0,Math.max(2,Math.ceil(k*n))));if(k<1)return requestAnimationFrame(go);drawing=false;finish(false)})()};
 $('#redo').onclick=()=>{if(drawing)return;user=null;drawn=false;$('#keep').hidden=true;put($('#say'),'Draw one line, anywhere. I’ll take it from there.')};
 if($('#again'))$('#again').onclick=()=>{user=null;drawn=false;$('#keep').hidden=true;put($('#say'),'Draw one line, anywhere. I’ll take it from there.');scrollTo({top:0,behavior:calm?'auto':'smooth'})};
