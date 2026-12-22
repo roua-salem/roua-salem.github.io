@@ -592,7 +592,7 @@ function frame(now){
  const dt=Math.min(50,now-prev||16);prev=now;acc+=dt;if(pend){pend=false;fixTop()}
  const R=els.map(e=>e.s.getBoundingClientRect());let i=0,t,a,b;
  if(!snake.on){ /* pages: the page that holds the middle of the screen owns the line; it changes shape quickly when the page changes */
-  while(i<R.length-1&&R[i+1].top<=H*.5)i++;b=els[i];if(b!==MB){if(MB){MT=now;MA=MB;chime(i)}MB=b}a=MA||b;t=calm?1:clamp((now-MT)/620)}
+  while(i<R.length-1&&R[i+1].top<=H*.5)i++;b=els[i];if(b!==MB){if(MB){MT=now;MA=MB}MB=b}a=MA||b;t=calm?1:clamp((now-MT)/620)}
  else{while(i<R.length-1&&R[i+1].top<H*.92)i++;t=i?clamp(1-(R[i].top-H*.12)/(H*.7)):1;a=els[Math.max(0,i-1)];b=els[i]}
  const cur=t>.5?b:a;act={k:cur.k,e:cur,t:t>.5?1-t:t};
  if(snake.on){if(cur.k!=='snake')stop('Paused. Play again?');else{snake.t+=dt/(W<820?250:215);if(snake.t>=1){snake.t=0;step()}}}
