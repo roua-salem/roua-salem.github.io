@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم · رؤى</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F2B84B'/%3E%3Cpath d='M4 20c5 0 5-9 9-9s3 10 7 10 4-5 8-5' fill='none' stroke='%230C2F3D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Poppins:wght@400;600&display=swap">
+<style>
+:root{--night:#0C2F3D;--deep:#0E5561;--mint:#8FD3CF;--paper:#F3F8F7;--gold:#F2B84B;--line:#0c2f3d26;--red:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--night);font:16px/1.55 Alexandria,Poppins,system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--night);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0;flex:1}header small{opacity:.75;font-size:13px}
+main{max-width:780px;margin:auto;padding:16px 16px 120px}
+h2{font-size:22px;margin:26px 0 8px}h3{font-size:17px;margin:0}
+p{margin:6px 0}.muted{color:#0c2f3dab;font-size:14px}
+button,.b{font:600 15px/1 Alexandria,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--night);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.l{background:none;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)}button.s{min-height:36px;padding:0 12px;font-size:14px}
+button.x{background:none;color:var(--red);box-shadow:inset 0 0 0 2px #c0392b66;min-height:36px;padding:0 12px;font-size:14px}
+button.i{width:36px;min-height:36px;padding:0;justify-content:center;background:#fff;color:var(--night);box-shadow:inset 0 0 0 1.5px var(--line)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px;margin-top:10px}
+input,textarea,select{font:400 16px/1.45 Poppins,Alexandria,sans-serif;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #0c2f3d40;border-radius:10px;background:#fff;color:var(--night)}
+textarea{min-height:70px;resize:vertical}
+input[type=color]{padding:3px;height:48px;width:64px;cursor:pointer}input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--deep)}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-top:12px;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+.tri{display:grid;gap:6px;margin-top:10px}.tri>b{font-size:14px}
+.tri .f{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start}.tri .f span{font:600 12px/44px Poppins,sans-serif;text-align:center;background:var(--paper);border-radius:8px;color:var(--deep)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;background:#fff;position:sticky;top:60px;z-index:4;box-shadow:0 1px 0 var(--line);scrollbar-width:none}
+.tabs button{flex:none;background:var(--paper);color:var(--night);min-height:40px}.tabs button[aria-selected=true]{background:var(--night);color:#fff}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -1px 0 var(--line),0 -8px 24px #0c2f3d14;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;z-index:6}
+.bar #st{font-size:14px;flex:1;max-width:330px}.bar .pub{background:var(--gold);color:var(--night)}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.colors label{grid-template-columns:64px 1fr;align-items:center;margin:0;background:#fff;border-radius:12px;padding:8px;box-shadow:0 0 0 1px var(--line)}
+.colors small{display:block;font-weight:400;color:#0c2f3dab;font-size:12.5px}
+.sw{display:inline-block;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #0c2f3d33;vertical-align:middle}
+.bg{display:flex;gap:6px}.bg button{width:40px;height:40px;min-height:0;padding:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px #0c2f3d33}.bg button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:17px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:12px}
+.note{background:#fff7e3;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.err{background:#fdecea;color:#8e1f15}
+.ok{background:#e6f6ef;color:#145a3a}
+ol{padding-inline-start:22px}li{margin:6px 0}
+.ltr{direction:ltr;text-align:left}
+.logo-prev{background:var(--night);color:#fff;border-radius:12px;padding:12px 16px;font:700 18px Poppins,sans-serif;display:inline-flex;align-items:center;gap:4px}
+.logo-prev img{height:34px}
+.hist .card{display:flex;gap:12px;align-items:center}
+.off{opacity:.55}.soci{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--night)}
+</style>
+</head>
+<body>
+<header><h1>لوحة تحكم موقع رؤى</h1><small id="who"></small><button id="out" class="s l" style="color:#fff;box-shadow:inset 0 0 0 2px #fff8" hidden>خروج</button></header>
+
+<!-- Sign in -->
+<main id="login">
+ <h2>أهلًا رؤى 👋</h2>
+ <p>من هون بتعدّلي كل شي بموقعك: الكلام باللغات الثلاث، الألوان، الخطوط، الشعار، الأقسام، الأزرار والروابط. ولما تضغطي «نشر» بيتحدّث الموقع لحاله خلال دقيقة أو دقيقتين.</p>
+ <div class="card">
+  <label>مفتاح الدخول (Token)<input id="tok" type="password" autocomplete="off" spellcheck="false" class="ltr" placeholder="github_pat_…"></label>
+  <label class="row" style="font-weight:400"><input id="rem" type="checkbox"> تذكّريني على هذا الجهاز (بس على جهازك الشخصي)</label>
+  <details><summary style="font-size:14px;font-weight:600">إعدادات الحساب</summary>
+   <label>اسم حسابك على GitHub<input id="own" class="ltr" value="roua-salem"></label>
+   <label>اسم مستودع الموقع<input id="rep" class="ltr" value="roua-salem.github.io"></label>
+  </details>
+  <div class="row" style="margin-top:14px"><button id="go">دخول</button><span id="lst" class="muted" role="status"></span></div>
+ </div>
+ <details class="card"><summary>كيف أعمل مفتاح الدخول؟ (مرة وحدة بس)</summary>
+  <ol>
+   <li>افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة المفاتيح الجديدة على GitHub</a> وأنتِ مسجّلة دخول.</li>
+   <li><b>Token name:</b> اكتبي مثلًا <span class="ltr">site admin</span>، و<b>Expiration</b> اختاري سنة (أو Custom).</li>
+   <li><b>Repository access:</b> اختاري <b>Only select repositories</b> وبعدين اختاري <span class="ltr">roua-salem.github.io</span> بس.</li>
+   <li><b>Permissions ← Repository permissions ← Contents:</b> اختاري <b>Read and write</b>. وما تعطي أي صلاحية تانية.</li>
+   <li>اضغطي <b>Generate token</b>، انسخي المفتاح والصقيه هون.</li>
+  </ol>
+  <p class="note">هالمفتاح بيقدر يعدّل موقعك بس، ما بيقدر يلمس أي شي تاني بحسابك. ما تبعتيه لحدا ولا تحطيه بأي مكان غير هالصفحة. إذا ضاع أو شكّيتي، امسحيه من نفس الصفحة على GitHub واعملي واحد جديد.</p>
+ </details>
+</main>
+
+<!-- Editor -->
+<div id="app" hidden>
+ <nav class="tabs" role="tablist" id="tabs"></nav>
+ <main id="view"></main>
+ <div class="bar"><span id="st" role="status"></span><button id="pv" class="l">معاينة</button><button id="pub" class="pub">نشر التعديلات</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const API='https://api.github.com';
+const OPEN=new Set();let TOK='',OWN='',REP='',SHA='',HTML='',D=null,ORIG='',TAB='look',UP={},dirty=false;
+
+/* ---------- GitHub ---------- */
+const b64e=s=>{const u=typeof s==='string'?new TextEncoder().encode(s):s;let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+ const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok){const e=new Error('gh '+r.status);e.status=r.status;try{e.msg=(await r.json()).message}catch(_){}throw e}
+ return r.status===204?null:r.json()}
+const repo=p=>`/repos/${encodeURIComponent(OWN)}/${encodeURIComponent(REP)}${p}`;
+const why=e=>e.status===401?'المفتاح غلط أو انتهت صلاحيته. اعملي مفتاح جديد.':e.status===403?'المفتاح ما عنده صلاحية تعديل. تأكدي إنك اخترتي Contents: Read and write.':e.status===404?'ما لقيت المستودع. تأكدي من اسم الحساب واسم المستودع، وإنك اخترتي هالمستودع للمفتاح.':e.status===409?'صار تعديل تاني بنفس الوقت. اعملي تحديث للصفحة وجربي مرة تانية.':e.status===422?'GitHub رفض الملف ('+(e.msg||'')+').':'ما زبط الاتصال. تأكدي من الإنترنت وجربي كمان مرة.';
+
+const RX=/(<script id="content" type="application\/json">\n)([\s\S]*?)(\n<\/script>)/;
+async function load(){
+ const f=await gh(repo('/contents/index.html'));SHA=f.sha;HTML=b64d(f.content);
+ const m=HTML.match(RX);if(!m)throw Object.assign(new Error('nocontent'),{status:0,msg:'nocontent'});
+ D=JSON.parse(m[2]);ORIG=JSON.stringify(D);UP={};dirty=false}
+
+/* ---------- sign in ---------- */
+try{const t=localStorage.getItem('roua-tok')||sessionStorage.getItem('roua-tok');if(t){$('#tok').value=t;$('#rem').checked=!!localStorage.getItem('roua-tok')}const o=localStorage.getItem('roua-repo');if(o){const[a,b]=JSON.parse(o);$('#own').value=a;$('#rep').value=b}}catch(_){}
+$('#go').onclick=async()=>{TOK=$('#tok').value.trim();OWN=$('#own').value.trim();REP=$('#rep').value.trim();const s=$('#lst');
+ if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(TOK)){s.textContent='الصقي المفتاح كامل، بيبلّش بـ github_pat_';return}
+ s.textContent='عم بفتح…';$('#go').disabled=true;
+ try{await load();try{(($('#rem').checked)?localStorage:sessionStorage).setItem('roua-tok',TOK);if(!$('#rem').checked)localStorage.removeItem('roua-tok');localStorage.setItem('roua-repo',JSON.stringify([OWN,REP]))}catch(_){}
+  $('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=OWN;render();status()}
+ catch(e){s.textContent=e.msg==='nocontent'?'الموقع لسا ما فيه نسخة لوحة التحكم.':why(e)}$('#go').disabled=false};
+$('#tok').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#out').onclick=()=>{if(dirty&&!confirm('في تعديلات ما انتشرت. بدك تطلعي وتضيّعيها؟'))return;try{localStorage.removeItem('roua-tok');sessionStorage.removeItem('roua-tok')}catch(_){}location.reload()};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- data helpers ---------- */
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],D);
+const set=(p,v)=>{const k=p.split('.'),l=k.pop(),o=k.reduce((o,k,i)=>o[k]??=(/^\d+$/.test(p.split('.')[i+1])?[]:{}),D);o[l]=v;touch()};
+const touch=()=>{dirty=JSON.stringify(D)!==ORIG;status()};
+function status(m,cls){const s=$('#st');s.className=cls||'';s.textContent=m||(dirty?'في تعديلات ما انتشرت بعد ●':'كل شي منشور ✓');s.style.color=dirty&&!m?'#9a6b00':''}
+const T=(en='',ar='',tr='')=>({en,ar,tr});
+const NAMES={top:'البداية (ارسم خطًا)',hello:'عني',radio:'الراديو',build:'الروبوتات',snake:'لعبة الحية',tell:'الكتاب',key:'الفيلم (مفتاح يافا)',lead:'القيادة',services:'الخدمات','hello-you':'الخاتمة والتواصل',nav:'القائمة العلوية',write:'نافذة «اكتبي لي»',pic:'نافذة حفظ الرسمة'};
+const BGN={paper:'أبيض ورقي',night:'كحلي',deep:'بترولي',mint:'نعناعي'};
+const SHAPES={mic:'مايك',radio:'راديو',robot:'روبوت',key:'مفتاح',scarf:'فولار',talk:'فقاعة كلام',name:'اسمك بخط اليد'};
+const CN={night:['الكحلي','الخلفيات الغامقة ولون الكلام'],deep:['البترولي','خلفيات وأزرار'],mint:['النعناعي','الخط فوق الغامق وخلفيات'],paper:['الأبيض الورقي','الخلفيات الفاتحة'],gold:['الذهبي','النقاط والمؤشرات والأزرار المميزة']};
+const PH={"instagram": "https://www.instagram.com/…", "linkedin": "https://www.linkedin.com/in/…", "github": "https://github.com/…", "youtube": "https://www.youtube.com/@…", "tiktok": "https://www.tiktok.com/@…", "x": "https://x.com/…", "facebook": "https://www.facebook.com/…", "telegram": "https://t.me/…", "whatsapp": "+90 5xx xxx xx xx", "behance": "https://www.behance.net/…", "email": "name@example.com", "website": "https://…"};
+const DEF={night:'#0C2F3D',deep:'#0E5561',mint:'#8FD3CF',paper:'#F3F8F7',gold:'#F2B84B'};
+const FL=['Poppins','Inter','Montserrat','DM Sans','Nunito','Raleway','Work Sans','Outfit','Manrope','Space Grotesk','Lexend','Sora','Rubik'],FA=['Alexandria','Cairo','IBM Plex Sans Arabic','Noto Kufi Arabic','Readex Pro','Rubik','Changa','El Messiri','Reem Kufi'];
+
+/* ---------- field builders ---------- */
+const tri=(p,lab,area)=>{const v=get(p)||{},f=(l,k,d)=>`<div class="f"><span>${l}</span>${area?`<textarea data-p="${p}.${k}" dir="${d}" rows="2">${esc(v[k])}</textarea>`:`<input data-p="${p}.${k}" dir="${d}" value="${esc(v[k])}">`}</div>`;
+ return `<div class="tri">${lab?`<b>${lab}</b>`:''}${f('EN','en','ltr')}${f('ع','ar','rtl')}${f('TR','tr','ltr')}</div>`};
+const one=(p,lab,ex='')=>`<label>${lab}<input data-p="${p}" value="${esc(get(p))}" ${ex}></label>`;
+const ctl=(p,i,n,del=true)=>`<div class="row" style="margin-top:8px"><button class="i" data-a="up" data-p="${p}" data-i="${i}" ${i?'':'disabled'} aria-label="لفوق">↑</button><button class="i" data-a="down" data-p="${p}" data-i="${i}" ${i<n-1?'':'disabled'} aria-label="لتحت">↓</button><span class="sp"></span>${del?`<button class="x" data-a="del" data-p="${p}" data-i="${i}">حذف</button>`:''}</div>`;
+const buttons=p=>{const L=get(p)||[];return `<div class="it"><b>أزرار الروابط بهالقسم</b>${L.map((b,i)=>`<div class="card" style="background:var(--paper)">${tri(`${p}.${i}.label`,'كلام الزر')}${one(`${p}.${i}.url`,'الرابط','class="ltr" inputmode="url" placeholder="https://"')}<label class="row" style="font-weight:400"><input type="checkbox" data-p="${p}.${i}.arFirst" data-t="bool" ${b.arFirst?'checked':''}> يطلع أول زر لما الموقع بالعربي</label>${ctl(p,i,L.length)}</div>`).join('')}<button class="s l" data-a="add" data-p="${p}" data-k="button" style="margin-top:8px">+ زر رابط</button></div>`};
+
+/* ---------- tabs ---------- */
+const TABS={look:'الشكل',sections:'الأقسام',text:'النصوص',lists:'القوائم',contact:'التواصل',history:'النسخ السابقة'};
+function render(){
+ $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button role="tab" aria-selected="${k===TAB}" data-tab="${k}">${v}</button>`).join('');
+ const y=scrollY;$('#view').innerHTML=VIEW[TAB]();document.querySelectorAll('#view details[data-k]').forEach(d=>{if(OPEN.has(d.dataset.k))d.open=true});scrollTo(0,y);if(TAB==='history')hist()}
+$('#view').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k)d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k)},true);
+$('#tabs').onclick=e=>{const t=e.target.closest('[data-tab]');if(t){TAB=t.dataset.tab;render();scrollTo(0,0)}};
+
+const VIEW={
+look(){const c=D.theme.colors,lg=D.theme.logo;
+ return `<h2>الألوان</h2><p class="muted">كل لون بيتغيّر بكل مكان بالموقع: الخلفيات، الخط، الأزرار. جربي واضغطي «معاينة» لتشوفي.</p>
+ <div class="colors">${Object.keys(DEF).map(k=>`<label><input type="color" data-p="theme.colors.${k}" value="${esc(c[k])}"><span>${CN[k][0]}<small>${CN[k][1]}</small></span></label>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="s l" data-a="resetColors">رجّعي الألوان الأصلية</button></div>
+ <h2>الخطوط</h2>
+ <label>خط الإنكليزي والتركي<select data-p="theme.fontLatin">${FL.map(f=>`<option ${f===D.theme.fontLatin?'selected':''}>${f}</option>`).join('')}</select></label>
+ <label>خط العربي<select data-p="theme.fontArabic">${FA.map(f=>`<option ${f===D.theme.fontArabic?'selected':''}>${f}</option>`).join('')}</select></label>
+ <p class="muted">الخط بيبيّن بالمعاينة بس، لأنه بيتحمّل من Google.</p>
+ <h2>الشعار</h2>
+ <div class="logo-prev" dir="ltr">${lg.image?`<img src="${esc(UP.logo?UP.logo.data:'../'+lg.image)}" alt="">`:`${esc(lg.first)}<span style="font-weight:600;opacity:.9">&nbsp;${esc(lg.second)}</span>`}</div>
+ ${one('theme.logo.first','الكلمة الأولى','class="ltr"')}${one('theme.logo.second','الكلمة التانية (بتختفي عالتلفون)','class="ltr"')}
+ <label>أو صورة شعار (PNG أو SVG، أقل من 300 KB)<input type="file" id="logoF" accept="image/png,image/svg+xml,image/webp,image/jpeg"></label>
+ ${lg.image?`<button class="x" data-a="noLogo" style="margin-top:8px">شيلي صورة الشعار وارجعي للكلام</button>`:''}
+ <h2>جوجل والمشاركة</h2><p class="muted">هاد اللي بيطلع بنتائج جوجل ولما حدا يشارك رابطك.</p>
+ ${one('meta.title','عنوان الموقع')}<label>الوصف<textarea data-p="meta.description" class="ltr">${esc(D.meta.description)}</textarea></label>
+ <label>صورة المشاركة (1200×630، أقل من 1 MB)<input type="file" id="ogF" accept="image/png"></label>${UP.og?'<p class="muted ok note">✓ الصورة الجديدة رح تنرفع مع النشر.</p>':''}`},
+sections(){const S=D.sections;
+ return `<h2>الأقسام</h2><p class="muted">رتّبي الأقسام، خبّي اللي ما بدك ياه، غيّري لون خلفيته، وزيدي أزرار وروابط. البداية والخاتمة ثابتين بمكانهم.</p>
+ ${S.map((s,i)=>{const lock=s.id==='top'||s.id==='hello-you',name=s.custom?(s.title&&s.title.en||'قسم جديد'):NAMES[s.id];
+  return `<details data-k="s-${esc(s.id)}" class="card ${s.show===false?'off':''}"><summary><span class="sw" style="background:${esc(D.theme.colors[s.bg]||'#fff')}"></span> ${esc(name)} ${s.show===false?'<small class="muted">(مخفي)</small>':''}</summary>
+  ${lock?'':`<label class="row" style="font-weight:600"><input type="checkbox" data-p="sections.${i}.show" data-t="bool" data-r ${s.show!==false?'checked':''}> ظاهر بالموقع</label>`}
+  <b style="display:block;margin-top:12px;font-size:14px">لون الخلفية</b><div class="bg">${Object.keys(BGN).map(b=>`<button style="background:${esc(D.theme.colors[b])}" aria-pressed="${s.bg===b}" data-a="bg" data-i="${i}" data-v="${b}" aria-label="${BGN[b]}" title="${BGN[b]}"></button>`).join('')}</div>
+  ${s.custom?`<label>الرسمة اللي بيتحوّل إلها الخط<select data-p="sections.${i}.shape" data-r>${Object.entries(SHAPES).map(([k,v])=>`<option value="${k}" ${s.shape===k?'selected':''}>${v}</option>`).join('')}</select></label>
+   ${tri(`sections.${i}.title`,'العنوان')}${(s.paras||[]).map((p,j)=>`<div class="it">${tri(`sections.${i}.paras.${j}`,'فقرة '+(j+1),1)}${ctl(`sections.${i}.paras`,j,s.paras.length)}</div>`).join('')}
+   <button class="s l" data-a="add" data-p="sections.${i}.paras" data-k="tri" style="margin-top:8px">+ فقرة</button>
+   ${tri(`sections.${i}.menu`,'اسمه بالقائمة العلوية (اتركيه فاضي إذا ما بدك ياه بالقائمة)')}`:`<p class="muted" style="margin-top:12px">كلام هالقسم بتعدّليه من تبويب «النصوص».</p>`}
+  ${s.id==='top'?'':buttons(`sections.${i}.buttons`)}
+  ${lock?'':`<div class="row" style="margin-top:12px"><button class="i" data-a="sup" data-i="${i}" ${i>1?'':'disabled'} aria-label="لفوق">↑</button><button class="i" data-a="sdown" data-i="${i}" ${i<S.length-2?'':'disabled'} aria-label="لتحت">↓</button><span class="sp"></span>${s.custom?`<button class="x" data-a="sdel" data-i="${i}">حذف القسم</button>`:''}</div>`}
+  </details>`}).join('')}
+ <div class="row" style="margin-top:16px"><button data-a="sadd">+ قسم جديد</button></div>`},
+text(){const G={};for(const [i,t] of D.text.entries())(G[t.g]??=[]).push(i);
+ return `<h2>النصوص</h2><p class="muted">كل جملة بالموقع باللغات الثلاث. فيكِ تكتبي <span class="ltr">&lt;b&gt;</span> للخط العريض. إذا خلّيتي العربي أو التركي فاضي، بيطلع الإنكليزي مكانه.</p>
+ <input id="q" placeholder="دوّري على كلمة…" style="margin-top:8px">
+ ${Object.entries(G).map(([g,ix])=>`<details data-k="g-${esc(g)}" class="card grp"><summary>${esc(NAMES[g]||g)} <small class="muted">(${ix.length})</small></summary>${ix.map(i=>`<div class="it tx">${tri('text.'+i,'',D.text[i].en.length>60)}</div>`).join('')}</details>`).join('')}`},
+lists(){const L=D.lists,blk=(k,name,two)=>{const a=L[k];return `<details data-k="l-${k}" class="card"><summary>${name} <small class="muted">(${a.length})</small></summary>${a.map((x,i)=>`<div class="it">${two?tri(`lists.${k}.${i}.title`,'العنوان')+tri(`lists.${k}.${i}.text`,'الشرح',1):tri(`lists.${k}.${i}`,'')}${ctl('lists.'+k,i,a.length,a.length>1)}</div>`).join('')}<button class="s l" data-a="add" data-p="lists.${k}" data-k="${two?'pair':'tri'}" style="margin-top:10px">+ إضافة</button></details>`};
+ return `<h2>القوائم</h2><p class="muted">زيدي، احذفي، ورتّبي.</p>${blk('lead','القيادة والتطوع',1)}${blk('services','الخدمات',1)}${blk('skills','مهارات لعبة الحية (الأكلات)')}<p class="muted">إذا غيّرتي عدد المهارات، عدّلي جملة «All six…» بتبويب النصوص ← لعبة الحية.</p>${blk('stations','محطات الراديو (آخر وحدة هي اللي بتطلع أول)')}`},
+contact(){const IC={"instagram": ["Instagram", "<rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.3' cy='6.7' r='.6' fill='currentColor'/>"], "linkedin": ["LinkedIn", "<rect x='3' y='3' width='18' height='18' rx='3'/><path d='M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-2 1.2-2.6 2.3-2.6s2.2.7 2.2 2.6V16'/>"], "github": ["GitHub", "<path d='M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13'/>"], "youtube": ["YouTube", "<rect x='2.5' y='5.5' width='19' height='13' rx='4'/><path d='M10 9.2v5.6l4.8-2.8z' fill='currentColor'/>"], "tiktok": ["TikTok", "<path d='M13 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M13 3.5c.4 2.6 2.2 4.3 5 4.5'/>"], "x": ["X", "<path d='M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.4M5 19.5l5.8-6.4'/>"], "facebook": ["Facebook", "<path d='M14.5 21v-8h2.7l.4-3h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-3.9 1.4-3.9 4V10H9v3h2.4v8'/>"], "telegram": ["Telegram", "<path d='M21 4 3 11l6 2.2L18 7l-7.3 7.3L11 20l3.3-3.7L18 19z'/>"], "whatsapp": ["WhatsApp", "<path d='M4 20l1.2-4A8 8 0 1 1 8 18.8z'/><path d='M9.2 8.6c-.4 2.6 2.4 5.6 5.2 6l1-1.2-1.6-1-1 .6c-.9-.4-1.8-1.3-2.2-2.2l.6-1-1-1.6z' fill='currentColor' stroke-width='1'/>"], "behance": ["Behance", "<path d='M3.5 6.5h5c2 0 3 1 3 2.6S10.4 11.5 8.5 11.5h-5zM3.5 11.5h5.4c2.1 0 3.1 1.1 3.1 2.8s-1.1 3.2-3.3 3.2H3.5zM15 13.3h6c0-2.2-1.2-3.6-3-3.6s-3 1.5-3 3.7 1.2 3.8 3.1 3.8c1.3 0 2.3-.6 2.7-1.6M15.5 6.8h4.5'/>"], "email": ["Email", "<rect x='3' y='5.5' width='18' height='13' rx='2.5'/><path d='m3.5 7 8.5 6.5L20.5 7'/>"], "website": ["Website", "<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z'/>"]};return `<h2>حسابات التواصل</h2><p class="muted">شغّلي الحساب اللي بدك ياه وحطي رابطه، فبتطلع أيقونته بآخر الموقع. اللي مطفي ما بيبيّن.</p>
+ ${D.social.map((x,i)=>`<div class="card ${x.show?'':'off'}"><div class="row"><span class="soci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[x.k][1]}</svg></span><b style="flex:1">${IC[x.k][0]}</b><label class="row" style="margin:0;font-weight:400"><input type="checkbox" data-p="social.${i}.show" data-t="bool" data-r ${x.show?'checked':''}> ظاهر</label></div>
+  <input data-p="social.${i}.url" value="${esc(x.url)}" class="ltr" dir="ltr" style="margin-top:8px" placeholder="${esc(PH[x.k]||'')}" ${x.k==='email'?'inputmode="email"':x.k==='whatsapp'?'inputmode="tel"':'inputmode="url"'}>
+  ${ctl('social',i,D.social.length,false)}</div>`).join('')}
+ <h2>الرسائل</h2><p class="muted">الرسائل بتوصلك على إيميلك عن طريق Formspree. موضوع الرسالة هو الخيارات تحت.</p>
+ ${one('form.endpoint','رابط Formspree','class="ltr" inputmode="url"')}
+ <details data-k="reasons" class="card" open><summary>خيارات «شو الموضوع؟»</summary>${D.form.reasons.map((r,i)=>`<div class="it">${tri(`form.reasons.${i}`,'')}${ctl('form.reasons',i,D.form.reasons.length,D.form.reasons.length>1)}</div>`).join('')}<button class="s l" data-a="add" data-p="form.reasons" data-k="tri" style="margin-top:10px">+ خيار</button></details>
+ <p class="muted">باقي كلام النافذة (العنوان، أسماء الخانات، رسالة الشكر) بتبويب النصوص ← نافذة «اكتبي لي».</p>`},
+history(){return `<h2>النسخ السابقة</h2><p class="muted">كل مرة بتنشري بتنحفظ نسخة. إذا خرب شي أو ما عجبك، رجّعي أي نسخة قديمة.</p><div class="hist" id="hl"><p class="muted">عم بحمّل…</p></div>`}
+};
+async function hist(){const el=$('#hl');try{const c=await gh(repo('/commits?path=index.html&per_page=20'));
+ el.innerHTML=c.map((x,i)=>`<div class="card"><div style="flex:1"><b>${esc(new Date(x.commit.author.date).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'}))}</b><p class="muted">${esc(x.commit.message.split('\n')[0])}</p></div>${i?`<button class="s l" data-a="restore" data-v="${esc(x.sha)}">رجّعي هاي</button>`:'<small class="muted">الحالية</small>'}</div>`).join('')}
+ catch(e){el.innerHTML=`<p class="note err">${why(e)}</p>`}}
+
+/* ---------- editing ---------- */
+$('#view').addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(!p||t.type==='file')return;set(p,t.dataset.t==='bool'?t.checked:t.value);
+ if(p.startsWith('theme.logo')&&!D.theme.logo.image){const l=$('.logo-prev');if(l)l.innerHTML=`${esc(D.theme.logo.first)}<span style="font-weight:600;opacity:.9">&nbsp;${esc(D.theme.logo.second)}</span>`}});
+$('#view').addEventListener('change',e=>{const t=e.target;if((t.dataset.r!=null||t.type==='color')&&t.dataset.p)render();if(t.id==='logoF'||t.id==='ogF')pick(t)});
+$('#view').addEventListener('input',e=>{if(e.target.id!=='q')return;const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('.grp').forEach(g=>{let n=0;g.querySelectorAll('.tx').forEach(x=>{const on=!q||[...x.querySelectorAll('input,textarea')].some(i=>i.value.toLowerCase().includes(q));x.hidden=!on;n+=on});g.hidden=!n;g.open=!!q&&!!n})});
+$('#view').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,p=b.dataset.p,i=+b.dataset.i,L=p&&get(p);
+ if(a==='add'){const k=b.dataset.k;L.push(k==='pair'?{title:T(),text:T()}:k==='button'?{label:T(),url:'https://',arFirst:false}:T())}
+ if(a==='del'){if(!confirm('أكيد بدك تحذفي هاد؟'))return;L.splice(i,1)}
+ if(a==='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+ if(a==='down'&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+ const S=D.sections;
+ if(a==='sup'&&i>1)[S[i-1],S[i]]=[S[i],S[i-1]];
+ if(a==='sdown'&&i<S.length-2)[S[i+1],S[i]]=[S[i],S[i+1]];
+ if(a==='sadd'){const id='s-'+Date.now().toString(36);OPEN.add('s-'+id);S.splice(S.length-1,0,{id,custom:true,shape:'mic',bg:'paper',show:true,title:T(),paras:[T()],menu:T(),buttons:[]})}
+ if(a==='sdel'){if(!confirm('أكيد بدك تحذفي هالقسم كله؟'))return;S.splice(i,1)}
+ if(a==='bg')S[i].bg=b.dataset.v;
+ if(a==='resetColors')D.theme.colors={...DEF};
+ if(a==='noLogo'){D.theme.logo.image='';delete UP.logo}
+ if(a==='restore')return restore(b.dataset.v);
+ touch();render();
+ if(a==='sadd'){const d=document.querySelector(`#view details[data-k="s-${D.sections[D.sections.length-2].id}"]`);if(d)d.scrollIntoView({block:'start'})}});
+
+function pick(inp){const f=inp.files[0];if(!f)return;const logo=inp.id==='logoF',max=logo?300e3:1e6;
+ if(f.size>max){alert(logo?'الصورة أكبر من 300 KB. صغّريها وجربي.':'الصورة أكبر من 1 MB. صغّريها وجربي.');inp.value='';return}
+ const ext={'image/png':'png','image/svg+xml':'svg','image/webp':'webp','image/jpeg':'jpg'}[f.type];if(!ext||(!logo&&ext!=='png')){alert(logo?'نوع الصورة لازم يكون PNG أو JPG أو SVG.':'صورة المشاركة لازم تكون PNG.');inp.value='';return}
+ const r=new FileReader();r.onload=()=>{const data=r.result;
+  if(logo){const name=`img/logo-${Date.now().toString(36)}.${ext}`;UP.logo={path:name,data};D.theme.logo.image=name}
+  else UP.og={path:'cover.png',data};touch();render()};r.readAsDataURL(f)}
+
+/* ---------- preview & publish ---------- */
+function clean(){
+ const c=JSON.parse(JSON.stringify(D)),bad=[];
+ const tr=o=>o&&typeof o==='object'?['en','ar','tr'].forEach(k=>o[k]=String(o[k]??'').trim()):0;
+ c.text.forEach(tr);for(const k in c.lists)c.lists[k].forEach(x=>x.title?(tr(x.title),tr(x.text)):tr(x));c.form.reasons.forEach(tr);
+ c.sections.forEach(s=>{(s.buttons||[]).forEach(b=>{tr(b.label);b.url=String(b.url||'').trim();if(!/^(https?:\/\/[^\s]+\.[^\s]+|mailto:\S+|tel:\S+)$/i.test(b.url))bad.push(`رابط الزر «${b.label.en||b.label.ar}» مش صحيح`);if(!b.label.en&&!b.label.ar)bad.push('في زر بلا كلام')});
+  if(s.custom){tr(s.title);(s.paras||[]).forEach(tr);s.paras=(s.paras||[]).filter(p=>p.en||p.ar||p.tr);tr(s.menu);if(!s.title.en)bad.push('القسم الجديد بدّه عنوان بالإنكليزي')}});
+ c.text.forEach(t=>{if(!t.en)bad.push(`في نص إنكليزي فاضي بـ ${NAMES[t.g]||t.g}`)});
+ for(const k in c.lists)c.lists[k].forEach(x=>{if(x.title?!x.title.en:!x.en)bad.push('في عنصر فاضي بالقوائم')});
+ c.form.reasons.forEach(r=>{if(!r.en)bad.push('في خيار رسائل فاضي')});
+ if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(c.form.endpoint.trim()))bad.push('رابط Formspree مش صحيح');c.form.endpoint=c.form.endpoint.trim();
+ for(const k in c.theme.colors)if(!/^#[0-9a-fA-F]{6}$/.test(c.theme.colors[k]))bad.push('في لون مش صحيح');
+ (c.social||[]).forEach(x=>{x.url=String(x.url||'').trim();if(!x.show)return;const n=x.k;
+  const ok=n==='email'?/^(mailto:)?[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(x.url):n==='whatsapp'?(/^\+?[\d\s-]{7,}$/.test(x.url)||/^https:\/\/\S+\.\S+$/.test(x.url)):/^https:\/\/\S+\.\S+$/.test(x.url);
+  if(!ok)bad.push(`رابط ${n} مش صحيح أو فاضي`)});
+ if(!c.meta.title.trim())bad.push('عنوان الموقع فاضي');
+ return{c,bad:[...new Set(bad)]}}
+$('#pv').onclick=()=>{const{c}=clean();if(UP.logo)c.theme.logo.image=UP.logo.data;try{localStorage.setItem('roua-draft',JSON.stringify(c))}catch(_){alert('ما قدرت أحضّر المعاينة (الصورة كبيرة؟).');return}
+ window.open('../?preview&lang='+(document.documentElement.lang==='ar'?'ar':'en'),'_blank','noopener')};
+const escAttr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function bake(html,c){
+ const blob=JSON.stringify(c).replace(/</g,'\\u003c');
+ html=html.replace(RX,(m,a,b,z)=>a+blob+z);
+ const t=escAttr(c.meta.title.trim()),d=escAttr(c.meta.description.trim());
+ html=html.replace(/<title>[^<]*<\/title>/,`<title>${t}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*(")/,`$1${d}$2`).replace(/(<meta property="og:description" content=")[^"]*(")/,`$1${d}$2`)
+  .replace(/(<meta property="og:title" content=")[^"]*(")/,`$1${t}$2`);
+ return html}
+$('#pub').onclick=async()=>{
+ if(!dirty&&!UP.og&&!UP.logo){status('ما في شي جديد للنشر.');return}
+ const{c,bad}=clean();if(bad.length){status('صلّحي هدول قبل النشر: '+bad.slice(0,3).join('، '),'err');return}
+ if(!confirm('أنشر التعديلات على الموقع هلق؟'))return;
+ const B=$('#pub');B.disabled=true;status('عم بنشر…');
+ try{
+  for(const k of['logo','og']){const u=UP[k];if(!u)continue;let sha;try{sha=(await gh(repo('/contents/'+u.path))).sha}catch(e){if(e.status!==404)throw e}
+   await gh(repo('/contents/'+u.path),{method:'PUT',body:JSON.stringify({message:k==='logo'?'Admin: new logo':'Admin: new share image',content:u.data.split(',')[1],...(sha?{sha}:{})})})}
+  const f=await gh(repo('/contents/index.html'));const cur=b64d(f.content);if(!RX.test(cur))throw Object.assign(new Error(),{msg:'nocontent'});
+  const out=bake(cur,c),r=await gh(repo('/contents/index.html'),{method:'PUT',body:JSON.stringify({message:'Admin: update site content',content:b64e(out),sha:f.sha})});
+  SHA=r.content.sha;HTML=out;D=c;ORIG=JSON.stringify(c);UP={};dirty=false;render();status('انتشر ✓ الموقع بيتحدّث خلال دقيقة أو دقيقتين.','ok')}
+ catch(e){status(e.msg==='nocontent'?'ملف الموقع تغيّر بطريقة ما بعرفها. ما نشرت شي.':why(e),'err')}
+ B.disabled=false};
+async function restore(sha){if(!confirm('بدك ترجّعي الموقع لهالنسخة؟ (النسخة الحالية بتضل محفوظة وفيكِ ترجعيلها)'))return;
+ status('عم برجّع…');try{const old=await gh(repo('/contents/index.html?ref='+encodeURIComponent(sha))),f=await gh(repo('/contents/index.html'));
+  await gh(repo('/contents/index.html'),{method:'PUT',body:JSON.stringify({message:'Admin: restore version '+sha.slice(0,7),content:old.content.replace(/\s/g,''),sha:f.sha})});
+  await load();render();status('رجعت النسخة ✓ الموقع بيتحدّث خلال دقيقة أو دقيقتين.','ok')}catch(e){status(e.msg==='nocontent'?'رجعت النسخة، بس هي أقدم من لوحة التحكم. إذا بدك ترجعي للوحة، رجّعي آخر نسخة.':why(e),'err')}}
+}
+</script>
+</body>
+</html>
