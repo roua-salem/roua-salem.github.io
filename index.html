@@ -380,7 +380,7 @@ let LG='en';const t3=k=>(k=AL[k]??k,LG==='en'?k:(DICT[k]||[k,k])[LG==='ar'?0:1]|
 /* labels that hold a field keep the field: only their first words change */
 const LAB=[...document.querySelectorAll('form label')].filter(l=>l.firstChild.nodeType===3).map(l=>[l.firstChild,norm(l.firstChild.data)]),CMT=$('#cm').nextSibling,CMK=norm(CMT.data),PH=$('#f-org').placeholder,SND=$('[data-snd]');
 document.querySelectorAll('form option').forEach(o=>{if(o.value&&!o.hasAttribute('value'))o.setAttribute('value',o.textContent)});
-const cv=$('#c'),g=cv.getContext('2d'),N=innerWidth<820?420:700,LD=innerWidth<820?36:50;
+const cv=$('#c'),g=cv.getContext('2d'),N=innerWidth<820?360:520,LD=innerWidth<820?36:50;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
 const INK={paper:C.night,night:C.mint,deep:C.paper,mint:C.night},BG={paper:C.paper,night:C.night,deep:C.deep,mint:C.mint},GOLD=C.gold;
@@ -428,7 +428,7 @@ function size(){
  /* On phones the address bar shows and hides while scrolling; that only changes the height, so the canvas keeps its size and nothing restarts */
  const wch=W!==innerWidth;W=innerWidth;H=innerHeight;const ch=W<820&&!wch&&cv._h?Math.max(H,cv._h):H;
  if(wch||ch!==cv._h){dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:2);cv.width=W*dpr;cv.height=ch*dpr;cv._h=ch;cv.style.height=ch+'px'}
- const n=W<820?5:18;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
+ const n=W<820?4:6;if(!E.length)E=Array.from({length:n},()=>({x:Float32Array.from(X),y:Float32Array.from(Y)}));
  for(const e of els){const p=e.s.querySelector('.tx');p.style.zoom='';if(W>820&&e.k!=='user'){const room=e.box.offsetHeight-34,need=p.scrollHeight;if(need>room)p.style.zoom=Math.max(.7,room/need)}const h=e.inn.offsetHeight;e.inn.style.top=Math.min(0,H-h)+'px'}
  if(snake.on&&wch)stop('Paused. Play again?');
 }
@@ -602,11 +602,9 @@ function frame(now){
  const steps=Math.min(3,Math.floor(acc/16.6));acc-=steps*16.6;if(acc>50)acc=0;
  const hard=calm||first||(drawing&&b===els[0]);let hit=0;
  LA=!snake.on&&TRM==='fade'&&t<1?ease(t):1;
- if(!snake.on&&(t<1||hard)){for(let j=0;j<N;j++){X[j]=B[2*j];Y[j]=B[2*j+1];VX[j]=VY[j]=0}}
- else if(!snake.on){for(let n=0;n<steps;n++)for(let j=0;j<N;j++){ /* the line's own springy feel, as before: waves flow, the pointer pushes it */
-   VX[j]=(VX[j]+(B[2*j]-X[j])*.1)*.74;VY[j]=(VY[j]+(B[2*j+1]-Y[j])*.1)*.74;
-   if(ptr.on&&!drawing){const dx=X[j]-ptr.x,dy=Y[j]-ptr.y,q=dx*dx+dy*dy;if(q<6400){const d=Math.sqrt(q)||1,f=(1-d/80)*5;VX[j]+=dx/d*f;VY[j]+=dy/d*f;if(q<500)hit=1}}
-   X[j]+=VX[j];Y[j]+=VY[j]}}
+ if(!snake.on){for(let j=0;j<N;j++){const s=TRM==='unfold'?ease(clamp(t*1.35-.35*j/N)):1,kd=Math.floor(ease(t)*(N-1)),fx=-40+(W+80)*j/(N-1),fy=B[1];let ox=VX[j]*.86,oy=VY[j]*.86;
+   if(ptr.on&&!drawing){const dx=X[j]-ptr.x,dy=Y[j]-ptr.y,q=dx*dx+dy*dy;if(q<6400){const d=Math.sqrt(q)||1,f=(1-d/80)*3;ox+=dx/d*f;oy+=dy/d*f;if(q<500)hit=1}}
+   VX[j]=hard?0:ox;VY[j]=hard?0:oy;let px=B[2*j],py=B[2*j+1];if(t<1){if(TRM==='unfold'){px=mix(fx,px,s);py=mix(fy,py,s)}else if(TRM==='draw'&&j>kd){px=B[2*kd];py=B[2*kd+1]}}X[j]=px+VX[j];Y[j]=py+VY[j]}}
  else for(let n=0;n<(hard?1:steps);n++)for(let j=0;j<N;j++){
   let tx=B[2*j],ty=B[2*j+1];if(t<1){const s=ease(clamp(t*1.7-.7*j/N));tx=mix(A[2*j],tx,s);ty=mix(A[2*j+1],ty,s)}
   if(hard){X[j]=tx;Y[j]=ty;VX[j]=VY[j]=0;continue}
