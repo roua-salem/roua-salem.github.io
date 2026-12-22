@@ -615,7 +615,7 @@ function frame(now){
   X[j]+=VX[j];Y[j]+=VY[j]}
  if(hit&&now-lastPl>170&&Math.hypot(ptr.x-ptr.px,ptr.y-ptr.py)>6){lastPl=now;pluck([220,246.9,293.7,329.6,392,440,493.9,587.3][Math.floor(clamp(ptr.x/W,0,.999)*8)])}
  ptr.px=ptr.x;ptr.py=ptr.y;first=false;
- E.forEach((e,m)=>{const f=calm?1:1-Math.pow(1-.3/(1+m*.55),dt/16.6);for(let j=0;j<N;j++){const ld=j<LD?1-j/LD:j>=N-LD?(j-N+LD)/LD:0,k=calm||snake.on||cur.k==='user'?0:b.k==='snake'?.5:.16+2.6*Math.sin(Math.min(1,ld*1.25)*1.57);
+ E.forEach((e,m)=>{const f=calm||(!snake.on&&TRM==='fade'&&t<1)?1:1-Math.pow(1-.3/(1+m*.55),dt/16.6);for(let j=0;j<N;j++){const ld=j<LD?1-j/LD:j>=N-LD?(j-N+LD)/LD:0,k=calm||snake.on||cur.k==='user'?0:b.k==='snake'?.5:.16+2.6*Math.sin(Math.min(1,ld*1.25)*1.57);
   const J=RT?N-1-j:j,strand=b.k==='key'&&J<LD+6?(m%4)*9*(1-J/(LD+6))*t:0;
   const gx=X[j]+Math.cos(j*.021+now*.0006+m*.5)*(m+1)*1.1*k,sn=Math.sin(j*.034+now*.0008+m*.42),gy=Y[j]+strand*(m<4?1:.4)+(J<LD&&b.k!=='user'?(sn+1)*.6:sn)*(m+1)*1.9*k;
   e.x[j]+=(gx-e.x[j])*f;e.y[j]+=(gy-e.y[j])*f}});
