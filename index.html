@@ -496,8 +496,7 @@ const fixTop=()=>{const t=els[0].inn.getBoundingClientRect().top;keep(raw.map(q=
 const done=e=>{if(!drawing||!pad.hasPointerCapture(e.pointerId))return;if(pend){pend=false;fixTop()}drawing=false;let L=0;for(let i=1;i<raw.length;i++)L+=Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
  if(L<60){user=null;$('#keep').hidden=true;put($('#say'),'A little longer. Press and drag.');return}finish(true)};
 pad.addEventListener('pointerup',done);pad.addEventListener('pointercancel',done);
-function finish(mine){drawn=mine;$('#keep').hidden=false;put($('#say'),mine?'Good. Now watch what I see.':'Now watch what I see.');put($('#endh'),mine?'You drew this. It was your line all along.':'This was the line all along.');
- setTimeout(()=>{if(!drawing&&scrollY<H*.4)$('#hello').scrollIntoView({behavior:calm?'auto':'smooth'})},1500)}
+function finish(mine){drawn=mine;$('#keep').hidden=false;put($('#say'),mine?'Good. Now watch what I see.':'Now watch what I see.');put($('#endh'),mine?'You drew this. It was your line all along.':'This was the line all along.')}
 /* "Draw it for me": a different one-line drawing every time, drawn in front of the visitor */
 const DR=[
  'M10 250C40 262 70 262 78 240C86 190 60 140 64 84L104 120C130 110 156 110 178 120L214 84C220 130 208 150 206 166C250 140 320 150 340 190L346 262H318C318 214 300 204 264 206C230 206 222 226 220 262H192C186 210 190 180 206 166C250 140 320 150 340 190C380 190 402 150 396 110C392 84 368 88 372 108', /* cat */
