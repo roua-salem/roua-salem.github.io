@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حاكورة</title>
+<meta name="description" content="لعبة زراعة عربية: ازرع، لبِّ طلبات الجيران، وكبّر حاكورتك">
+<meta property="og:title" content="حاكورة"><meta property="og:description" content="لعبة زراعة عربية: ازرع، لبِّ طلبات الجيران، وكبّر حاكورتك"><meta property="og:image" content="https://roua-salem.github.io/hakoura/icon-512.png"><meta property="og:url" content="https://roua-salem.github.io/hakoura/">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#8fae62"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حاكورة">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="المزرعة: مصاطب على سفح الجبل"></canvas>
+<div id="tint"></div>
+
+<header id="hud" hidden><div id="pills"></div><button id="sky" data-do="sheet" data-a="sky" aria-label="الطقس والتقويم"></button></header>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="float" aria-hidden="true"></div>
+
+<div id="dock" hidden>
+  <div id="hold" hidden></div>
+  <button id="next" data-do="next"></button>
+  <nav id="nav"></nav>
+</div>
+
+<section id="sheet" role="dialog" aria-modal="false" hidden><div class="trim"></div><div id="shead"></div><div id="sbody"></div></section>
+<div id="modal" role="dialog" aria-modal="true" hidden><div id="mcard"></div></div>
+<div id="night" aria-hidden="true"><div id="moon"></div><p id="ntext"></p></div>
+
+<div id="tut" hidden><div id="thole"></div><svg id="tfing" viewBox="0 0 56 64" aria-hidden="true"><path d="M22 4C27 1 32 4 32 10V27L45 30C51 31 54 35 53 41L50 55C49 60 46 62 41 62H26C22 62 19 60 17 57L6 41C2 35 9 30 14 34L20 39V10C20 7 20 5 22 4Z" fill="#f3d3b0" stroke="#5a4332" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 38V30M40 40V32" stroke="#5a4332" stroke-width="2" stroke-linecap="round"/></svg><div id="tsay" role="status" aria-live="polite"></div></div>
+
+<main id="title">
+  <div><h1>حاكورة</h1><p>ازرع، لبِّ طلبات الجيران، وكبّر حاكورتك</p>
+  <div id="tbtns"><button id="play" class="btn big" data-do="play">ابدأ</button></div></div>
+</main>
+
+<script src="ar.js"></script>
+<script src="data.js"></script>
+<script src="flora.js"></script>
+<script src="engine.js"></script>
+<script src="floraart.js"></script>
+<script src="icons.js"></script>
+<script src="art.js"></script>
+<script src="ui.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
