@@ -56,11 +56,17 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 textarea{width:100%;min-height:84px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 16px/1.4 monospace;direction:ltr;padding:8px;user-select:text;-webkit-user-select:text}
 /* الشرح */
 #tut{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}#thole{position:absolute;border-radius:18px;box-shadow:0 0 0 3px #fffcf5,0 0 0 3000px #2b221866;transition:left .25s,top .25s,width .25s,height .25s}#thole.off{box-shadow:0 0 0 3000px #2b221866}
-#tfing{position:absolute;width:48px;height:56px;filter:drop-shadow(0 3px 4px #0005);animation:poke .9s infinite}#tfing.dn{animation-name:poked}
+#tfing,#gfing{position:absolute;width:48px;height:56px;filter:drop-shadow(0 3px 4px #0005);animation:poke .9s infinite}#tfing.dn,#gfing.dn{animation-name:poked}
 #tsay{position:absolute;inset-inline:0;margin:auto;max-width:520px;padding:0 12px;display:flex;align-items:flex-end}#tsay .face{width:84px;flex:none;margin-inline-end:-8px;z-index:1}#tsay .face svg{display:block;width:100%}#tsay .say{flex:1;background:var(--card);border-radius:18px;padding:12px 18px;box-shadow:var(--shade);pointer-events:auto}#tsay .say>b{color:var(--clay);font-size:14px;font-weight:600}#tsay p{font-size:17px;line-height:1.6}#tsay .row{margin-top:6px}.skip{color:var(--soft);font-size:14px;min-height:40px;padding:0 4px;text-decoration:underline}
 @keyframes up{from{transform:translateY(50px);opacity:.4}}@keyframes drop{from{transform:translateY(-12px);opacity:0}}@keyframes fade{from{opacity:0}}@keyframes rise{0%{opacity:0;transform:translate(-50%,-10%)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-220%)}}@keyframes poke{50%{transform:translateY(8px)}}@keyframes poked{0%,100%{transform:rotate(180deg)}50%{transform:rotate(180deg) translateY(8px)}}
 @media(max-width:380px){#hud{gap:6px;padding:0 8px}#pills{gap:6px}.pill{padding-inline:6px 9px}.pill.star i{width:26px}#sky i{width:48px}}
-.still *,.still{animation:none!important;transition:none!important}.still #tfing.dn{transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#tfing.dn{transform:rotate(180deg)}}
+.still *,.still{animation:none!important;transition:none!important}.still #tfing.dn,#gfing.dn{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#tfing.dn,#gfing.dn{transform:rotate(180deg)}}
 @media(max-width:440px){#hud:has(#pills>:nth-child(3)){gap:5px;padding:0 6px}#hud:has(#pills>:nth-child(3)) #pills{gap:5px}#hud:has(#pills>:nth-child(3)) .pill{padding-inline:4px 8px;font-size:14px;gap:3px}#hud:has(#pills>:nth-child(3)) .pill.star{padding-inline:8px 4px}#hud:has(#pills>:nth-child(3)) .pill.star i,#hud:has(#pills>:nth-child(3)) #sky .ic{display:none}#hud:has(#pills>:nth-child(3)) #sky i{width:50px}}
 .tile{align-content:start}
+#gfing{position:fixed;pointer-events:none;z-index:4}
+#help{position:fixed;top:calc(56px + var(--top));left:12px;width:44px;height:44px;border-radius:50%;background:#fffcf5eb;box-shadow:var(--shade);font-size:21px;font-weight:700;color:var(--green2);z-index:1}
+.how{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:10px 0;direction:rtl}.how span{display:grid;justify-items:center;gap:2px;flex:1}.how .ic{width:34px;height:34px}.how small{font-size:13px;line-height:1.3;text-align:center}.how i{font-style:normal;color:var(--soft);font-size:18px}
+#tsay .say>b{display:flex;justify-content:space-between}#tsay .say>b span{color:var(--soft);font-weight:500}#tsay p{font-size:18px}
+.nudge #tsay{animation:shake .35s}.nudge #thole{animation:flash .5s 2}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes flash{50%{box-shadow:0 0 0 9px #ffe08a,0 0 0 3000px #2b221866}}
+body:has(#tut:not([hidden])) #toasts{display:none}
